@@ -1,0 +1,6 @@
+{
+  "name": "Akshaya Jana Sahaya — People Link",
+  "description": "Free public Akshaya e-service portal, Android PWA app, nearby centre locator, emergency & blood network, and two-way Akshaya Account & CRM help desk.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

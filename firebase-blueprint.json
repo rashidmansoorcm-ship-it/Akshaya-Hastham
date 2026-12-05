@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe Akshaya account profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "accountType": { "type": "string", "enum": ["citizen", "provider"] },
+        "district": { "type": "string", "maxLength": 60 },
+        "centreName": { "type": "string", "maxLength": 120 },
+        "centreCode": { "type": "string", "maxLength": 40 },
+        "specialties": { "type": "string", "maxLength": 240 },
+        "acceptingEnquiries": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "accountType", "district", "acceptingEnquiries", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII and CRM webhook settings for an account owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "whatsapp": { "type": "string", "maxLength": 120 },
+        "crmWebhookUrl": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "ProviderRegistry": {
+      "title": "ProviderRegistry",
+      "description": "Public directory entry for registered Akshaya Centres and Service Providers.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "centreName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "centreCode": { "type": "string", "maxLength": 40 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "town": { "type": "string", "maxLength": 80 },
+        "specialties": { "type": "string", "maxLength": 240 },
+        "officeHours": { "type": "string", "maxLength": 100 },
+        "acceptingEnquiries": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public", "paused"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "centreName", "district", "acceptingEnquiries", "visibility", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Two-way Akshaya & public service CRM ticket connecting requesters and providers.",
+      "type": "object",
+      "properties": {
+        "direction": { "type": "string", "enum": ["requester_to_provider", "provider_to_requester"] },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "providerUid": { "type": "string", "maxLength": 128 },
+        "providerName": { "type": "string", "maxLength": 120 },
+        "serviceCategory": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "preferredChannel": { "type": "string", "enum": ["in_app", "akshaya_desk", "home_visit", "phone_callback"] },
+        "status": { "type": "string", "enum": ["open", "assigned", "in_progress", "resolved", "closed"] },
+        "priority": { "type": "string", "enum": ["normal", "priority_care", "urgent"] },
+        "visibility": { "type": "string", "enum": ["provider_pool", "direct"] },
+        "messageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["direction", "requesterUid", "requesterName", "providerUid", "serviceCategory", "district", "subject", "description", "preferredChannel", "status", "priority", "visibility", "messageCount", "createdAt", "updatedAt"]
+    },
+    "EnquiryMessage": {
+      "title": "EnquiryMessage",
+      "description": "Participant-gated CRM reply message inside an enquiry.",
+      "type": "object",
+      "properties": {
+        "enquiryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "senderRole": { "type": "string", "enum": ["requester", "provider", "admin"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["enquiryId", "senderUid", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "EnquiryContact": {
+      "title": "EnquiryContact",
+      "description": "Participant-only callback details attached to an enquiry.",
+      "type": "object",
+      "properties": {
+        "enquiryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callbackPhone": { "type": "string", "maxLength": 24 },
+        "locality": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["enquiryId", "ownerUid", "updatedAt"]
+    },
+    "ProviderOffer": {
+      "title": "ProviderOffer",
+      "description": "Proactive outreach or camp posted by Akshaya providers for citizens.",
+      "type": "object",
+      "properties": {
+        "providerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "providerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "centreCode": { "type": "string", "maxLength": 40 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "serviceCategory": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "details": { "type": "string", "minLength": 3, "maxLength": 1500 },
+        "availability": { "type": "string", "maxLength": 120 },
+        "isFreeService": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["providerUid", "providerName", "district", "serviceCategory", "title", "details", "isFreeService", "status", "createdAt", "updatedAt"]
+    },
+    "BloodPost": {
+      "title": "BloodPost",
+      "description": "Community blood donor or urgent request entry (no raw PII).",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "mode": { "type": "string", "enum": ["donor", "request"] },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"] },
+        "district": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "town": { "type": "string", "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["open", "matched", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "mode", "bloodGroup", "district", "status", "createdAt", "updatedAt"]
+    },
+    "HelpPost": {
+      "title": "HelpPost",
+      "description": "Priority care and community help request or offer (no raw PII).",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "mode": { "type": "string", "enum": ["request", "offer"] },
+        "district": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "details": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "category", "mode", "district", "details", "status", "createdAt", "updatedAt"]
+    },
+    "HelpGroup": {
+      "title": "HelpGroup",
+      "description": "Public directory of NGOs, helplines, and social support organisations.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "services": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "websiteUrl": { "type": "string", "maxLength": 250 },
+        "whatsappLink": { "type": "string", "maxLength": 250 },
+        "publicHelpline": { "type": "string", "maxLength": 30 },
+        "visibility": { "type": "string", "enum": ["public", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "orgName", "category", "district", "services", "visibility", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public-safe Akshaya user & provider profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-isolated PII and CRM webhook settings."
+    },
+    "/providers/{userId}": {
+      "schema": { "$ref": "#/entities/ProviderRegistry" },
+      "description": "Public Akshaya Centre & service provider directory."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Two-way Akshaya CRM service enquiries between requesters and providers."
+    },
+    "/enquiries/{enquiryId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/EnquiryMessage" },
+      "description": "CRM conversation messages inside an enquiry."
+    },
+    "/enquiries/{enquiryId}/contact/{docId}": {
+      "schema": { "$ref": "#/entities/EnquiryContact" },
+      "description": "Participant-only callback phone/locality details for an enquiry."
+    },
+    "/provider_offers/{offerId}": {
+      "schema": { "$ref": "#/entities/ProviderOffer" },
+      "description": "Proactive Akshaya service camps and free provider offers."
+    },
+    "/blood_posts/{postId}": {
+      "schema": { "$ref": "#/entities/BloodPost" },
+      "description": "Public community blood donor and request board."
+    },
+    "/help_posts/{postId}": {
+      "schema": { "$ref": "#/entities/HelpPost" },
+      "description": "Public priority care and community help board."
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/HelpGroup" },
+      "description": "Public NGO and social help group directory."
+    }
+  }
+}

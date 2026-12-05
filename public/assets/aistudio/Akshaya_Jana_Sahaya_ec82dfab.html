@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akshaya Jana Sahaya</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#fdeff4;--card:#ffffffd9;--sol:#fff;--tx:#0f1a3a;--mu:#5d6590;--pr:#1b2a6b;--pr2:#fbdce7;--ac:#e8467c;--bd:#f2d0dd;--on:#fff;--sh:0 8px 30px #1b2a6b1f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1030;--card:#141c4acc;--sol:#141c4a;--tx:#fdeef3;--mu:#b5bce0;--pr:#f7a9c8;--pr2:#232d6b;--ac:#ff7aa8;--bd:#2a3478;--on:#0a1030;--sh:0 8px 30px #0008}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1030;--card:#141c4acc;--sol:#141c4a;--tx:#fdeef3;--mu:#b5bce0;--pr:#f7a9c8;--pr2:#232d6b;--ac:#ff7aa8;--bd:#2a3478;--on:#0a1030;--sh:0 8px 30px #0008}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Inter",system-ui,-apple-system,"Segoe UI","Noto Sans Malayalam","Noto Sans Devanagari",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sol);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--pr),#f58bb0);display:grid;place-items:center;font-size:20px}
+header h1{font-size:1rem;margin:0;flex:1;line-height:1.2}
+.seg{display:flex;background:var(--pr2);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--pr);font:600 .8rem inherit;padding:5px 9px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--pr);color:var(--on)}
+.av{border:0;border-radius:999px;background:var(--tx);color:var(--bg);width:36px;height:36px;font-weight:700;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:16px 16px 110px;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--bd)}
+.tabs button{flex:1;border:0;background:none;color:var(--mu);font:600 .68rem inherit;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 0;border-radius:12px}
+.tabs button span{font-size:1.4rem;transition:transform .2s}
+.tabs button.on{color:var(--pr)}.tabs button.on span{transform:translateY(-3px) scale(1.15)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:24px 20px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#0d1646,#26379a 55%,#f58bb0)}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:#ffffff25}
+.hero h2{margin:0 0 6px;font-size:1.5rem;line-height:1.2;position:relative}.hero p{margin:0 0 14px;opacity:.95;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:var(--tx);box-shadow:var(--sh);transition:.2s}
+.tile:hover{transform:translateY(-4px);border-color:var(--pr)}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--pr2);display:grid;place-items:center;font-size:1.5rem;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--pr);color:var(--on);border:0;border-radius:14px;padding:11px 18px;font:600 .95rem inherit;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0;transition:.15s}
+.btn:active{transform:scale(.96)}.btn.alt{background:var(--ac)}.btn.ghost{background:var(--pr2);color:var(--pr)}.btn.white{background:#fff;color:#1b2a6b}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:14px;background:var(--sol);color:var(--tx);font:inherit;margin:4px 0 10px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 4px var(--pr2)}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+label{font-size:.85rem;color:var(--mu);font-weight:600}
+.tag{display:inline-block;background:var(--pr2);color:var(--pr);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600;margin:0 4px 4px 0}
+.sos{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.sos a{flex:none;background:#d92d20;color:#fff;text-decoration:none;border-radius:16px;padding:10px 14px;font-weight:700;text-align:center;line-height:1.2}.sos small{display:block;font-weight:500;opacity:.9}
+h2{margin:4px 0 12px;font-size:1.4rem}h3{margin:0 0 4px;font-size:1.02rem}.mu{color:var(--mu);font-size:.9rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.acc{display:flex;align-items:center;gap:12px}.dot{width:14px;height:14px;border-radius:50%;background:var(--pr);box-shadow:0 0 0 0 var(--pr);animation:pl 1.4s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 14px #0000}100%{box-shadow:0 0 0 0 #0000}}
+.bar{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--pr);transition:width .4s}
+.dist{float:right;font-weight:700;color:var(--pr)}
+</style></head><body>
+<header><div class="logo">🤝</div><h1 id="ttl"></h1><div class="seg" id="seg"></div><button class="av" id="auth"></button></header>
+<main id="app"></main><nav class="tabs" id="nav"></nav>
+<script>
+const T={
+title:["Akshaya Jana Sahaya","അക്ഷയ ജനസഹായ","अक्षय जन सहायता"],
+groups:["Groups","സംഘടനകൾ","संगठन"],gh:["Social help groups & NGOs","സാമൂഹ്യ സഹായ സംഘടനകൾ","सामाजिक सहायता समूह"],gp:["Register your organisation so people can reach your services from this app. Add your website, WhatsApp number or group link.","നിങ്ങളുടെ സംഘടന രജിസ്റ്റർ ചെയ്ത് വെബ്സൈറ്റ്, വാട്സ്ആപ്പ് ലിങ്ക് ചേർക്കുക.","अपना संगठन पंजीकृत करें और वेबसाइट या WhatsApp जोड़ें।"],greg:["Register your group","സംഘടന രജിസ്റ്റർ ചെയ്യുക","अपना समूह पंजीकृत करें"],gname:["Organisation name","സംഘടനയുടെ പേര്","संगठन का नाम"],gsvc:["Services you offer","നൽകുന്ന സേവനങ്ങൾ","आपकी सेवाएँ"],gsite:["Website (optional)","വെബ്സൈറ്റ്","वेबसाइट"],gwa:["WhatsApp number or group link","വാട്സ്ആപ്പ് നമ്പർ/ഗ്രൂപ്പ് ലിങ്ക്","WhatsApp नंबर / ग्रुप लिंक"],gall:["All","എല്ലാം","सभी"],web:["Website","വെബ്സൈറ്റ്","वेबसाइट"],
+signin:["Sign in with Google","ഗൂഗിൾ ലോഗിൻ","Google साइन इन"],signout:["Sign out","ലോഗൗട്ട്","साइन आउट"],
+home:["Home","ഹോം","होम"],services:["Services","സേവനം","सेवाएँ"],centre:["Nearby","അടുത്ത്","नज़दीक"],blood:["Blood","രക്തം","रक्त"],help:["Help","സഹായം","मदद"],consult:["Advice","ഉപദേശം","सलाह"],
+welcome:["Welcome","സ്വാഗതം","स्वागत है"],
+hero:["Akshaya services and people’s help, together","അക്ഷയ സേവനങ്ങളും ജനസഹായവും ഒരിടത്ത്","अक्षय सेवाएँ और जन सहायता एक जगह"],
+herop:["Find your nearest centre, donate or request blood, and get help for children, elders and those in need.","അടുത്തുള്ള കേന്ദ്രം, രക്തദാനം, കുട്ടികൾക്കും വയോജനങ്ങൾക്കും സഹായം.","नज़दीकी केंद्र, रक्तदान और ज़रूरतमंदों के लिए मदद।"],
+near:["Detect my exact location","എന്റെ കൃത്യമായ ലൊക്കേഷൻ","मेरी सटीक लोकेशन"],district:["District","ജില്ല","ज़िला"],
+nearest:["Nearest towns","അടുത്തുള്ള നഗരങ്ങൾ","नज़दीकी शहर"],
+acc:["Accuracy","കൃത്യത","सटीकता"],finding:["Improving GPS accuracy…","GPS കൃത്യത മെച്ചപ്പെടുത്തുന്നു…","GPS सटीकता सुधार रहे हैं…"],
+good:["Excellent – GPS lock","മികച്ചത്","बेहतरीन"],fair:["Good","നല്ലത്","अच्छा"],low:["Low – go outdoors and enable GPS / precise location","കുറവ് – പുറത്തിറങ്ങി GPS ഓണാക്കുക","कम – बाहर जाएँ और GPS चालू करें"],
+outside:["You appear to be outside Kerala.","നിങ്ങൾ കേരളത്തിന് പുറത്താണെന്ന് തോന്നുന്നു.","आप केरल से बाहर लगते हैं।"],
+maps:["Akshaya centres at my spot","എന്റെ സ്ഥലത്തെ അക്ഷയ കേന്ദ്രങ്ങൾ","मेरे स्थान पर अक्षय केंद्र"],dir:["Directions","വഴി","रास्ता"],official:["Akshaya site","അക്ഷയ സൈറ്റ്","अक्षय साइट"],
+denied:["Location is blocked. Allow location for this site in browser settings, or choose your district.","ലൊക്കേഷൻ തടഞ്ഞിരിക്കുന്നു. ബ്രൗസർ സെറ്റിംഗ്സിൽ അനുവദിക്കുക, അല്ലെങ്കിൽ ജില്ല തിരഞ്ഞെടുക്കുക.","लोकेशन ब्लॉक है। ब्राउज़र सेटिंग में अनुमति दें या ज़िला चुनें।"],
+call:["Call","വിളിക്കുക","कॉल"],name:["Full name","പേര്","पूरा नाम"],phone:["Phone","ഫോൺ","फ़ोन"],group:["Blood group","രക്തഗ്രൂപ്പ്","रक्त समूह"],details:["Details","വിവരങ്ങൾ","विवरण"],
+donor:["Register as donor","ദാതാവായി രജിസ്റ്റർ","दाता बनें"],req:["Request blood","രക്തം ആവശ്യമുണ്ട്","रक्त चाहिए"],submit:["Submit","സമർപ്പിക്കുക","जमा करें"],
+donors:["Donors","ദാതാക്കൾ","दाता"],reqs:["Requests","ആവശ്യങ്ങൾ","अनुरोध"],none:["Nothing yet","ഒന്നുമില്ല","अभी कुछ नहीं"],
+type:["Category","വിഭാഗം","श्रेणी"],mode:["I am","ഞാൻ","मैं हूँ"],needer:["Requesting help","സഹായം ചോദിക്കുന്നു","मदद माँग रहा हूँ"],giver:["Offering help","സഹായം നൽകുന്നു","मदद दे रहा हूँ"],
+attach:["Attach my GPS location","എന്റെ ലൊക്കേഷൻ ചേർക്കുക","मेरी GPS लोकेशन जोड़ें"],loc:["Open location","ലൊക്കേഷൻ","लोकेशन"],
+signfirst:["Please sign in with Google first.","ആദ്യം ലോഗിൻ ചെയ്യുക.","पहले साइन इन करें।"],saved:["Saved. Thank you!","സേവ് ചെയ്തു. നന്ദി!","सहेजा गया। धन्यवाद!"],
+q:["Your question","ചോദ്യം","प्रश्न"],svc:["Service","സേവനം","सेवा"],search:["Search services…","സേവനം തിരയുക…","सेवा खोजें…"],docs:["Documents","രേഖകൾ","दस्तावेज़"],
+priority:["Priority care","മുൻഗണനാ പരിചരണം","प्राथमिक देखभाल"],
+prio:["Free help with forms, pension, scholarships and certificates for persons with disability, SC/ST, elders, widows and destitute families. Ask any Akshaya centre for home-visit support.","ഭിന്നശേഷിക്കാർ, പട്ടികജാതി/വർഗ്ഗം, വയോജനങ്ങൾ, വിധവകൾ എന്നിവർക്ക് ഫോറം, പെൻഷൻ, സ്കോളർഷിപ്പ് സഹായം. വീട്ടിലെത്തി സഹായം ചോദിക്കാം.","दिव्यांग, SC/ST, बुज़ुर्ग, विधवा और निर्धन परिवारों को फ़ॉर्म, पेंशन, छात्रवृत्ति में मदद।"],
+consultp:["Ask about any Akshaya service or government scheme.","അക്ഷയ സേവനങ്ങളെയും സർക്കാർ പദ്ധതികളെയും കുറിച്ച് ചോദിക്കൂ.","किसी भी अक्षय सेवा या सरकारी योजना के बारे में पूछें।"],
+note:["Distances are to town centres. Tap the Maps button to see the real Akshaya e-centres around your exact GPS point.","ദൂരം നഗരകേന്ദ്രങ്ങളിലേക്കാണ്. കൃത്യമായ അക്ഷയ കേന്ദ്രങ്ങൾക്ക് മാപ്പ് ബട്ടൺ അമർത്തുക.","दूरी शहर केंद्रों तक है। सटीक केंद्र के लिए मैप बटन दबाएँ।"]
+};
+const LC=["en","ml","hi"];let L=0,tab="home",user=null,reply="",sv="",myLoc=null,wid=null,best=null,q="";
+const t=k=>T[k][L],$=i=>document.getElementById(i);
+const LS={g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+L=LS.g("lang")||0;user=LS.g("user");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SV=[["🆔",["Aadhaar update","ആധാർ പുതുക്കൽ","आधार अपडेट"],"Existing Aadhaar, address proof, phone"],
+["📜",["Income / Caste / Nativity certificate","വരുമാന/ജാതി/നേറ്റിവിറ്റി സർട്ടിഫിക്കറ്റ്","आय / जाति / निवास प्रमाणपत्र"],"Ration card, Aadhaar, school certificate, photo"],
+["🍚",["Ration card services","റേഷൻ കാർഡ്","राशन कार्ड"],"Aadhaar of members, old card, house tax receipt"],
+["💡",["KSEB / Water bill payment","വൈദ്യുതി/വെള്ളക്കരം","बिजली / पानी बिल"],"Consumer number"],
+["👵",["Welfare pension","ക്ഷേമ പെൻഷൻ","कल्याण पेंशन"],"Aadhaar, bank passbook, age/disability/widow proof, income certificate"],
+["🎓",["Scholarships (SC/ST/OBC/Minority)","സ്കോളർഷിപ്പുകൾ","छात्रवृत्ति"],"Caste & income certificate, marksheet, bank passbook"],
+["🛂",["Passport / PAN / Voter ID","പാസ്പോർട്ട്/പാൻ/വോട്ടർ ഐഡി","पासपोर्ट / पैन / वोटर आईडी"],"Aadhaar, birth proof, address proof"],
+["🏥",["Health insurance (Karunya, Ayushman)","ആരോഗ്യ ഇൻഷുറൻസ്","स्वास्थ्य बीमा"],"Ration card, Aadhaar"],
+["♿",["Disability ID (UDID) & benefits","ഭിന്നശേഷി ഐഡി (UDID)","दिव्यांग पहचान पत्र (UDID)"],"Medical certificate, photo, Aadhaar"],
+["💼",["PSC / job applications","പിഎസ്‌സി/ജോലി","PSC / नौकरी"],"Photo, signature, certificates"],
+["🏠",["Land tax / property services","ഭൂനികുതി","भूमि कर"],"Previous receipt, survey number"],
+["💸",["Bank & insurance (PMJJBY, PMSBY)","ബാങ്ക്/ഇൻഷുറൻസ്","बैंक / बीमा"],"Aadhaar, bank account"]];
+const HL=[["112","Police","🚓"],["108","Ambulance","🚑"],["1098","Childline","🧒"],["14567","Elderline","👴"],["181","Women","👩"],["1056","DISHA","🩺"]];
+const BG=["A+","A-","B+","B-","O+","O-","AB+","AB-"];
+const DS=["Thiruvananthapuram","Kollam","Pathanamthitta","Alappuzha","Kottayam","Idukki","Ernakulam","Thrissur","Palakkad","Malappuram","Kozhikode","Wayanad","Kannur","Kasaragod"];
+const TW=[["Thiruvananthapuram",8.5241,76.9366],["Neyyattinkara",8.399,77.083],["Attingal",8.696,76.815],["Varkala",8.7338,76.7163],["Kollam",8.8932,76.6141],["Karunagappally",9.058,76.533],["Kottarakkara",9.0,76.777],["Punalur",9.015,76.927],["Adoor",9.154,76.731],["Pathanamthitta",9.2648,76.787],["Thiruvalla",9.384,76.574],["Chengannur",9.317,76.611],["Alappuzha",9.4981,76.3388],["Cherthala",9.684,76.34],["Kottayam",9.5916,76.5222],["Changanassery",9.443,76.541],["Pala",9.714,76.684],["Vaikom",9.749,76.396],["Kattappana",9.75,77.11],["Thodupuzha",9.896,76.718],["Munnar",10.0889,77.0595],["Muvattupuzha",9.989,76.579],["Kochi",9.9312,76.2673],["Aluva",10.1004,76.357],["Perumbavoor",10.114,76.478],["Angamaly",10.196,76.386],["Kodungallur",10.226,76.195],["Irinjalakuda",10.342,76.211],["Chalakudy",10.305,76.334],["Thrissur",10.5276,76.2144],["Guruvayur",10.594,76.041],["Kunnamkulam",10.65,76.075],["Chittur",10.698,76.748],["Palakkad",10.7867,76.6548],["Ottapalam",10.77,76.377],["Mannarkkad",10.993,76.46],["Ponnani",10.767,75.926],["Tirur",10.912,75.922],["Tirurangadi",11.041,75.929],["Perinthalmanna",10.976,76.226],["Malappuram",11.0732,76.074],["Manjeri",11.12,76.12],["Kondotty",11.148,75.962],["Nilambur",11.28,76.23],["Kozhikode",11.2588,75.7804],["Koyilandy",11.439,75.695],["Vadakara",11.6,75.59],["Kalpetta",11.6103,76.083],["Sulthan Bathery",11.664,76.257],["Mananthavady",11.801,76.004],["Thalassery",11.748,75.489],["Kannur",11.8745,75.3704],["Taliparamba",12.039,75.362],["Payyannur",12.103,75.201],["Kanhangad",12.308,75.089],["Kasaragod",12.4996,74.9869],["Manjeshwar",12.71,74.889]];
+const dsOpts=()=>DS.map(d=>`<option>${d}</option>`).join(""),gOpts=()=>BG.map(g=>`<option>${g}</option>`).join("");
+function hav(a,b,c,d){const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+function strip(){return `<div class="sos">${HL.map(h=>`<a href="tel:${h[0]}">${h[2]} ${h[0]}<small>${h[1]}</small></a>`).join("")}</div>`}
+const TABS=[["home","🏠"],["services","🏛️"],["centre","📍"],["blood","🩸"],["help","🤝"],["groups","🏢"],["consult","💬"]];
+function chrome(){$("nav").innerHTML=TABS.map(x=>`<button class="${tab==x[0]?"on":""}" onclick="go('${x[0]}')"><span>${x[1]}</span>${t(x[0])}</button>`).join("");
+$("seg").innerHTML=["EN","മ","हि"].map((n,i)=>`<button class="${L==i?"on":""}" onclick="setL(${i})">${n}</button>`).join("");
+$("ttl").textContent=t("title");document.documentElement.lang=LC[L];$("auth").textContent=user?user.name.trim().charAt(0).toUpperCase():"G";$("auth").title=user?t("signout"):t("signin")}
+function setL(i){L=i;LS.s("lang",i);render()}
+function go(x){tab=x;reply="";if(x!="centre")stopW();render()}
+$("auth").onclick=()=>{if(user){user=null;LS.s("user",null);render()}else go("login")};
+function login(e){e.preventDefault();const f=e.target;user={name:f.n.value.trim(),email:f.m.value.trim()};LS.s("user",user);tab="home";render()}
+const V={
+login:()=>`<div class="card"><h2>${t("signin")}</h2><p class="mu">Demo sign-in (data stays in your browser). Real Google OAuth needs a server-side client ID.</p><form onsubmit="login(event)"><label>${t("name")}</label><input name="n" required><label>Gmail</label><input name="m" type="email" required><button class="btn">G&nbsp; ${t("signin")}</button></form></div>`,
+home:()=>`<div class="hero"><h2>${user?t("welcome")+", "+esc(user.name.split(" ")[0]):t("hero")}</h2><p>${t("herop")}</p>${user?`<button class="btn white" onclick="go('centre')">📍 ${t("near")}</button>`:`<button class="btn white" onclick="go('login')">${t("signin")}</button>`}</div>${strip()}
+<div class="grid">${TABS.slice(1).map(x=>`<button class="tile" onclick="go('${x[0]}')"><div class="ico">${x[1]}</div><h3>${t(x[0])}</h3></button>`).join("")}</div>
+<div class="card" style="margin-top:14px"><h3>♿ ${t("priority")}</h3><p class="mu">${t("prio")}</p><button class="btn ghost" onclick="go('help')">🤝 ${t("help")}</button></div>`,
+services:()=>{const l=SV.filter(s=>(s[1].join(" ")+s[2]).toLowerCase().includes(q.toLowerCase()));return `<h2>${t("services")}</h2><input id="sq" placeholder="🔍 ${t("search")}" value="${esc(q)}" oninput="q=this.value;render(true)"><div class="grid">${l.map(s=>`<div class="card"><div class="ico">${s[0]}</div><h3>${s[1][L]}</h3><p class="mu"><b>${t("docs")}:</b> ${s[2]}</p><button class="btn ghost" onclick="sv='${s[1][0].replace(/'/g,"")}';go('consult')">💬 ${t("consult")}</button></div>`).join("")}</div><a class="btn" target="_blank" rel="noopener" href="https://akshaya.kerala.gov.in">${t("official")} ↗</a>`},
+centre:()=>`<h2>📍 ${t("centre")}</h2><div class="card"><button class="btn" onclick="locate()">📡 ${t("near")}</button><label style="display:block;margin-top:8px">${t("district")}</label><select onchange="pickD(this.value)"><option value="">—</option>${dsOpts()}</select><div id="cres"></div><p class="mu">${t("note")}</p></div>`,
+blood:()=>{const d=LS.g("donors")||[],r=LS.g("breq")||[];return `<h2>🩸 ${t("blood")}</h2>${strip()}<div class="row"><div class="card"><h3>${t("donor")}</h3>${form("donors")}</div><div class="card"><h3>${t("req")}</h3>${form("breq")}</div></div>${reply?`<p><b>${reply}</b></p>`:""}<h3>${t("donors")}</h3>${list(d)}<h3>${t("reqs")}</h3>${list(r)}`},
+help:()=>{const p=LS.g("posts")||[];return `<h2>🤝 ${t("help")}</h2><div class="card"><p class="mu">${t("prio")}</p><form onsubmit="save(event,'posts')"><label>${t("type")}</label><select name="c"><option>🧒 Child in distress</option><option>👴 Elderly help</option><option>♿ Disability support</option><option>🧑‍🌾 SC/ST welfare</option><option>🍲 Food / shelter</option><option>💊 Medicine / treatment</option><option>📚 Education aid</option><option>🤝 Other</option></select><label>${t("mode")}</label><select name="k"><option>${t("needer")}</option><option>${t("giver")}</option></select>${fields()}<label><input type="checkbox" name="loc"> 📍 ${t("attach")}</label><br><br><button class="btn">${t("submit")}</button></form>${reply?`<p><b>${reply}</b></p>`:""}</div>${list(p)}`},
+groups:()=>groupsView(),consult:()=>`<h2>💬 ${t("consult")}</h2><div class="card"><p class="mu">${t("consultp")}</p><form onsubmit="save(event,'qs')"><label>${t("svc")}</label><select name="c">${SV.map(s=>`<option ${sv==s[1][0].replace(/'/g,"")?"selected":""}>${s[1][0]}</option>`).join("")}<option>Other government scheme</option></select><label>${t("name")}</label><input name="n" required value="${user?esc(user.name):""}"><label>${t("phone")}</label><input name="p" required inputmode="tel"><label>${t("q")}</label><textarea name="t" rows="3" required></textarea><button class="btn">${t("submit")}</button></form>${reply?`<p><b>${reply}</b></p>`:""}</div>`};
+let gf="",gd="";
+const GT=["NGO / Charitable trust","Blood donors group","Child welfare","Elder care / palliative","Disability support","SC/ST welfare","Women support","Free legal aid","Food / shelter","Education / scholarship","Health / medical","Volunteer group","Other"];
+const SEED=[{n:"Akshaya (Kerala State IT Mission)",c:"Government services",d:"All Kerala",t:"Official Akshaya portal and centre information.",w:"https://akshaya.kerala.gov.in",seed:1},{n:"CHILDLINE 1098",c:"Child welfare",d:"All Kerala",t:"24x7 free helpline for children in distress.",p:"1098",w:"https://www.childlineindia.org",seed:1}];
+const UR=s=>/^https?:\/\//i.test(s)?s:"https://"+s;
+const WAL=s=>/^https?:\/\//i.test(s)?s:"https://wa.me/91"+String(s).replace(/\D/g,"").slice(-10);
+function groupsView(){const mine=LS.g("groups")||[];const a=SEED.concat(mine).filter(x=>(!gf||x.c==gf)&&(!gd||x.d==gd||x.d=="All Kerala"));
+return `<h2>🏢 ${t("gh")}</h2><div class="card"><p class="mu">${t("gp")}</p><div class="row"><div><label>${t("type")}</label><select onchange="gf=this.value;render()"><option value="">${t("gall")}</option>${GT.map(g=>`<option ${gf==g?"selected":""}>${g}</option>`).join("")}</select></div><div><label>${t("district")}</label><select onchange="gd=this.value;render()"><option value="">${t("gall")}</option>${DS.map(g=>`<option ${gd==g?"selected":""}>${g}</option>`).join("")}</select></div></div></div>
+${a.length?a.map(x=>`<div class="card"><span class="tag">${esc(x.c)}</span><span class="tag">📍 ${esc(x.d)}</span>${x.seed?'<span class="tag">✔ Official</span>':""}<h3>${esc(x.n)}</h3><div class="mu">${esc(x.t)}</div>${x.w?`<a class="btn" target="_blank" rel="noopener" href="${esc(UR(x.w))}">🌐 ${t("web")}</a>`:""}${x.wa?`<a class="btn ghost" target="_blank" rel="noopener" href="${esc(WAL(x.wa))}">💬 WhatsApp</a>`:""}${x.p?`<a class="btn ghost" href="tel:${esc(x.p)}">📞 ${t("call")}</a>`:""}${x.e?`<a class="btn ghost" href="mailto:${esc(x.e)}">✉️</a>`:""}</div>`).join(""):`<p class="mu">${t("none")}</p>`}
+<div class="card"><h3>➕ ${t("greg")}</h3><form onsubmit="saveG(event)"><label>${t("gname")}</label><input name="n" required><label>${t("type")}</label><select name="c">${GT.map(g=>`<option>${g}</option>`).join("")}</select><label>${t("district")}</label><select name="d"><option>All Kerala</option>${dsOpts()}</select><label>${t("gsvc")}</label><textarea name="t" rows="3" required></textarea><label>${t("phone")}</label><input name="p" inputmode="tel"><label>${t("gsite")}</label><input name="w" placeholder="https://"><label>${t("gwa")}</label><input name="wa" placeholder="98xxxxxxxx / https://chat.whatsapp.com/..."><label>Email</label><input name="e" type="email"><button class="btn alt">${t("submit")}</button></form>${reply?`<p><b>${reply}</b></p>`:""}</div>`}
+function saveG(e){e.preventDefault();if(!user){alert(t("signfirst"));go("login");return}const o=Object.fromEntries(new FormData(e.target));const a=LS.g("groups")||[];a.push(o);LS.s("groups",a);reply=t("saved");render()}
+function list(a){return a.length?a.slice().reverse().map(x=>`<div class="card">${x.g?`<span class="tag">🩸 ${esc(x.g)}</span>`:""}${x.c?`<span class="tag">${esc(x.c)}</span>`:""}${x.k&&x.c?`<span class="tag">${esc(x.k)}</span>`:""}<span class="tag">📍 ${esc(x.d)}</span><br><b>${esc(x.n)}</b><div class="mu">${esc(x.t)}</div><a class="btn ghost" href="tel:${esc(x.p)}">📞 ${t("call")}</a><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/91${esc(String(x.p).replace(/\D/g,"").slice(-10))}">WhatsApp</a>${x.la?`<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${x.la},${x.lo}">📍 ${t("loc")}</a>`:""}</div>`).join(""):`<p class="mu">${t("none")}</p>`}
+function fields(){return `<label>${t("name")}</label><input name="n" required value="${user?esc(user.name):""}"><label>${t("phone")}</label><input name="p" required inputmode="tel" pattern="[0-9+ ]{10,14}"><label>${t("district")}</label><select name="d">${dsOpts()}</select><label>${t("details")}</label><textarea name="t" rows="3"></textarea>`}
+function form(k){return `<form onsubmit="save(event,'${k}')"><label>${t("group")}</label><select name="g">${gOpts()}</select>${fields()}<button class="btn alt">${t("submit")}</button></form>`}
+function save(e,k){e.preventDefault();if(!user){alert(t("signfirst"));go("login");return}
+const o=Object.fromEntries(new FormData(e.target));if(o.loc&&myLoc){o.la=+myLoc.la.toFixed(5);o.lo=+myLoc.lo.toFixed(5)}delete o.loc;const a=LS.g(k)||[];a.push(o);LS.s(k,a);reply=t("saved");render()}
+/* ---- accurate location engine ---- */
+function stopW(){if(wid!==null){navigator.geolocation.clearWatch(wid);wid=null}}
+function paint(p,fin){const c=p.coords,a=Math.round(c.accuracy),la=c.latitude,lo=c.longitude;myLoc={la,lo,acc:a};
+const inK=la>8.1&&la<12.85&&lo>74.8&&lo<77.5,q=a<=30?t("good"):a<=100?t("fair"):t("low");
+const l=TW.map(x=>({n:x[0],km:hav(la,lo,x[1],x[2]),la:x[1],lo:x[2]})).sort((x,y)=>x.km-y.km).slice(0,5);
+$("cres").innerHTML=`<div class="card" style="margin-top:12px"><div class="acc">${fin?"":'<div class="dot"></div>'}<div><b>${t("acc")}: ±${a} m</b><div class="mu">${fin?q:t("finding")}</div></div></div><div class="bar"><i style="width:${Math.max(8,Math.min(100,100-a/3))}%"></i></div><div class="mu">${la.toFixed(5)}, ${lo.toFixed(5)}</div>${inK?"":`<p><b>⚠️ ${t("outside")}</b></p>`}
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/Akshaya+Kendram+e-centre/@${la},${lo},16z">🗺️ ${t("maps")}</a><a class="btn ghost" href="geo:${la},${lo}?q=Akshaya+centre">📱 Android</a><button class="btn ghost" onclick="locate()">🔄</button></div>
+<h3>${t("nearest")}</h3>${l.map(x=>`<div class="card"><span class="dist">${x.km<1?Math.round(x.km*1000)+" m":x.km.toFixed(1)+" km"}</span><b>${x.n}</b><br><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${la},${lo}&destination=${x.la},${x.lo}">➡️ ${t("dir")}</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/Akshaya+Kendram/@${x.la},${x.lo},15z">🏛️ Akshaya</a></div>`).join("")}`}
+function locate(){const c=$("cres");stopW();best=null;if(!navigator.geolocation){c.innerHTML=`<p>${t("denied")}</p>`;return}
+c.innerHTML=`<p class="acc"><span class="dot"></span>${t("finding")}</p>`;const t0=Date.now();
+const done=()=>{stopW();if(best)paint(best,true)};
+wid=navigator.geolocation.watchPosition(p=>{if(!best||p.coords.accuracy<best.coords.accuracy)best=p;const fin=best.coords.accuracy<=20||Date.now()-t0>25000;paint(best,fin);if(fin)stopW()},
+e=>{stopW();c.innerHTML=`<p><b>⚠️ ${t("denied")}</b></p>`},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+setTimeout(()=>{if(wid!==null)done()},26000)}
+function pickD(v){const d=TW.find(x=>x[0]==v)||TW.find(x=>x[0].startsWith(v.slice(0,6)));if(d)paint({coords:{latitude:d[1],longitude:d[2],accuracy:5000}},true)}
+function render(keep){chrome();$("app").innerHTML=V[tab]();if(keep){const s=$("sq");if(s){s.focus();s.setSelectionRange(99,99)}}else window.scrollTo(0,0)}
+render();
+</script></body></html>

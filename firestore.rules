@@ -1,0 +1,413 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'akshayapang@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isProvider() {
+      return isVerifiedUser() && exists(/databases/$(database)/documents/providers/$(request.auth.uid));
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'accountType', 'district', 'acceptingEnquiries', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'accountType', 'district', 'centreName', 'centreCode', 'specialties', 'acceptingEnquiries', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.accountType in ['citizen', 'provider']
+        && data.district is string && data.district.size() <= 60
+        && (!('centreName' in data) || (data.centreName is string && data.centreName.size() <= 120))
+        && (!('centreCode' in data) || (data.centreCode is string && data.centreCode.size() <= 40))
+        && (!('specialties' in data) || (data.specialties is string && data.specialties.size() <= 240))
+        && data.acceptingEnquiries is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'phone', 'whatsapp', 'crmWebhookUrl', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && (!('email' in data) || (data.email is string && data.email.size() <= 160))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 24))
+        && (!('whatsapp' in data) || (data.whatsapp is string && data.whatsapp.size() <= 120))
+        && (!('crmWebhookUrl' in data) || (data.crmWebhookUrl is string && data.crmWebhookUrl.size() <= 300))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProviderRegistry(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'centreName', 'district', 'acceptingEnquiries', 'visibility', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'centreName', 'centreCode', 'district', 'town', 'specialties', 'officeHours', 'acceptingEnquiries', 'visibility', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.centreName is string && data.centreName.size() >= 2 && data.centreName.size() <= 120
+        && (!('centreCode' in data) || (data.centreCode is string && data.centreCode.size() <= 40))
+        && data.district is string && data.district.size() >= 2 && data.district.size() <= 60
+        && (!('town' in data) || (data.town is string && data.town.size() <= 80))
+        && (!('specialties' in data) || (data.specialties is string && data.specialties.size() <= 240))
+        && (!('officeHours' in data) || (data.officeHours is string && data.officeHours.size() <= 100))
+        && data.acceptingEnquiries is bool
+        && data.visibility in ['public', 'paused']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll(['direction', 'requesterUid', 'requesterName', 'providerUid', 'serviceCategory', 'district', 'subject', 'description', 'preferredChannel', 'status', 'priority', 'visibility', 'messageCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['direction', 'requesterUid', 'requesterName', 'providerUid', 'providerName', 'serviceCategory', 'district', 'subject', 'description', 'preferredChannel', 'status', 'priority', 'visibility', 'messageCount', 'createdAt', 'updatedAt'])
+        && data.direction in ['requester_to_provider', 'provider_to_requester']
+        && data.requesterUid is string && isValidId(data.requesterUid)
+        && data.requesterName is string && data.requesterName.size() >= 1 && data.requesterName.size() <= 100
+        && data.providerUid is string && data.providerUid.size() <= 128
+        && (!('providerName' in data) || (data.providerName is string && data.providerName.size() <= 120))
+        && data.serviceCategory is string && data.serviceCategory.size() >= 2 && data.serviceCategory.size() <= 80
+        && data.district is string && data.district.size() >= 2 && data.district.size() <= 60
+        && data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 140
+        && data.description is string && data.description.size() >= 2 && data.description.size() <= 2000
+        && data.preferredChannel in ['in_app', 'akshaya_desk', 'home_visit', 'phone_callback']
+        && data.status in ['open', 'assigned', 'in_progress', 'resolved', 'closed']
+        && data.priority in ['normal', 'priority_care', 'urgent']
+        && data.visibility in ['provider_pool', 'direct']
+        && data.messageCount is int && data.messageCount >= 0 && data.messageCount <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiryMessage(data, enquiryId) {
+      return data.keys().hasAll(['enquiryId', 'senderUid', 'senderName', 'senderRole', 'body', 'createdAt'])
+        && data.keys().hasOnly(['enquiryId', 'senderUid', 'senderName', 'senderRole', 'body', 'createdAt'])
+        && data.enquiryId is string && data.enquiryId == enquiryId && isValidId(data.enquiryId)
+        && data.senderUid is string && data.senderUid == request.auth.uid && isValidId(data.senderUid)
+        && data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 100
+        && data.senderRole in ['requester', 'provider', 'admin']
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 1500
+        && data.createdAt is timestamp;
+    }
+
+    function isValidEnquiryContact(data, enquiryId) {
+      return data.keys().hasAll(['enquiryId', 'ownerUid', 'updatedAt'])
+        && data.keys().hasOnly(['enquiryId', 'ownerUid', 'callbackPhone', 'locality', 'updatedAt'])
+        && data.enquiryId is string && data.enquiryId == enquiryId && isValidId(data.enquiryId)
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && isValidId(data.ownerUid)
+        && (!('callbackPhone' in data) || (data.callbackPhone is string && data.callbackPhone.size() <= 24))
+        && (!('locality' in data) || (data.locality is string && data.locality.size() <= 120))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProviderOffer(data) {
+      return data.keys().hasAll(['providerUid', 'providerName', 'district', 'serviceCategory', 'title', 'details', 'isFreeService', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['providerUid', 'providerName', 'centreCode', 'district', 'serviceCategory', 'title', 'details', 'availability', 'isFreeService', 'status', 'createdAt', 'updatedAt'])
+        && data.providerUid is string && isValidId(data.providerUid)
+        && data.providerName is string && data.providerName.size() >= 1 && data.providerName.size() <= 120
+        && (!('centreCode' in data) || (data.centreCode is string && data.centreCode.size() <= 40))
+        && data.district is string && data.district.size() >= 2 && data.district.size() <= 60
+        && data.serviceCategory is string && data.serviceCategory.size() >= 2 && data.serviceCategory.size() <= 80
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+        && data.details is string && data.details.size() >= 3 && data.details.size() <= 1500
+        && (!('availability' in data) || (data.availability is string && data.availability.size() <= 120))
+        && data.isFreeService is bool
+        && data.status in ['active', 'paused']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBloodPost(data) {
+      return data.keys().hasAll(['authorUid', 'authorName', 'mode', 'bloodGroup', 'district', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['authorUid', 'authorName', 'mode', 'bloodGroup', 'district', 'town', 'details', 'status', 'createdAt', 'updatedAt'])
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100
+        && data.mode in ['donor', 'request']
+        && data.bloodGroup in ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']
+        && data.district is string && data.district.size() >= 2 && data.district.size() <= 60
+        && (!('town' in data) || (data.town is string && data.town.size() <= 80))
+        && (!('details' in data) || (data.details is string && data.details.size() <= 800))
+        && data.status in ['open', 'matched', 'closed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHelpPost(data) {
+      return data.keys().hasAll(['authorUid', 'authorName', 'category', 'mode', 'district', 'details', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['authorUid', 'authorName', 'category', 'mode', 'district', 'details', 'approxLat', 'approxLng', 'status', 'createdAt', 'updatedAt'])
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+        && data.mode in ['request', 'offer']
+        && data.district is string && data.district.size() >= 2 && data.district.size() <= 60
+        && data.details is string && data.details.size() >= 2 && data.details.size() <= 1200
+        && (!('approxLat' in data) || (data.approxLat is number && data.approxLat >= -90 && data.approxLat <= 90))
+        && (!('approxLng' in data) || (data.approxLng is number && data.approxLng >= -180 && data.approxLng <= 180))
+        && data.status in ['open', 'in_progress', 'resolved']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHelpGroup(data) {
+      return data.keys().hasAll(['ownerUid', 'orgName', 'category', 'district', 'services', 'visibility', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'orgName', 'category', 'district', 'services', 'websiteUrl', 'whatsappLink', 'publicHelpline', 'visibility', 'createdAt', 'updatedAt'])
+        && data.ownerUid is string && isValidId(data.ownerUid)
+        && data.orgName is string && data.orgName.size() >= 2 && data.orgName.size() <= 120
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+        && data.district is string && data.district.size() >= 2 && data.district.size() <= 60
+        && data.services is string && data.services.size() >= 2 && data.services.size() <= 1000
+        && (!('websiteUrl' in data) || (data.websiteUrl is string && data.websiteUrl.size() <= 250))
+        && (!('whatsappLink' in data) || (data.whatsappLink is string && data.whatsappLink.size() <= 250))
+        && (!('publicHelpline' in data) || (data.publicHelpline is string && data.publicHelpline.size() <= 30))
+        && data.visibility in ['public', 'archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Match Blocks ---
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list, write: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin() || (isSignedIn() && existing().accountType == 'provider'));
+      allow list: if isSignedIn() && existing().accountType == 'provider';
+      allow create: if isValidId(userId) && isVerifiedUser() && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isVerifiedUser() && (isOwner(userId) || isAdmin())
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'accountType', 'district', 'centreName', 'centreCode', 'specialties', 'acceptingEnquiries', 'updatedAt']);
+      allow delete: if false;
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(userId) && isValidId(docId) && docId == 'contact'
+          && isVerifiedUser() && isOwner(userId)
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(docId) && docId == 'contact'
+          && isVerifiedUser() && (isOwner(userId) || isAdmin())
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'whatsapp', 'crmWebhookUrl', 'updatedAt']);
+        allow delete: if false;
+      }
+    }
+
+    match /providers/{userId} {
+      allow get: if isValidId(userId) && (existing().visibility == 'public' || isOwner(userId) || isAdmin());
+      allow list: if existing().visibility == 'public';
+      allow create: if isValidId(userId) && isVerifiedUser() && isOwner(userId)
+        && isValidProviderRegistry(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isVerifiedUser() && (isOwner(userId) || isAdmin())
+        && isValidProviderRegistry(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'centreName', 'centreCode', 'district', 'town', 'specialties', 'officeHours', 'acceptingEnquiries', 'visibility', 'updatedAt']);
+      allow delete: if isValidId(userId) && isVerifiedUser() && (isOwner(userId) || isAdmin());
+    }
+
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isVerifiedUser() && (
+        existing().requesterUid == request.auth.uid ||
+        existing().providerUid == request.auth.uid ||
+        (existing().visibility == 'provider_pool' && isProvider()) ||
+        isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        existing().requesterUid == request.auth.uid ||
+        existing().providerUid == request.auth.uid ||
+        (existing().visibility == 'provider_pool' && isProvider()) ||
+        isAdmin()
+      );
+      allow create: if isValidId(enquiryId) && isVerifiedUser()
+        && isValidEnquiry(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().messageCount == 0
+        && incoming().status == 'open'
+        && (
+          (incoming().direction == 'requester_to_provider' && incoming().requesterUid == request.auth.uid) ||
+          (incoming().direction == 'provider_to_requester' && incoming().providerUid == request.auth.uid && isProvider())
+        );
+      allow update: if isValidId(enquiryId) && isVerifiedUser()
+        && isValidEnquiry(incoming())
+        && incoming().requesterUid == existing().requesterUid
+        && incoming().direction == existing().direction
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().status != 'closed' && (
+              // Action 1: Provider claims an open pool ticket
+              (isProvider() && existing().visibility == 'provider_pool' && existing().providerUid == '' && incoming().providerUid == request.auth.uid && incoming().status == 'assigned' && incoming().diff(existing()).affectedKeys().hasOnly(['providerUid', 'providerName', 'status', 'updatedAt'])) ||
+              // Action 2: Assigned provider updates CRM workflow status
+              (existing().providerUid == request.auth.uid && incoming().providerUid == existing().providerUid && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'priority', 'updatedAt'])) ||
+              // Action 3: Requester updates subject/description/channel or closes their enquiry
+              (existing().requesterUid == request.auth.uid && incoming().providerUid == existing().providerUid && incoming().diff(existing()).affectedKeys().hasOnly(['subject', 'description', 'preferredChannel', 'status', 'updatedAt'])) ||
+              // Action 4: Participant increments message count alongside a message write
+              ((existing().requesterUid == request.auth.uid || existing().providerUid == request.auth.uid || (existing().visibility == 'provider_pool' && isProvider())) && incoming().messageCount == existing().messageCount + 1 && incoming().diff(existing()).affectedKeys().hasOnly(['messageCount', 'updatedAt']))
+            )
+          )
+        );
+      allow delete: if isValidId(enquiryId) && isAdmin();
+
+      match /messages/{messageId} {
+        allow get: if isValidId(enquiryId) && isValidId(messageId) && isVerifiedUser() && (
+          get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.requesterUid == request.auth.uid ||
+          get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.providerUid == request.auth.uid ||
+          (get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.visibility == 'provider_pool' && isProvider()) ||
+          isAdmin()
+        );
+        allow list: if isValidId(enquiryId) && isVerifiedUser() && (
+          get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.requesterUid == request.auth.uid ||
+          get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.providerUid == request.auth.uid ||
+          (get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.visibility == 'provider_pool' && isProvider()) ||
+          isAdmin()
+        );
+        allow create: if isValidId(enquiryId) && isValidId(messageId) && isVerifiedUser()
+          && isValidEnquiryMessage(incoming(), enquiryId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/enquiries/$(enquiryId))
+          && get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.status != 'closed'
+          && (
+            (get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.requesterUid == request.auth.uid && incoming().senderRole == 'requester') ||
+            (get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.providerUid == request.auth.uid && incoming().senderRole == 'provider') ||
+            (get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.visibility == 'provider_pool' && isProvider() && incoming().senderRole == 'provider') ||
+            (isAdmin() && incoming().senderRole == 'admin')
+          );
+        allow update, delete: if false;
+      }
+
+      match /contact/{docId} {
+        allow get: if isValidId(enquiryId) && isValidId(docId) && isVerifiedUser() && (
+          get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.requesterUid == request.auth.uid ||
+          get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.providerUid == request.auth.uid ||
+          isAdmin()
+        );
+        allow list: if isValidId(enquiryId) && isVerifiedUser() && (
+          get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.requesterUid == request.auth.uid ||
+          get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.providerUid == request.auth.uid ||
+          isAdmin()
+        );
+        allow create, update: if isValidId(enquiryId) && isValidId(docId) && docId == 'details'
+          && isVerifiedUser()
+          && isValidEnquiryContact(incoming(), enquiryId)
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/enquiries/$(enquiryId))
+          && get(/databases/$(database)/documents/enquiries/$(enquiryId)).data.requesterUid == request.auth.uid;
+        allow delete: if false;
+      }
+    }
+
+    match /provider_offers/{offerId} {
+      allow get: if isValidId(offerId) && (existing().status == 'active' || (isSignedIn() && existing().providerUid == request.auth.uid) || isAdmin());
+      allow list: if existing().status == 'active' || (isSignedIn() && existing().providerUid == request.auth.uid);
+      allow create: if isValidId(offerId) && isVerifiedUser() && isProvider()
+        && isValidProviderOffer(incoming())
+        && incoming().providerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(offerId) && isVerifiedUser() && (existing().providerUid == request.auth.uid || isAdmin())
+        && isValidProviderOffer(incoming())
+        && incoming().providerUid == existing().providerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'details', 'serviceCategory', 'district', 'availability', 'isFreeService', 'status', 'updatedAt']);
+      allow delete: if isValidId(offerId) && isVerifiedUser() && (existing().providerUid == request.auth.uid || isAdmin());
+    }
+
+    match /blood_posts/{postId} {
+      allow get: if isValidId(postId) && (existing().status in ['open', 'matched'] || (isSignedIn() && existing().authorUid == request.auth.uid) || isAdmin());
+      allow list: if existing().status in ['open', 'matched'];
+      allow create: if isValidId(postId) && isVerifiedUser()
+        && isValidBloodPost(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(postId) && isVerifiedUser() && (existing().authorUid == request.auth.uid || isAdmin())
+        && isValidBloodPost(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status != 'closed'
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'details', 'town', 'updatedAt']);
+      allow delete: if isValidId(postId) && isVerifiedUser() && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    match /help_posts/{postId} {
+      allow get: if isValidId(postId) && (existing().status in ['open', 'in_progress'] || (isSignedIn() && existing().authorUid == request.auth.uid) || isAdmin());
+      allow list: if existing().status in ['open', 'in_progress'];
+      allow create: if isValidId(postId) && isVerifiedUser()
+        && isValidHelpPost(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(postId) && isVerifiedUser() && (existing().authorUid == request.auth.uid || isAdmin())
+        && isValidHelpPost(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status != 'resolved'
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'details', 'updatedAt']);
+      allow delete: if isValidId(postId) && isVerifiedUser() && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    match /groups/{groupId} {
+      allow get: if isValidId(groupId) && (existing().visibility == 'public' || (isSignedIn() && existing().ownerUid == request.auth.uid) || isAdmin());
+      allow list: if existing().visibility == 'public';
+      allow create: if isValidId(groupId) && isVerifiedUser()
+        && isValidHelpGroup(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(groupId) && isVerifiedUser() && (existing().ownerUid == request.auth.uid || isAdmin())
+        && isValidHelpGroup(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['orgName', 'category', 'district', 'services', 'websiteUrl', 'whatsappLink', 'publicHelpline', 'visibility', 'updatedAt']);
+      allow delete: if isValidId(groupId) && isVerifiedUser() && (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+  }
+}
