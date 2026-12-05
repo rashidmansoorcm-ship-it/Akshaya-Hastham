@@ -6,6 +6,7 @@ import {
   FileCheck2,
   HeartHandshake,
   Home,
+  LayoutGrid,
   MessageSquareText,
   Moon,
   PhoneCall,
@@ -15,6 +16,7 @@ import {
 import { AkshayaCRM, CrmPrefill } from './components/AkshayaCRM';
 import { CommunityHub } from './components/CommunityHub';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { MainMenuSheet } from './components/MainMenuSheet';
 import { NearbyLocator } from './components/NearbyLocator';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { ServicesView } from './components/ServicesView';
@@ -59,6 +61,8 @@ export default function App() {
   const [authError, setAuthError] = useState('');
   const [crmPrefill, setCrmPrefill] = useState<CrmPrefill | null>(null);
   const [myCoords, setMyCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [mainMenuOpen, setMainMenuOpen] = useState(false);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   useEffect(() => {
     document.documentElement.lang = LANG_CODES[lang];
@@ -123,17 +127,28 @@ export default function App() {
     navigateTab('crm');
   };
 
-  const handleConnectInCrm = (prefill: CrmPrefill) => {
-    setCrmPrefill(prefill);
+  const handleConnectInCrm = (prefill?: CrmPrefill) => {
+    setCrmPrefill(prefill ?? null);
     navigateTab('crm');
   };
 
-  const navItems: { id: AppTab; label: string; icon: React.ReactNode }[] = [
-    { id: 'home', label: tr('navHome', lang), icon: <Home className="h-5 w-5" /> },
-    { id: 'services', label: tr('navServices', lang), icon: <FileCheck2 className="h-5 w-5" /> },
-    { id: 'nearby', label: tr('navNearby', lang), icon: <Compass className="h-5 w-5" /> },
-    { id: 'community', label: tr('navCommunity', lang), icon: <Users className="h-5 w-5" /> },
-    { id: 'crm', label: tr('navCrm', lang), icon: <MessageSquareText className="h-5 w-5" /> },
+  const handleNavigateFromMain = (nextTab: AppTab, nextSubTab?: CommunitySubTab) => {
+    if (nextSubTab) {
+      setCommunitySubTab(nextSubTab);
+    }
+    navigateTab(nextTab);
+  };
+
+  type BarItem =
+    | { kind: 'tab'; id: AppTab; label: string; icon: React.ReactNode }
+    | { kind: 'main'; label: string; icon: React.ReactNode };
+
+  const barItems: BarItem[] = [
+    { kind: 'tab', id: 'home', label: tr('navHome', lang), icon: <Home className="h-5 w-5" /> },
+    { kind: 'tab', id: 'services', label: tr('navServices', lang), icon: <FileCheck2 className="h-5 w-5" /> },
+    { kind: 'main', label: tr('navMain', lang), icon: <LayoutGrid className="h-5 w-5" /> },
+    { kind: 'tab', id: 'nearby', label: tr('navNearby', lang), icon: <Compass className="h-5 w-5" /> },
+    { kind: 'tab', id: 'community', label: tr('navCommunity', lang), icon: <Users className="h-5 w-5" /> },
   ];
 
   return (
@@ -159,25 +174,44 @@ export default function App() {
               </span>
             </button>
 
-            {/* Zone 2: Single-line navigation links */}
+            {/* Zone 2: Single-line navigation links with Main at center */}
             <nav
               aria-label="Primary navigation"
               className="hidden items-center gap-6 md:flex"
             >
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => navigateTab(item.id)}
-                  className={`min-h-[40px] border-b-2 px-1 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                    tab === item.id
-                      ? 'border-[#0f2d7a] text-[#0f2d7a] dark:border-sky-400 dark:text-sky-400'
-                      : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+              {barItems.map((item) => {
+                if (item.kind === 'main') {
+                  return (
+                    <button
+                      key="main-desktop"
+                      type="button"
+                      onClick={() => setMainMenuOpen(true)}
+                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                        mainMenuOpen || tab === 'crm'
+                          ? 'bg-[#0f2d7a] text-white dark:bg-sky-500 dark:text-slate-950'
+                          : 'bg-blue-50 text-[#0f2d7a] hover:bg-blue-100 dark:bg-slate-800 dark:text-sky-300 dark:hover:bg-slate-700'
+                      }`}
+                    >
+                      <LayoutGrid className="h-4 w-4 shrink-0" />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                }
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => navigateTab(item.id)}
+                    className={`min-h-[40px] border-b-2 px-1 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      tab === item.id
+                        ? 'border-[#0f2d7a] text-[#0f2d7a] dark:border-sky-400 dark:text-sky-400'
+                        : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
             </nav>
 
             {/* Zone 3: Single Primary Action */}
@@ -305,38 +339,51 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-                  <div className="flex items-center gap-4">
-                    <img
-                      src="/assets/aistudio/People_Link_Community_Service_Logo_b14afb35.png"
-                      alt="People Link Akshaya Hastham Official Logo"
-                      referrerPolicy="no-referrer"
-                      className="h-24 w-24 rounded-2xl border border-slate-200 object-cover dark:border-slate-700"
+                <div className="flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="relative min-h-[260px] flex-1 bg-slate-100 dark:bg-slate-800">
+                    {!heroImgFailed ? (
+                      <img
+                        src="/src/assets/images/hero_akshaya_care_hug_1796469156725.jpg"
+                        alt="Akshaya centre staff hugging and comforting a distressed person"
+                        referrerPolicy="no-referrer"
+                        onError={() => setHeroImgFailed(true)}
+                        className="h-full w-full object-cover lg:h-full"
+                      />
+                    ) : (
+                      <div className="flex h-full min-h-[260px] flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-sky-100 p-6 text-center dark:from-slate-800 dark:to-slate-900">
+                        <span className="text-5xl" role="img" aria-label="Care and support">
+                          🤗
+                        </span>
+                        <p className="mt-2 text-sm font-bold text-slate-800 dark:text-slate-100">
+                          Akshaya Staff Care &amp; Support
+                        </p>
+                      </div>
+                    )}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"
                     />
-                    <div>
-                      <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                    <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                      <p className="text-xs font-semibold text-sky-200">
                         People Link · Akshaya Hastham
-                      </h2>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                        Offline-cached web portal &amp; installable Android app backed by distributed cloud sync.
+                      </p>
+                      <p className="mt-1 text-sm font-bold leading-snug">
+                        Compassionate human support first — Akshaya staff standing beside every citizen in distress.
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-5 grid grid-cols-2 gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
+                  <div className="grid grid-cols-2 gap-3 border-t border-slate-200 p-4 dark:border-slate-800">
                     <button
                       type="button"
-                      onClick={() => {
-                        setCommunitySubTab('offers');
-                        navigateTab('community');
-                      }}
+                      onClick={() => setMainMenuOpen(true)}
                       className="rounded-xl border border-slate-200 p-3 text-left transition-colors hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800"
                     >
                       <p className="text-xs font-semibold text-[#0f2d7a] dark:text-sky-400">
-                        Provider Camps
+                        ⚡ Quick Shortcuts
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-                        Free Akshaya outreach desks
+                        Ask help or pick a service
                       </p>
                     </button>
                     <button
@@ -348,7 +395,7 @@ export default function App() {
                       className="rounded-xl border border-slate-200 p-3 text-left transition-colors hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800"
                     >
                       <p className="text-xs font-semibold text-red-700 dark:text-red-400">
-                        Blood &amp; Care
+                        🩸 Blood &amp; Care
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                         Donors &amp; priority welfare
@@ -566,13 +613,37 @@ export default function App() {
           )}
         </main>
 
-        {/* Mobile Bottom Thumb-Zone Navigation (md:hidden, compact 60px) */}
+        {/* Mobile Bottom Thumb-Zone Navigation (md:hidden, compact 60px, Main centered) */}
         <nav
           aria-label="Mobile navigation"
           className="fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-slate-900/95"
         >
-          <div className="grid h-15 grid-cols-5 items-center">
-            {navItems.map((item) => {
+          <div className="grid h-16 grid-cols-5 items-center">
+            {barItems.map((item) => {
+              if (item.kind === 'main') {
+                const isMainHighlighted = mainMenuOpen || tab === 'crm';
+                return (
+                  <button
+                    key="main-mobile"
+                    type="button"
+                    onClick={() => setMainMenuOpen(true)}
+                    className="flex min-h-[48px] flex-col items-center justify-center"
+                  >
+                    <span
+                      className={`flex h-9 w-12 items-center justify-center rounded-xl shadow-sm transition-transform active:scale-95 ${
+                        isMainHighlighted
+                          ? 'bg-blue-900 text-white dark:bg-sky-400 dark:text-slate-950'
+                          : 'bg-[#0f2d7a] text-white dark:bg-sky-500 dark:text-slate-950'
+                      }`}
+                    >
+                      {item.icon}
+                    </span>
+                    <span className="mt-0.5 text-[10px] font-bold leading-none text-[#0f2d7a] dark:text-sky-400">
+                      {item.label}
+                    </span>
+                  </button>
+                );
+              }
               const active = tab === item.id;
               return (
                 <button
@@ -592,6 +663,14 @@ export default function App() {
             })}
           </div>
         </nav>
+
+        <MainMenuSheet
+          open={mainMenuOpen}
+          lang={lang}
+          onClose={() => setMainMenuOpen(false)}
+          onNavigateTab={handleNavigateFromMain}
+          onLaunchCrm={handleConnectInCrm}
+        />
 
         <OfflineIndicator />
       </div>
