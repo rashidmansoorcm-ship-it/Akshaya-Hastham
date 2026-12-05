@@ -304,15 +304,15 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
     <section className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
+          <h2 className="text-xl font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
             {tr('navCommunity', lang)} &amp; Free Public Support
           </h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-[#525c8a] dark:text-[#b5bce0]">
             Real-time distributed directory for blood donation, priority care, NGOs, and Akshaya service camps.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1.5 dark:bg-slate-900">
+        <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#fbdce7]/70 p-1.5 dark:bg-[#141c4a]">
           {(
             [
               ['blood', `🩸 ${tr('tabBlood', lang)}`],
@@ -327,8 +327,8 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
               onClick={() => onChangeSubTab(id)}
               className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 subTab === id
-                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-[#1b2a6b] text-white shadow-sm dark:bg-[#f7a9c8] dark:text-[#0a1030]'
+                  : 'text-[#1b2a6b] hover:bg-white/60 dark:text-[#b5bce0] dark:hover:text-white'
               }`}
             >
               {label}
@@ -349,7 +349,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
           aria-label="Filter by District"
           value={districtFilter}
           onChange={(e) => setDistrictFilter(e.target.value)}
-          className="min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="min-h-[42px] rounded-xl border border-[#e8bfd1] bg-white px-3.5 py-2 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#fdeef3]"
         >
           <option value="">All Districts</option>
           {KERALA_DISTRICTS.map((d) => (
@@ -364,7 +364,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             aria-label="Filter by Blood Group"
             value={bloodGroupFilter}
             onChange={(e) => setBloodGroupFilter(e.target.value)}
-            className="min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="min-h-[42px] rounded-xl border border-[#e8bfd1] bg-white px-3.5 py-2 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#fdeef3]"
           >
             <option value="">All Blood Groups</option>
             {BLOOD_GROUPS.map((g) => (
@@ -380,7 +380,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             aria-label="Filter by Group Category"
             value={groupCategoryFilter}
             onChange={(e) => setGroupCategoryFilter(e.target.value)}
-            className="min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="min-h-[42px] rounded-xl border border-[#e8bfd1] bg-white px-3.5 py-2 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#fdeef3]"
           >
             <option value="">All Categories</option>
             {GROUP_CATEGORIES.map((c) => (
@@ -395,22 +395,22 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       {/* BLOOD SUBTAB */}
       {subTab === 'blood' && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+          <div className="rounded-2xl border border-[#efd0de] bg-white p-5 lg:col-span-5 dark:border-[#2a3478] dark:bg-[#141c4a]">
+            <h3 className="text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
               Register Blood Donor or Urgent Request
             </h3>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-[#525c8a] dark:text-[#b5bce0]">
               Personal phone numbers are never exposed publicly. Responders connect safely through private CRM messaging.
             </p>
             <form onSubmit={handleSubmitBlood} className="mt-4 space-y-3">
-              <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+              <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#fbdce7]/70 p-1 dark:bg-[#0e153b]">
                 <button
                   type="button"
                   onClick={() => setBloodMode('donor')}
                   className={`min-h-[38px] rounded-lg text-xs font-semibold ${
                     bloodMode === 'donor'
-                      ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white'
-                      : 'text-slate-600 dark:text-slate-300'
+                      ? 'bg-[#1b2a6b] text-white shadow-sm dark:bg-[#f7a9c8] dark:text-[#0a1030]'
+                      : 'text-[#1b2a6b] dark:text-[#b5bce0]'
                   }`}
                 >
                   Offer Blood (Donor)
@@ -421,7 +421,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   className={`min-h-[38px] rounded-lg text-xs font-semibold ${
                     bloodMode === 'request'
                       ? 'bg-red-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-300'
+                      : 'text-[#1b2a6b] dark:text-[#b5bce0]'
                   }`}
                 >
                   Request Blood
@@ -430,13 +430,13 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                     Blood Group
                   </label>
                   <select
                     value={bloodGroup}
                     onChange={(e) => setBloodGroup(e.target.value as BloodGroup)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                   >
                     {BLOOD_GROUPS.map((g) => (
                       <option key={g} value={g}>
@@ -446,13 +446,13 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                     District
                   </label>
                   <select
                     value={bloodDistrict}
                     onChange={(e) => setBloodDistrict(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                   >
                     {KERALA_DISTRICTS.map((d) => (
                       <option key={d} value={d}>
@@ -464,7 +464,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                   Town / Hospital Area
                 </label>
                 <input
@@ -472,12 +472,12 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   value={bloodTown}
                   onChange={(e) => setBloodTown(e.target.value)}
                   placeholder="e.g. Manjeri Medical College"
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3.5 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                   Notes / Urgency
                 </label>
                 <textarea
@@ -485,13 +485,13 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   value={bloodDetails}
                   onChange={(e) => setBloodDetails(e.target.value)}
                   placeholder="Units needed or preferred availability window"
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] p-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="min-h-[44px] w-full rounded-xl bg-[#0f2d7a] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 dark:bg-sky-500 dark:text-slate-950"
+                className="min-h-[44px] w-full rounded-xl bg-[#d93b75] px-4 py-2 text-sm font-semibold text-white hover:bg-[#c02d63] dark:bg-[#ff7aa8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
               >
                 {user ? tr('submit', lang) : tr('signIn', lang)}
               </button>
@@ -500,21 +500,21 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
 
           <div className="space-y-3 lg:col-span-7">
             {loading ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-[#efd0de] bg-white p-6 text-sm text-[#525c8a] dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#b5bce0]">
                 Loading blood network…
               </div>
             ) : filteredBlood.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-[#efd0de] bg-white p-6 text-sm text-[#525c8a] dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#b5bce0]">
                 {tr('noItems', lang)}
               </div>
             ) : (
               filteredBlood.map((item) => (
                 <article
                   key={item.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-2xl border border-[#efd0de] bg-white p-4 dark:border-[#2a3478] dark:bg-[#141c4a]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <div className="flex items-center gap-2 text-xs text-[#525c8a] dark:text-[#b5bce0]">
                       <span
                         className={`font-mono-tabular font-bold ${
                           item.mode === 'request' ? 'text-red-600 dark:text-red-400' : 'text-emerald-700 dark:text-emerald-400'
@@ -534,11 +534,11 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                       )}
                     </div>
                   </div>
-                  <h4 className="mt-1.5 font-semibold text-slate-900 dark:text-slate-100">
+                  <h4 className="mt-1.5 font-semibold text-[#0f1a3a] dark:text-[#fdeef3]">
                     {item.authorName}
                   </h4>
                   {item.details && (
-                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{item.details}</p>
+                    <p className="mt-1 text-sm text-[#354070] dark:text-[#d9dff7]">{item.details}</p>
                   )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button
@@ -552,7 +552,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                           subject: `${item.bloodGroup} blood ${item.mode === 'request' ? 'support' : 'coordination'} in ${item.district}`,
                         })
                       }
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0f2d7a] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-900 dark:bg-sky-500 dark:text-slate-950"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#1b2a6b] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#131e52] dark:bg-[#f7a9c8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
                     >
                       <MessageSquarePlus className="h-3.5 w-3.5" />
                       <span>Connect via CRM</span>
@@ -561,7 +561,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                       <button
                         type="button"
                         onClick={() => handleCloseOwnBlood(item.id)}
-                        className="min-h-[40px] rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                        className="min-h-[40px] rounded-xl border border-[#e8bfd1] px-3 py-1.5 text-xs font-semibold text-[#1b2a6b] hover:bg-[#fbdce7]/60 dark:border-[#303c8a] dark:text-[#f7a9c8] dark:hover:bg-[#232d6b]"
                       >
                         Mark Completed
                       </button>
@@ -577,22 +577,22 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       {/* PRIORITY HELP SUBTAB */}
       {subTab === 'help' && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+          <div className="rounded-2xl border border-[#efd0de] bg-white p-5 lg:col-span-5 dark:border-[#2a3478] dark:bg-[#141c4a]">
+            <h3 className="text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
               {tr('priorityTitle', lang)}
             </h3>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-[#525c8a] dark:text-[#b5bce0]">
               {tr('priorityDesc', lang)}
             </p>
             <form onSubmit={handleSubmitHelp} className="mt-4 space-y-3">
-              <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+              <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#fbdce7]/70 p-1 dark:bg-[#0e153b]">
                 <button
                   type="button"
                   onClick={() => setHelpMode('request')}
                   className={`min-h-[38px] rounded-lg text-xs font-semibold ${
                     helpMode === 'request'
-                      ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white'
-                      : 'text-slate-600 dark:text-slate-300'
+                      ? 'bg-[#1b2a6b] text-white shadow-sm dark:bg-[#f7a9c8] dark:text-[#0a1030]'
+                      : 'text-[#1b2a6b] dark:text-[#b5bce0]'
                   }`}
                 >
                   Requesting Help
@@ -603,7 +603,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   className={`min-h-[38px] rounded-lg text-xs font-semibold ${
                     helpMode === 'offer'
                       ? 'bg-emerald-700 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-300'
+                      : 'text-[#1b2a6b] dark:text-[#b5bce0]'
                   }`}
                 >
                   Offering Help
@@ -611,13 +611,13 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                   Category
                 </label>
                 <select
                   value={helpCategory}
                   onChange={(e) => setHelpCategory(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                 >
                   {HELP_CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -628,13 +628,13 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                   District
                 </label>
                 <select
                   value={helpDistrict}
                   onChange={(e) => setHelpDistrict(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                 >
                   {KERALA_DISTRICTS.map((d) => (
                     <option key={d} value={d}>
@@ -645,7 +645,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                   Details
                 </label>
                 <textarea
@@ -654,16 +654,16 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   value={helpDetails}
                   onChange={(e) => setHelpDetails(e.target.value)}
                   placeholder="Describe needed support, home-visit requirement, or volunteer availability"
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] p-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                 />
               </div>
 
-              <label className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+              <label className="flex items-center gap-2 text-xs font-medium text-[#354070] dark:text-[#d9dff7]">
                 <input
                   type="checkbox"
                   checked={attachGps}
                   onChange={(e) => setAttachGps(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300"
+                  className="h-4 w-4 rounded border-[#e8bfd1] accent-[#d93b75]"
                 />
                 <span>
                   Attach approximate GPS coordinates{' '}
@@ -673,7 +673,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
 
               <button
                 type="submit"
-                className="min-h-[44px] w-full rounded-xl bg-[#0f2d7a] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 dark:bg-sky-500 dark:text-slate-950"
+                className="min-h-[44px] w-full rounded-xl bg-[#d93b75] px-4 py-2 text-sm font-semibold text-white hover:bg-[#c02d63] dark:bg-[#ff7aa8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
               >
                 {user ? tr('submit', lang) : tr('signIn', lang)}
               </button>
@@ -682,21 +682,21 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
 
           <div className="space-y-3 lg:col-span-7">
             {loading ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-[#efd0de] bg-white p-6 text-sm text-[#525c8a] dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#b5bce0]">
                 Loading community help board…
               </div>
             ) : filteredHelp.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-[#efd0de] bg-white p-6 text-sm text-[#525c8a] dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#b5bce0]">
                 {tr('noItems', lang)}
               </div>
             ) : (
               filteredHelp.map((post) => (
                 <article
                   key={post.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-2xl border border-[#efd0de] bg-white p-4 dark:border-[#2a3478] dark:bg-[#141c4a]"
                 >
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold text-slate-800 dark:text-slate-200">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#525c8a] dark:text-[#b5bce0]">
+                    <span className="font-semibold text-[#c82d63] dark:text-[#ff7aa8]">
                       {post.category}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -704,10 +704,10 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                     <span aria-hidden="true">·</span>
                     <span>{post.district}</span>
                   </div>
-                  <h4 className="mt-1.5 font-semibold text-slate-900 dark:text-slate-100">
+                  <h4 className="mt-1.5 font-semibold text-[#0f1a3a] dark:text-[#fdeef3]">
                     {post.authorName}
                   </h4>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{post.details}</p>
+                  <p className="mt-1 text-sm text-[#354070] dark:text-[#d9dff7]">{post.details}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       type="button"
@@ -720,7 +720,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                           subject: `${post.category} — ${post.mode === 'request' ? 'Offering support' : 'Requesting help'}`,
                         })
                       }
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0f2d7a] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-900 dark:bg-sky-500 dark:text-slate-950"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#1b2a6b] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#131e52] dark:bg-[#f7a9c8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
                     >
                       <HeartHandshake className="h-3.5 w-3.5" />
                       <span>Connect via CRM</span>
@@ -730,7 +730,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                         href={`https://www.google.com/maps?q=${post.approxLat},${post.approxLng}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#e8bfd1] px-3 py-1.5 text-xs font-semibold text-[#1b2a6b] hover:bg-[#fbdce7]/60 dark:border-[#303c8a] dark:text-[#f7a9c8] dark:hover:bg-[#232d6b]"
                       >
                         <MapPin className="h-3.5 w-3.5" />
                         <span>View Map Area</span>
@@ -740,7 +740,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                       <button
                         type="button"
                         onClick={() => handleResolveOwnHelp(post.id)}
-                        className="min-h-[40px] rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                        className="min-h-[40px] rounded-xl border border-[#e8bfd1] px-3 py-1.5 text-xs font-semibold text-[#1b2a6b] hover:bg-[#fbdce7]/60 dark:border-[#303c8a] dark:text-[#f7a9c8] dark:hover:bg-[#232d6b]"
                       >
                         Mark Resolved
                       </button>
@@ -757,11 +757,11 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       {subTab === 'offers' && (
         <div className="space-y-3">
           {loading ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-[#efd0de] bg-white p-6 text-sm text-[#525c8a] dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#b5bce0]">
               Loading active Akshaya provider camps &amp; offers…
             </div>
           ) : filteredOffers.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-[#efd0de] bg-white p-6 text-sm text-[#525c8a] dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#b5bce0]">
               No active provider outreach camps listed yet. Registered Akshaya Providers can publish free service camps from the Akshaya CRM tab.
             </div>
           ) : (
@@ -769,10 +769,10 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
               {filteredOffers.map((offer) => (
                 <article
                   key={offer.id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                  className="flex flex-col justify-between rounded-2xl border border-[#efd0de] bg-white p-5 dark:border-[#2a3478] dark:bg-[#141c4a]"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#525c8a] dark:text-[#b5bce0]">
                       <span className="font-semibold text-emerald-700 dark:text-emerald-400">
                         {offer.isFreeService ? 'Free Public Service' : 'Akshaya Desk'}
                       </span>
@@ -781,15 +781,15 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                       <span aria-hidden="true">·</span>
                       <span>{offer.serviceCategory}</span>
                     </div>
-                    <h3 className="mt-1.5 text-base font-bold text-slate-900 dark:text-slate-100">
+                    <h3 className="mt-1.5 text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
                       {offer.title}
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">
+                    <p className="mt-1 text-xs font-medium text-[#525c8a] dark:text-[#b5bce0]">
                       Provider: {offer.providerName}
                       {offer.centreCode ? ` (${offer.centreCode})` : ''}
                       {offer.availability ? ` · ${offer.availability}` : ''}
                     </p>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{offer.details}</p>
+                    <p className="mt-2 text-sm text-[#354070] dark:text-[#d9dff7]">{offer.details}</p>
                   </div>
                   <button
                     type="button"
@@ -802,7 +802,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                         subject: `Enquiry regarding: ${offer.title}`,
                       })
                     }
-                    className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#0f2d7a] px-4 py-2 text-xs font-semibold text-white hover:bg-blue-900 dark:bg-sky-500 dark:text-slate-950"
+                    className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#d93b75] px-4 py-2 text-xs font-semibold text-white hover:bg-[#c02d63] dark:bg-[#ff7aa8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
                   >
                     <MessageSquarePlus className="h-4 w-4" />
                     <span>Connect with Provider</span>
@@ -819,7 +819,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-7">
             {allGroups.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-[#efd0de] bg-white p-6 text-sm text-[#525c8a] dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#b5bce0]">
                 {tr('noItems', lang)}
               </div>
             ) : (
@@ -829,10 +829,10 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                 return (
                   <article
                     key={grp.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                    className="rounded-2xl border border-[#efd0de] bg-white p-4 dark:border-[#2a3478] dark:bg-[#141c4a]"
                   >
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                      <span>{grp.category}</span>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#525c8a] dark:text-[#b5bce0]">
+                      <span className="font-semibold text-[#c82d63] dark:text-[#ff7aa8]">{grp.category}</span>
                       <span aria-hidden="true">·</span>
                       <span>{grp.district}</span>
                       {grp.seed && (
@@ -844,17 +844,17 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                         </>
                       )}
                     </div>
-                    <h4 className="mt-1.5 text-base font-bold text-slate-900 dark:text-slate-100">
+                    <h4 className="mt-1.5 text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
                       {grp.orgName}
                     </h4>
-                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{grp.services}</p>
+                    <p className="mt-1 text-sm text-[#354070] dark:text-[#d9dff7]">{grp.services}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {web && (
                         <a
                           href={web}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0f2d7a] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-900 dark:bg-sky-500 dark:text-slate-950"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#1b2a6b] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#131e52] dark:bg-[#f7a9c8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
                         >
                           <Globe className="h-3.5 w-3.5" />
                           <span>Website</span>
@@ -866,7 +866,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                           href={wa}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#f2c4d6] bg-[#fbdce7] px-3.5 py-1.5 text-xs font-semibold text-[#1b2a6b] hover:bg-[#f7c8d9] dark:border-[#3a4696] dark:bg-[#232d6b] dark:text-[#f7a9c8] dark:hover:bg-[#2e3a85]"
                         >
                           <span>WhatsApp</span>
                         </a>
@@ -874,7 +874,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                       {grp.publicHelpline && (
                         <a
                           href={`tel:${grp.publicHelpline}`}
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#e8bfd1] px-3.5 py-1.5 text-xs font-semibold text-[#1b2a6b] hover:bg-[#fbdce7]/60 dark:border-[#303c8a] dark:text-[#fdeef3] dark:hover:bg-[#232d6b]"
                         >
                           <Phone className="h-3.5 w-3.5" />
                           <span className="font-mono-tabular">{grp.publicHelpline}</span>
@@ -887,16 +887,16 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+          <div className="rounded-2xl border border-[#efd0de] bg-white p-5 lg:col-span-5 dark:border-[#2a3478] dark:bg-[#141c4a]">
+            <h3 className="text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
               Register Social Help Group or NGO
             </h3>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-[#525c8a] dark:text-[#b5bce0]">
               Publish your organisation’s website, WhatsApp group, or public office helpline free of charge.
             </p>
             <form onSubmit={handleSubmitGroup} className="mt-4 space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                   Organisation Name
                 </label>
                 <input
@@ -904,18 +904,18 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   required
                   value={grpName}
                   onChange={(e) => setGrpName(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3.5 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                     Category
                   </label>
                   <select
                     value={grpCategory}
                     onChange={(e) => setGrpCategory(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                   >
                     {GROUP_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -925,13 +925,13 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                     District
                   </label>
                   <select
                     value={grpDistrict}
                     onChange={(e) => setGrpDistrict(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                   >
                     <option value="All Kerala">All Kerala</option>
                     {KERALA_DISTRICTS.map((d) => (
@@ -943,7 +943,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                   Services Offered
                 </label>
                 <textarea
@@ -951,11 +951,11 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   required
                   value={grpServices}
                   onChange={(e) => setGrpServices(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] p-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                   Website URL (optional)
                 </label>
                 <input
@@ -963,12 +963,12 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   value={grpWebsite}
                   onChange={(e) => setGrpWebsite(e.target.value)}
                   placeholder="https://"
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3.5 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                     WhatsApp Group / No.
                   </label>
                   <input
@@ -976,11 +976,11 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                     value={grpWhatsapp}
                     onChange={(e) => setGrpWhatsapp(e.target.value)}
                     placeholder="https://chat.whatsapp.com/..."
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]">
                     Public Office Helpline
                   </label>
                   <input
@@ -988,13 +988,13 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                     value={grpHelpline}
                     onChange={(e) => setGrpHelpline(e.target.value)}
                     placeholder="0471-xxxxxxx"
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-3 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
                   />
                 </div>
               </div>
               <button
                 type="submit"
-                className="min-h-[44px] w-full rounded-xl bg-[#0f2d7a] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 dark:bg-sky-500 dark:text-slate-950"
+                className="min-h-[44px] w-full rounded-xl bg-[#d93b75] px-4 py-2 text-sm font-semibold text-white hover:bg-[#c02d63] dark:bg-[#ff7aa8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
               >
                 {user ? tr('submit', lang) : tr('signIn', lang)}
               </button>

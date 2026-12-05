@@ -35,15 +35,15 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
       }
 
       return (
-        <div className="mx-auto my-8 max-w-xl rounded-2xl border border-red-200 bg-white p-6 text-slate-900 dark:border-red-900/50 dark:bg-slate-900 dark:text-slate-100">
-          <h2 className="text-lg font-bold text-red-700 dark:text-red-400">
+        <div className="mx-auto my-8 max-w-xl rounded-2xl border border-pink-200 bg-white p-6 text-[#0f1a3a] dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#fdeef3]">
+          <h2 className="text-lg font-bold text-[#c82d63] dark:text-[#ff7aa8]">
             Something interrupted this action
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{friendly}</p>
+          <p className="mt-2 text-sm text-[#525c8a] dark:text-[#b5bce0]">{friendly}</p>
           <button
             type="button"
             onClick={() => this.setState({ hasError: false, message: '' })}
-            className="mt-4 min-h-[44px] rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 dark:bg-sky-500 dark:text-slate-950"
+            className="mt-4 min-h-[44px] rounded-xl bg-[#1b2a6b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#131e52] dark:bg-[#f7a9c8] dark:text-[#0a1030]"
           >
             Try Again
           </button>

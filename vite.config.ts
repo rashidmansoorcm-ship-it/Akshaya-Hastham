@@ -25,8 +25,8 @@ export default defineConfig(() => {
           short_name: 'People Link',
           description:
             'Free public Akshaya e-service portal, Android app, nearby centre locator, emergency & blood network, and Akshaya CRM help desk.',
-          theme_color: '#0f2d7a',
-          background_color: '#f8fafc',
+          theme_color: '#1b2a6b',
+          background_color: '#fdf3f7',
           display: 'standalone',
           start_url: '/',
           scope: '/',
