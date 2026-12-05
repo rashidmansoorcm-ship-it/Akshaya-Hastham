@@ -1,12 +1,12 @@
 {
-  "projectId": "clear-apparatus-tdrm3",
-  "appId": "1:215501999880:web:cfb562544eafb6b529a6bd",
-  "apiKey": "AIzaSyDudOT9TFOQXnWxwVCUqK39SUVOrgWaCWQ",
-  "authDomain": "clear-apparatus-tdrm3.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-7f711a2f-45b4-457e-8116-73ccbe5f0512",
-  "storageBucket": "clear-apparatus-tdrm3.firebasestorage.app",
-  "messagingSenderId": "215501999880",
+  "projectId": "corded-spider-gv0ns",
+  "appId": "1:59454303665:web:947038c949a9afe8602190",
+  "apiKey": "AIzaSyDtHbst3_LmRY7hKGCPxt9ti_C-hpptJds",
+  "authDomain": "corded-spider-gv0ns.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "corded-spider-gv0ns.firebasestorage.app",
+  "messagingSenderId": "59454303665",
   "measurementId": "",
-  "oAuthClientId": "215501999880-j360l0h7hekvj60a2h951qu04huqq04c.apps.googleusercontent.com",
+  "oAuthClientId": "59454303665-7n975h6jqaa448gam2lo0ot6ggfr43fv.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }
