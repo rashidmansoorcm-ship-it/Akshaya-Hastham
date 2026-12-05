@@ -185,9 +185,16 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-[#fdf3f7] text-[#0f1a3a] transition-colors dark:bg-[#0a1030] dark:text-[#fdeef3]">
+      <div className="relative min-h-screen overflow-x-clip bg-gradient-to-br from-[#e9eefb] via-[#f4dce8] to-[#e4e9fa] text-[#0f1a3a] transition-colors dark:from-[#060b24] dark:via-[#1b0922] dark:to-[#08123b] dark:text-[#fce7f3]">
+        {/* Ambient non-interactive Dark Blue & Dark Pink glows for frosted glass refraction */}
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+          <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#1b2a6b]/18 blur-3xl dark:bg-[#1e3282]/40" />
+          <div className="absolute -right-24 top-16 h-96 w-96 rounded-full bg-[#9d174d]/18 blur-3xl dark:bg-[#be185d]/30" />
+          <div className="absolute bottom-10 left-1/4 h-80 w-80 rounded-full bg-[#831843]/14 blur-3xl dark:bg-[#9d174d]/25" />
+        </div>
+
         {/* Top Bar Contract: 3 clean zones separated by gap-8 */}
-        <header className="sticky top-0 z-30 border-b border-[#efd0de] bg-white/90 backdrop-blur-md dark:border-[#2a3478] dark:bg-[#141c4a]/90">
+        <header className="sticky top-0 z-30 border-b border-[#9d174d]/20 bg-white/70 backdrop-blur-xl dark:border-[#be185d]/30 dark:bg-[#0b1236]/75">
           <div className="mx-auto flex h-13 max-w-6xl items-center justify-between gap-8 px-4 sm:h-16 sm:px-6">
             {/* Zone 1: Brand lockup */}
             <button
@@ -196,12 +203,12 @@ export default function App() {
               className="flex min-h-[40px] items-center gap-2.5 text-left whitespace-nowrap shrink-0"
             >
               <img
-                src="/assets/aistudio/People_Link_Community_Service_Logo_b14afb35.png"
+                src="/assets/aistudio/People_Link_Akshaya_Hastham_Emblem_1__b8fc390c.png"
                 alt="People Link Akshaya Hastham"
                 referrerPolicy="no-referrer"
-                className="h-8 w-8 rounded-lg border border-[#e8bfd1] object-cover dark:border-[#3a4696]"
+                className="h-9 w-9 rounded-full border border-[#9d174d]/30 bg-white/90 object-cover shadow-sm dark:border-[#be185d]/50"
               />
-              <span className="font-display text-base font-bold tracking-tight text-[#1b2a6b] whitespace-nowrap shrink-0 dark:text-[#fdeef3]">
+              <span className="font-display text-base font-bold tracking-tight text-[#1b2a6b] whitespace-nowrap shrink-0 dark:text-[#fce7f3]">
                 {tr('brandShort', lang)}
               </span>
             </button>
@@ -218,10 +225,10 @@ export default function App() {
                       key="main-desktop"
                       type="button"
                       onClick={() => setMainMenuOpen(true)}
-                      className={`inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-bold backdrop-blur-xl transition-all whitespace-nowrap shrink-0 shadow-[0_6px_20px_rgba(217,59,117,0.3)] ${
+                      className={`inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/45 px-4 py-2 text-sm font-bold backdrop-blur-xl transition-all whitespace-nowrap shrink-0 shadow-[0_6px_20px_rgba(131,24,67,0.34)] ${
                         mainMenuOpen || tab === 'crm'
-                          ? 'bg-gradient-to-r from-[#d93b75] to-[#1b2a6b] text-white ring-2 ring-[#f7a9c8]/70 dark:from-[#ff7aa8] dark:to-[#f7a9c8] dark:text-[#0a1030]'
-                          : 'bg-gradient-to-r from-[#1b2a6b]/90 to-[#d93b75]/90 text-white hover:from-[#1b2a6b] hover:to-[#d93b75] dark:from-[#f7a9c8]/90 dark:to-[#ff7aa8]/90 dark:text-[#0a1030]'
+                          ? 'bg-gradient-to-r from-[#9d174d] to-[#1b2a6b] text-white ring-2 ring-[#f472b6]/60'
+                          : 'bg-gradient-to-r from-[#1b2a6b]/92 to-[#9d174d]/92 text-white hover:from-[#1b2a6b] hover:to-[#9d174d] dark:from-[#1e3282]/90 dark:to-[#be185d]/90'
                       }`}
                     >
                       <LayoutGrid className="h-4 w-4 shrink-0" />
@@ -236,8 +243,8 @@ export default function App() {
                     onClick={() => navigateTab(item.id)}
                     className={`min-h-[38px] border-b-2 px-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       tab === item.id
-                        ? 'border-[#d93b75] font-semibold text-[#c82d63] dark:border-[#ff7aa8] dark:text-[#ff7aa8]'
-                        : 'border-transparent text-[#354070] hover:text-[#1b2a6b] dark:text-[#b5bce0] dark:hover:text-[#fdeef3]'
+                        ? 'border-[#9d174d] font-semibold text-[#9d174d] dark:border-[#f472b6] dark:text-[#f472b6]'
+                        : 'border-transparent text-[#2d3866] hover:text-[#1b2a6b] dark:text-[#c7ccec] dark:hover:text-[#fce7f3]'
                     }`}
                   >
                     {item.label}
@@ -252,7 +259,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateTab('crm')}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#1b2a6b] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#131e52] whitespace-nowrap shrink-0 dark:bg-[#f7a9c8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/20 bg-[#1b2a6b]/95 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#131e52] whitespace-nowrap shrink-0 dark:border-[#f472b6]/30 dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
                 >
                   <span className="max-w-[120px] truncate">
                     {user.displayName?.split(' ')[0] || 'Account'}
@@ -262,7 +269,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleSignIn}
-                  className="inline-flex min-h-[40px] items-center rounded-xl bg-[#d93b75] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#c02d63] whitespace-nowrap shrink-0 dark:bg-[#ff7aa8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
+                  className="inline-flex min-h-[40px] items-center rounded-xl border border-white/25 bg-[#9d174d] px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] whitespace-nowrap shrink-0 dark:border-[#f472b6]/30 dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
                 >
                   {tr('signIn', lang)}
                 </button>
@@ -272,13 +279,13 @@ export default function App() {
         </header>
 
         {/* Workspace Utility Toolbar (below top bar) */}
-        <div className="border-b border-[#efd0de]/80 bg-[#fbdce7]/35 dark:border-[#2a3478]/80 dark:bg-[#141c4a]/60">
+        <div className="border-b border-[#9d174d]/15 bg-[#9d174d]/8 backdrop-blur-lg dark:border-[#be185d]/25 dark:bg-[#0f1742]/60">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
             <div className="flex items-center gap-2">
               <div
                 role="group"
                 aria-label="Language selector"
-                className="flex items-center rounded-lg bg-[#fbdce7]/80 p-0.5 dark:bg-[#0e153b]"
+                className="flex items-center rounded-lg border border-[#9d174d]/20 bg-white/55 p-0.5 backdrop-blur-md dark:border-[#be185d]/30 dark:bg-[#0a1030]/60"
               >
                 {LANG_LABELS.map((label, idx) => (
                   <button
@@ -287,8 +294,8 @@ export default function App() {
                     onClick={() => setLang(idx as LangIndex)}
                     className={`min-h-[34px] rounded-md px-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                       lang === idx
-                        ? 'bg-[#1b2a6b] text-white shadow-sm dark:bg-[#f7a9c8] dark:text-[#0a1030]'
-                        : 'text-[#1b2a6b] hover:bg-white/60 dark:text-[#b5bce0] dark:hover:text-white'
+                        ? 'bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] text-white shadow-sm'
+                        : 'text-[#1b2a6b] hover:bg-white/70 dark:text-[#e2d4f0] dark:hover:text-white'
                     }`}
                   >
                     {label}
@@ -300,7 +307,7 @@ export default function App() {
                 type="button"
                 onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
                 aria-label="Toggle color theme"
-                className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-[#e8bfd1] bg-white text-[#1b2a6b] hover:bg-[#fbdce7]/60 dark:border-[#2a3478] dark:bg-[#0e153b] dark:text-[#f7a9c8] dark:hover:bg-[#232d6b]"
+                className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-[#9d174d]/25 bg-white/60 text-[#1b2a6b] backdrop-blur-md hover:bg-white/85 dark:border-[#be185d]/35 dark:bg-[#0a1030]/60 dark:text-[#fbcfe8] dark:hover:bg-[#1e2968]/80"
               >
                 {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
               </button>
@@ -312,7 +319,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="min-h-[36px] rounded-lg px-2.5 text-xs font-semibold text-[#354070] hover:bg-[#fbdce7]/60 hover:text-[#1b2a6b] whitespace-nowrap shrink-0 dark:text-[#b5bce0] dark:hover:bg-[#232d6b] dark:hover:text-white"
+                  className="min-h-[36px] rounded-lg border border-[#9d174d]/20 bg-white/55 px-2.5 text-xs font-semibold text-[#1b2a6b] backdrop-blur-md hover:bg-white/85 whitespace-nowrap shrink-0 dark:border-[#be185d]/30 dark:bg-[#0a1030]/60 dark:text-[#fbcfe8] dark:hover:bg-[#1e2968]/80"
                 >
                   {tr('signOut', lang)}
                 </button>
@@ -324,7 +331,7 @@ export default function App() {
         {/* Main Viewport */}
         <main className="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:px-6 md:pb-12">
           {authError && (
-            <div className="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-200">
+            <div className="mb-5 rounded-2xl border border-red-300/70 bg-red-50/80 p-4 text-sm text-red-900 backdrop-blur-xl dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-200">
               <p className="font-semibold">{authError}</p>
               {unauthorizedDomainHost && (
                 <div className="mt-2.5 space-y-2 text-xs text-red-800 dark:text-red-200">
@@ -343,7 +350,7 @@ export default function App() {
                         void navigator.clipboard?.writeText(unauthorizedDomainHost);
                         setCopiedDomain(true);
                       }}
-                      className="min-h-[36px] rounded-lg border border-red-300 bg-white px-3 py-1.5 font-semibold text-red-900 hover:bg-red-100 dark:border-red-800 dark:bg-[#0e153b] dark:text-red-100"
+                      className="min-h-[36px] rounded-lg border border-red-300 bg-white/85 px-3 py-1.5 font-semibold text-red-900 hover:bg-red-100 dark:border-red-800 dark:bg-[#0e153b] dark:text-red-100"
                     >
                       {copiedDomain ? 'Copied domain' : `Copy ${unauthorizedDomainHost}`}
                     </button>
@@ -365,18 +372,26 @@ export default function App() {
             <div className="space-y-8">
               {/* Hero Split */}
               <section className="grid items-stretch gap-6 lg:grid-cols-12">
-                <div className="flex flex-col justify-between rounded-3xl border border-[#efd0de] bg-white p-6 sm:p-8 lg:col-span-7 dark:border-[#2a3478] dark:bg-[#141c4a]">
+                <div className="flex flex-col justify-between rounded-3xl border border-[#9d174d]/20 bg-white/65 p-6 shadow-sm backdrop-blur-xl sm:p-8 lg:col-span-7 dark:border-[#be185d]/35 dark:bg-[#0f1742]/70">
                   <div>
-                    <p className="text-xs font-semibold tracking-wide text-[#c82d63] dark:text-[#ff7aa8]">
-                      {tr('title', lang)} · {tr('subtitle', lang)}
-                    </p>
+                    <div className="flex items-center gap-3">
+                      <img
+                        src="/assets/aistudio/People_Link_Akshaya_Hastham_Emblem_1__b8fc390c.png"
+                        alt="People Link Akshaya Hastham Emblem"
+                        referrerPolicy="no-referrer"
+                        className="h-11 w-11 rounded-full border border-[#9d174d]/30 bg-white/90 object-cover shadow-sm shrink-0 dark:border-[#be185d]/50"
+                      />
+                      <p className="text-xs font-semibold tracking-wide text-[#9d174d] dark:text-[#f472b6]">
+                        {tr('title', lang)} · {tr('subtitle', lang)}
+                      </p>
+                    </div>
                     <h1
-                      className="mt-2.5 text-3xl font-extrabold leading-tight tracking-tight text-[#0f1a3a] sm:text-4xl dark:text-[#fdeef3]"
+                      className="mt-2.5 text-3xl font-extrabold leading-tight tracking-tight text-[#0f1a3a] sm:text-4xl dark:text-[#fce7f3]"
                       style={{ textWrap: 'balance' }}
                     >
                       {tr('askHelpOrService', lang)}
                     </h1>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#354070] sm:text-base dark:text-[#d9dff7]">
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#2d3866] sm:text-base dark:text-[#e2d4f0]">
                       {tr('askHelpPrompt', lang)}
                     </p>
 
@@ -386,11 +401,11 @@ export default function App() {
                         value={homeAskQuery}
                         onChange={(e) => setHomeAskQuery(e.target.value)}
                         placeholder="e.g. Income certificate, Aadhaar update, pension, or home visit…"
-                        className="min-h-[46px] flex-1 rounded-xl border border-[#e8bfd1] bg-[#fef9fb] px-4 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:bg-white focus:outline-none dark:border-[#303c8a] dark:bg-[#0e153b] dark:text-[#fdeef3]"
+                        className="min-h-[46px] flex-1 rounded-xl border border-[#9d174d]/25 bg-white/70 px-4 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/95 focus:outline-none dark:border-[#be185d]/40 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
                       />
                       <button
                         type="submit"
-                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#d93b75] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#c02d63] whitespace-nowrap shrink-0 dark:bg-[#ff7aa8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-[#9d174d] px-5 py-2.5 text-sm font-semibold text-white shadow-sm backdrop-blur-md transition-colors hover:bg-[#831843] whitespace-nowrap shrink-0 dark:border-[#f472b6]/30 dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
                       >
                         <MessageSquarePlus className="h-4 w-4 shrink-0" />
                         <span>Ask Service (CRM)</span>
@@ -405,7 +420,7 @@ export default function App() {
                         setCommunitySubTab('help');
                         navigateTab('community');
                       }}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#f2c4d6] bg-[#fbdce7]/60 px-4 py-2 text-xs font-semibold text-[#1b2a6b] transition-colors hover:bg-[#fbdce7] whitespace-nowrap shrink-0 dark:border-[#3a4696] dark:bg-[#232d6b] dark:text-[#f7a9c8] dark:hover:bg-[#2e3a85]"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#9d174d]/30 bg-[#9d174d]/12 px-4 py-2 text-xs font-semibold text-[#831843] backdrop-blur-md transition-colors hover:bg-[#9d174d]/20 whitespace-nowrap shrink-0 dark:border-[#be185d]/45 dark:bg-[#9d174d]/28 dark:text-[#fbcfe8] dark:hover:bg-[#9d174d]/40"
                     >
                       <HeartHandshake className="h-4 w-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
                       <span>Ask Priority Help</span>
@@ -416,7 +431,7 @@ export default function App() {
                         setCommunitySubTab('blood');
                         navigateTab('community');
                       }}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-red-200 bg-red-50/80 px-4 py-2 text-xs font-semibold text-red-700 transition-colors hover:bg-red-100 whitespace-nowrap shrink-0 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-red-300/60 bg-red-50/75 px-4 py-2 text-xs font-semibold text-red-700 backdrop-blur-md transition-colors hover:bg-red-100/85 whitespace-nowrap shrink-0 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
                     >
                       <Droplets className="h-4 w-4 shrink-0" />
                       <span>Request Blood</span>
@@ -424,7 +439,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigateTab('nearby')}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#e8bfd1] bg-white px-4 py-2 text-xs font-semibold text-[#1b2a6b] transition-colors hover:bg-[#fbdce7]/50 whitespace-nowrap shrink-0 dark:border-[#2a3478] dark:bg-[#0e153b] dark:text-[#fdeef3] dark:hover:bg-[#232d6b]"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#1b2a6b]/20 bg-white/65 px-4 py-2 text-xs font-semibold text-[#1b2a6b] backdrop-blur-md transition-colors hover:bg-white/90 whitespace-nowrap shrink-0 dark:border-[#be185d]/35 dark:bg-[#0a1030]/60 dark:text-[#fce7f3] dark:hover:bg-[#1e2968]/80"
                     >
                       <Compass className="h-4 w-4 shrink-0" />
                       <span>{tr('findNearbyCta', lang)}</span>
@@ -432,7 +447,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigateTab('crm')}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#e8bfd1] bg-white px-4 py-2 text-xs font-semibold text-[#1b2a6b] transition-colors hover:bg-[#fbdce7]/50 whitespace-nowrap shrink-0 dark:border-[#2a3478] dark:bg-[#0e153b] dark:text-[#fdeef3] dark:hover:bg-[#232d6b]"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#1b2a6b]/20 bg-white/65 px-4 py-2 text-xs font-semibold text-[#1b2a6b] backdrop-blur-md transition-colors hover:bg-white/90 whitespace-nowrap shrink-0 dark:border-[#be185d]/35 dark:bg-[#0a1030]/60 dark:text-[#fce7f3] dark:hover:bg-[#1e2968]/80"
                     >
                       <MessageSquareText className="h-4 w-4 shrink-0" />
                       <span>{tr('openCrmCta', lang)}</span>
@@ -440,8 +455,8 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#efd0de] bg-white lg:col-span-5 dark:border-[#2a3478] dark:bg-[#141c4a]">
-                  <div className="relative min-h-[260px] flex-1 bg-[#fbdce7]/50 dark:bg-[#0e153b]">
+                <div className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#9d174d]/20 bg-white/65 shadow-sm backdrop-blur-xl lg:col-span-5 dark:border-[#be185d]/35 dark:bg-[#0f1742]/70">
+                  <div className="relative min-h-[260px] flex-1 bg-[#1b2a6b]/10 dark:bg-[#0a1030]">
                     {!heroImgFailed ? (
                       <img
                         src="/src/assets/images/hero_akshaya_care_hug_1796469156725.jpg"
@@ -451,39 +466,47 @@ export default function App() {
                         className="h-full w-full object-cover lg:h-full"
                       />
                     ) : (
-                      <div className="flex h-full min-h-[260px] flex-col items-center justify-center bg-gradient-to-br from-[#fbdce7] to-[#e4e9fb] p-6 text-center dark:from-[#1b2a6b] dark:to-[#0a1030]">
+                      <div className="flex h-full min-h-[260px] flex-col items-center justify-center bg-gradient-to-br from-[#9d174d]/15 to-[#1b2a6b]/15 p-6 text-center dark:from-[#1b2a6b] dark:to-[#0a1030]">
                         <span className="text-5xl" role="img" aria-label="Care and support">
                           🤗
                         </span>
-                        <p className="mt-2 text-sm font-bold text-[#1b2a6b] dark:text-[#fdeef3]">
+                        <p className="mt-2 text-sm font-bold text-[#1b2a6b] dark:text-[#fce7f3]">
                           Akshaya Staff Care &amp; Support
                         </p>
                       </div>
                     )}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a1030]/90 via-[#0a1030]/35 to-transparent"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060b24]/92 via-[#0b1236]/35 to-transparent"
                     />
-                    <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                      <p className="text-xs font-semibold text-[#f7a9c8]">
-                        People Link · Akshaya Hastham
-                      </p>
-                      <p className="mt-1 text-sm font-bold leading-snug">
-                        Compassionate human support first — Akshaya staff standing beside every citizen in distress.
-                      </p>
+                    <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-white">
+                      <img
+                        src="/assets/aistudio/People_Link_Akshaya_Hastham_Emblem_1__b8fc390c.png"
+                        alt="People Link Akshaya Hastham"
+                        referrerPolicy="no-referrer"
+                        className="h-11 w-11 rounded-full border-2 border-white/80 bg-white object-cover shadow-md shrink-0"
+                      />
+                      <div>
+                        <p className="text-xs font-semibold text-[#f9a8d4]">
+                          People Link · Akshaya Hastham
+                        </p>
+                        <p className="mt-0.5 text-sm font-bold leading-snug">
+                          Compassionate human support first — Akshaya staff standing beside every citizen in distress.
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 border-t border-[#efd0de] p-4 dark:border-[#2a3478]">
+                  <div className="grid grid-cols-2 gap-3 border-t border-[#9d174d]/15 bg-white/40 p-4 backdrop-blur-md dark:border-[#be185d]/25 dark:bg-[#0a1030]/45">
                     <button
                       type="button"
                       onClick={() => setMainMenuOpen(true)}
-                      className="rounded-xl border border-[#efd0de] bg-[#fef9fb] p-3 text-left transition-colors hover:border-[#d93b75] hover:bg-[#fbdce7]/50 dark:border-[#2a3478] dark:bg-[#0e153b] dark:hover:border-[#ff7aa8]"
+                      className="rounded-xl border border-[#9d174d]/20 bg-white/65 p-3 text-left backdrop-blur-md transition-colors hover:border-[#9d174d] hover:bg-white/90 dark:border-[#be185d]/30 dark:bg-[#0f1742]/65 dark:hover:border-[#f472b6]"
                     >
-                      <p className="text-xs font-semibold text-[#1b2a6b] dark:text-[#f7a9c8]">
+                      <p className="text-xs font-semibold text-[#1b2a6b] dark:text-[#fbcfe8]">
                         ⚡ Quick Shortcuts
                       </p>
-                      <p className="mt-0.5 text-xs text-[#525c8a] dark:text-[#b5bce0]">
+                      <p className="mt-0.5 text-xs text-[#4a5585] dark:text-[#c7ccec]">
                         Ask help or pick a service
                       </p>
                     </button>
@@ -493,12 +516,12 @@ export default function App() {
                         setCommunitySubTab('blood');
                         navigateTab('community');
                       }}
-                      className="rounded-xl border border-[#efd0de] bg-[#fef9fb] p-3 text-left transition-colors hover:border-[#d93b75] hover:bg-[#fbdce7]/50 dark:border-[#2a3478] dark:bg-[#0e153b] dark:hover:border-[#ff7aa8]"
+                      className="rounded-xl border border-[#9d174d]/20 bg-white/65 p-3 text-left backdrop-blur-md transition-colors hover:border-[#9d174d] hover:bg-white/90 dark:border-[#be185d]/30 dark:bg-[#0f1742]/65 dark:hover:border-[#f472b6]"
                     >
-                      <p className="text-xs font-semibold text-[#c82d63] dark:text-[#ff7aa8]">
+                      <p className="text-xs font-semibold text-[#9d174d] dark:text-[#f472b6]">
                         🩸 Blood &amp; Care
                       </p>
-                      <p className="mt-0.5 text-xs text-[#525c8a] dark:text-[#b5bce0]">
+                      <p className="mt-0.5 text-xs text-[#4a5585] dark:text-[#c7ccec]">
                         Donors &amp; priority welfare
                       </p>
                     </button>
@@ -509,10 +532,10 @@ export default function App() {
               {/* Emergency Helplines */}
               <section>
                 <div className="mb-3 flex items-center justify-between">
-                  <h2 className="text-sm font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
+                  <h2 className="text-sm font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
                     {tr('emergencyTitle', lang)}
                   </h2>
-                  <span className="text-xs text-[#525c8a] dark:text-[#b5bce0]">
+                  <span className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
                     Direct dial on mobile &amp; Android
                   </span>
                 </div>
@@ -521,7 +544,7 @@ export default function App() {
                     <a
                       key={h.number}
                       href={`tel:${h.number}`}
-                      className="flex min-h-[56px] items-center justify-between rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-red-900 transition-colors hover:bg-red-100 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-100 dark:hover:bg-red-900/50"
+                      className="flex min-h-[56px] items-center justify-between rounded-2xl border border-red-300/60 bg-red-50/75 px-4 py-3 text-red-900 backdrop-blur-lg transition-colors hover:bg-red-100/85 dark:border-red-900/60 dark:bg-red-950/55 dark:text-red-100 dark:hover:bg-red-900/60"
                     >
                       <div>
                         <span className="font-mono-tabular block text-lg font-extrabold leading-none">
@@ -542,13 +565,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateTab('services')}
-                  className="flex flex-col items-start rounded-2xl border border-[#efd0de] bg-white p-5 text-left transition-colors hover:border-[#d93b75] dark:border-[#2a3478] dark:bg-[#141c4a] dark:hover:border-[#ff7aa8]"
+                  className="flex flex-col items-start rounded-2xl border border-[#9d174d]/20 bg-white/65 p-5 text-left backdrop-blur-xl transition-all hover:border-[#9d174d] hover:bg-white/85 dark:border-[#be185d]/35 dark:bg-[#0f1742]/70 dark:hover:border-[#f472b6]"
                 >
-                  <FileCheck2 className="h-6 w-6 text-[#1b2a6b] dark:text-[#f7a9c8]" />
-                  <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
+                  <FileCheck2 className="h-6 w-6 text-[#1b2a6b] dark:text-[#fbcfe8]" />
+                  <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
                     🏛️ {tr('navServices', lang)}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#525c8a] dark:text-[#b5bce0]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
                     12 core Akshaya certificates, pensions, Aadhaar, UDID, and document checklists.
                   </p>
                 </button>
@@ -556,13 +579,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateTab('nearby')}
-                  className="flex flex-col items-start rounded-2xl border border-[#efd0de] bg-white p-5 text-left transition-colors hover:border-[#d93b75] dark:border-[#2a3478] dark:bg-[#141c4a] dark:hover:border-[#ff7aa8]"
+                  className="flex flex-col items-start rounded-2xl border border-[#9d174d]/20 bg-white/65 p-5 text-left backdrop-blur-xl transition-all hover:border-[#9d174d] hover:bg-white/85 dark:border-[#be185d]/35 dark:bg-[#0f1742]/70 dark:hover:border-[#f472b6]"
                 >
-                  <Compass className="h-6 w-6 text-[#c82d63] dark:text-[#ff7aa8]" />
-                  <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
+                  <Compass className="h-6 w-6 text-[#9d174d] dark:text-[#f472b6]" />
+                  <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
                     📍 {tr('navNearby', lang)}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#525c8a] dark:text-[#b5bce0]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
                     Live GPS triangulation across 57 Kerala towns &amp; 14 districts with Android Maps.
                   </p>
                 </button>
@@ -573,13 +596,13 @@ export default function App() {
                     setCommunitySubTab('help');
                     navigateTab('community');
                   }}
-                  className="flex flex-col items-start rounded-2xl border border-[#efd0de] bg-white p-5 text-left transition-colors hover:border-[#d93b75] dark:border-[#2a3478] dark:bg-[#141c4a] dark:hover:border-[#ff7aa8]"
+                  className="flex flex-col items-start rounded-2xl border border-[#9d174d]/20 bg-white/65 p-5 text-left backdrop-blur-xl transition-all hover:border-[#9d174d] hover:bg-white/85 dark:border-[#be185d]/35 dark:bg-[#0f1742]/70 dark:hover:border-[#f472b6]"
                 >
-                  <HeartHandshake className="h-6 w-6 text-[#1b2a6b] dark:text-[#f7a9c8]" />
-                  <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
+                  <HeartHandshake className="h-6 w-6 text-[#1b2a6b] dark:text-[#fbcfe8]" />
+                  <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
                     🤝 {tr('navCommunity', lang)}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#525c8a] dark:text-[#b5bce0]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
                     Blood donors, priority welfare help, NGO directory, and free provider camps.
                   </p>
                 </button>
@@ -587,13 +610,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateTab('crm')}
-                  className="flex flex-col items-start rounded-2xl border border-[#efd0de] bg-white p-5 text-left transition-colors hover:border-[#d93b75] dark:border-[#2a3478] dark:bg-[#141c4a] dark:hover:border-[#ff7aa8]"
+                  className="flex flex-col items-start rounded-2xl border border-[#9d174d]/20 bg-white/65 p-5 text-left backdrop-blur-xl transition-all hover:border-[#9d174d] hover:bg-white/85 dark:border-[#be185d]/35 dark:bg-[#0f1742]/70 dark:hover:border-[#f472b6]"
                 >
-                  <Building2 className="h-6 w-6 text-[#c82d63] dark:text-[#ff7aa8]" />
-                  <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
+                  <Building2 className="h-6 w-6 text-[#9d174d] dark:text-[#f472b6]" />
+                  <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
                     💬 {tr('navCrm', lang)}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#525c8a] dark:text-[#b5bce0]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
                     Free Citizen &amp; Provider accounts, real-time enquiry desk, CSV &amp; CRM webhook sync.
                   </p>
                 </button>
@@ -602,13 +625,13 @@ export default function App() {
               {/* Visual Akshaya Services Preview */}
               <section className="space-y-3">
                 <div className="flex items-center justify-between gap-4">
-                  <h2 className="text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
+                  <h2 className="text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
                     🏛️ Popular Akshaya Services
                   </h2>
                   <button
                     type="button"
                     onClick={() => navigateTab('services')}
-                    className="text-xs font-semibold text-[#c82d63] hover:underline whitespace-nowrap shrink-0 dark:text-[#ff7aa8]"
+                    className="text-xs font-semibold text-[#9d174d] hover:underline whitespace-nowrap shrink-0 dark:text-[#f472b6]"
                   >
                     View all 12 services →
                   </button>
@@ -619,9 +642,9 @@ export default function App() {
                       key={svc.id}
                       type="button"
                       onClick={() => navigateTab('services')}
-                      className="group overflow-hidden rounded-2xl border border-[#efd0de] bg-white text-left transition-colors hover:border-[#d93b75] dark:border-[#2a3478] dark:bg-[#141c4a] dark:hover:border-[#ff7aa8]"
+                      className="group overflow-hidden rounded-2xl border border-[#9d174d]/20 bg-white/65 text-left backdrop-blur-xl transition-all hover:border-[#9d174d] hover:bg-white/85 dark:border-[#be185d]/35 dark:bg-[#0f1742]/70 dark:hover:border-[#f472b6]"
                     >
-                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#fbdce7]/50 dark:bg-[#0e153b]">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1b2a6b]/10 dark:bg-[#0a1030]">
                         <img
                           src={svc.image}
                           alt={svc.names[lang]}
@@ -631,17 +654,17 @@ export default function App() {
                         />
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0a1030]/75 to-transparent"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#060b24]/80 to-transparent"
                         />
                         <span aria-hidden="true" className="absolute bottom-2 left-3 text-xl">
                           {svc.emoji}
                         </span>
                       </div>
                       <div className="p-3.5">
-                        <h3 className="text-sm font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
+                        <h3 className="text-sm font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
                           {svc.names[lang]}
                         </h3>
-                        <p className="mt-1 line-clamp-2 text-xs text-[#525c8a] dark:text-[#b5bce0]">
+                        <p className="mt-1 line-clamp-2 text-xs text-[#4a5585] dark:text-[#c7ccec]">
                           {svc.summaries[lang]}
                         </p>
                       </div>
@@ -651,13 +674,13 @@ export default function App() {
               </section>
 
               {/* Priority Care Callout */}
-              <section className="rounded-2xl border border-[#efd0de] bg-white p-6 dark:border-[#2a3478] dark:bg-[#141c4a]">
+              <section className="rounded-2xl border border-[#9d174d]/20 bg-white/65 p-6 backdrop-blur-xl dark:border-[#be185d]/35 dark:bg-[#0f1742]/70">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="max-w-3xl">
-                    <h2 className="text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
+                    <h2 className="text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
                       {tr('priorityTitle', lang)}
                     </h2>
-                    <p className="mt-1 text-sm leading-relaxed text-[#354070] dark:text-[#d9dff7]">
+                    <p className="mt-1 text-sm leading-relaxed text-[#2d3866] dark:text-[#e2d4f0]">
                       {tr('priorityDesc', lang)}
                     </p>
                   </div>
@@ -669,7 +692,7 @@ export default function App() {
                         subject: 'Requesting priority home-visit or form assistance',
                       })
                     }
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#f2c4d6] bg-[#fbdce7] px-4 py-2 text-sm font-semibold text-[#1b2a6b] hover:bg-[#f7c8d9] whitespace-nowrap shrink-0 dark:border-[#3a4696] dark:bg-[#232d6b] dark:text-[#f7a9c8] dark:hover:bg-[#2e3a85]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#9d174d]/30 bg-[#9d174d]/12 px-4 py-2 text-sm font-semibold text-[#831843] backdrop-blur-md hover:bg-[#9d174d]/20 whitespace-nowrap shrink-0 dark:border-[#be185d]/45 dark:bg-[#9d174d]/28 dark:text-[#fbcfe8] dark:hover:bg-[#9d174d]/40"
                   >
                     <HeartHandshake className="h-4 w-4" />
                     <span>Request Priority Care</span>
@@ -712,12 +735,35 @@ export default function App() {
               onClearPrefill={() => setCrmPrefill(null)}
             />
           )}
+
+          {/* Branded Portal Footer */}
+          <footer className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#9d174d]/20 bg-white/65 px-5 py-4 backdrop-blur-xl sm:flex-row sm:items-center dark:border-[#be185d]/35 dark:bg-[#0f1742]/70">
+            <div className="flex items-center gap-3">
+              <img
+                src="/assets/aistudio/People_Link_Akshaya_Hastham_Emblem_1__b8fc390c.png"
+                alt="People Link Akshaya Hastham Logo"
+                referrerPolicy="no-referrer"
+                className="h-10 w-10 rounded-full border border-[#9d174d]/30 bg-white/90 object-cover shrink-0 dark:border-[#be185d]/50"
+              />
+              <div>
+                <p className="text-sm font-bold text-[#1b2a6b] dark:text-[#fce7f3]">
+                  People Link — Akshaya Hastham
+                </p>
+                <p className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
+                  Help at Anywhere · Free Public Service Portal &amp; Android App
+                </p>
+              </div>
+            </div>
+            <p className="text-xs font-medium text-[#9d174d] dark:text-[#f472b6]">
+              100% Free Citizen ↔ Akshaya Provider Access
+            </p>
+          </footer>
         </main>
 
         {/* Mobile Bottom Thumb-Zone Navigation: smaller side tabs, big round glassy Main button at center */}
         <nav
           aria-label="Mobile navigation"
-          className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#efd0de] bg-white/85 backdrop-blur-lg md:hidden dark:border-[#2a3478] dark:bg-[#141c4a]/85"
+          className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#9d174d]/25 bg-white/75 backdrop-blur-xl md:hidden dark:border-[#be185d]/35 dark:bg-[#0b1236]/80"
         >
           <div className="grid h-14 grid-cols-5 items-center px-1">
             {barItems.map((item) => {
@@ -732,15 +778,15 @@ export default function App() {
                     className="relative flex flex-col items-center justify-center"
                   >
                     <span
-                      className={`-mt-6 flex h-14 w-14 items-center justify-center rounded-full border border-white/60 backdrop-blur-xl transition-transform active:scale-95 shadow-[0_10px_28px_rgba(232,70,124,0.42)] ring-1 ring-pink-200/50 ${
+                      className={`-mt-6 flex h-14 w-14 items-center justify-center rounded-full border border-white/65 backdrop-blur-2xl transition-transform active:scale-95 shadow-[0_10px_28px_rgba(131,24,67,0.48)] ring-1 ring-white/40 ${
                         isMainHighlighted
-                          ? 'bg-gradient-to-b from-[#d93b75] to-[#1b2a6b] text-white dark:from-[#ff7aa8] dark:to-[#1b2a6b] dark:text-white'
-                          : 'bg-gradient-to-b from-[#e8467c]/90 to-[#1b2a6b]/95 text-white dark:from-[#ff7aa8]/95 dark:to-[#1b2a6b]/95 dark:text-white'
+                          ? 'bg-gradient-to-b from-[#9d174d] to-[#1b2a6b] text-white'
+                          : 'bg-gradient-to-b from-[#9d174d]/95 to-[#1b2a6b]/95 text-white'
                       }`}
                     >
                       {item.icon}
                     </span>
-                    <span className="mt-0.5 text-[10px] font-bold leading-none text-[#c82d63] dark:text-[#ff7aa8]">
+                    <span className="mt-0.5 text-[10px] font-bold leading-none text-[#9d174d] dark:text-[#f472b6]">
                       {item.label}
                     </span>
                   </button>
@@ -754,8 +800,8 @@ export default function App() {
                   onClick={() => navigateTab(item.id)}
                   className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors ${
                     active
-                      ? 'font-semibold text-[#c82d63] dark:text-[#ff7aa8]'
-                      : 'text-[#525c8a] dark:text-[#b5bce0]'
+                      ? 'font-semibold text-[#9d174d] dark:text-[#f472b6]'
+                      : 'text-[#4a5585] dark:text-[#c7ccec]'
                   }`}
                 >
                   {item.icon}

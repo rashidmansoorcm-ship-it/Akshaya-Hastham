@@ -35,15 +35,15 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
       }
 
       return (
-        <div className="mx-auto my-8 max-w-xl rounded-2xl border border-pink-200 bg-white p-6 text-[#0f1a3a] dark:border-[#2a3478] dark:bg-[#141c4a] dark:text-[#fdeef3]">
-          <h2 className="text-lg font-bold text-[#c82d63] dark:text-[#ff7aa8]">
+        <div className="mx-auto my-8 max-w-xl rounded-2xl border border-[#9d174d]/25 bg-white/70 p-6 text-[#0f1a3a] backdrop-blur-xl dark:border-[#be185d]/35 dark:bg-[#0f1742]/75 dark:text-[#fce7f3]">
+          <h2 className="text-lg font-bold text-[#9d174d] dark:text-[#f472b6]">
             Something interrupted this action
           </h2>
-          <p className="mt-2 text-sm text-[#525c8a] dark:text-[#b5bce0]">{friendly}</p>
+          <p className="mt-2 text-sm text-[#4a5585] dark:text-[#c7ccec]">{friendly}</p>
           <button
             type="button"
             onClick={() => this.setState({ hasError: false, message: '' })}
-            className="mt-4 min-h-[44px] rounded-xl bg-[#1b2a6b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#131e52] dark:bg-[#f7a9c8] dark:text-[#0a1030]"
+            className="mt-4 min-h-[44px] rounded-xl bg-[#9d174d] px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
           >
             Try Again
           </button>

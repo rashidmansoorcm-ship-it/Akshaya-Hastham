@@ -14,6 +14,16 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  body {
+    background-color: #eef1fa;
+    color: #0f1a3a;
+  }
+
+  .dark body {
+    background-color: #060b24;
+    color: #fce7f3;
+  }
+
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }

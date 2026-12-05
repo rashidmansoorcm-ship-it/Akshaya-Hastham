@@ -14,10 +14,10 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: [
           'apple-touch-icon.png',
-          'icon.svg',
           'pwa-192x192.png',
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
+          'assets/aistudio/People_Link_Akshaya_Hastham_Emblem_1__b8fc390c.png',
         ],
         manifest: {
           id: '/',
@@ -26,7 +26,7 @@ export default defineConfig(() => {
           description:
             'Free public Akshaya e-service portal, Android app, nearby centre locator, emergency & blood network, and Akshaya CRM help desk.',
           theme_color: '#1b2a6b',
-          background_color: '#fdf3f7',
+          background_color: '#f4dce8',
           display: 'standalone',
           start_url: '/',
           scope: '/',

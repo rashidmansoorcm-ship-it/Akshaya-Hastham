@@ -126,20 +126,20 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
 
   return (
     <section className="space-y-6">
-      <div className="rounded-2xl border border-[#efd0de] bg-white p-5 sm:p-6 dark:border-[#2a3478] dark:bg-[#141c4a]">
+      <div className="rounded-3xl border border-[#9d174d]/20 bg-white/65 p-5 backdrop-blur-xl sm:p-6 dark:border-[#be185d]/35 dark:bg-[#0f1742]/70">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-xl font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
+            <h2 className="text-xl font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
               📍 {tr('navNearby', lang)} · Akshaya Centres
             </h2>
-            <p className="mt-1 text-sm text-[#525c8a] dark:text-[#b5bce0]">
+            <p className="mt-1 text-sm text-[#4a5585] dark:text-[#c7ccec]">
               High-accuracy GPS triangulation &amp; district lookup with direct Android Maps intents.
             </p>
           </div>
           <button
             type="button"
             onClick={handleDetectGps}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1b2a6b] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#131e52] whitespace-nowrap shrink-0 dark:bg-[#f7a9c8] dark:text-[#0a1030] dark:hover:bg-[#f48cb6]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1b2a6b]/95 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#131e52] whitespace-nowrap shrink-0 dark:bg-[#be185d]/90 dark:text-white dark:hover:bg-[#9d174d]"
           >
             <Compass className="h-4 w-4 shrink-0" />
             <span>{tr('detectGps', lang)}</span>
@@ -150,7 +150,7 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
           <div>
             <label
               htmlFor="district-locator"
-              className="block text-xs font-semibold text-[#525c8a] dark:text-[#b5bce0]"
+              className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]"
             >
               {tr('selectDistrict', lang)}
             </label>
@@ -158,7 +158,7 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
               id="district-locator"
               value={selectedDistrict}
               onChange={(e) => handlePickDistrict(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#e8bfd1] bg-white px-3.5 py-2 text-sm text-[#0f1a3a] focus:border-[#d93b75] focus:outline-none dark:border-[#2a3478] dark:bg-[#0e153b] dark:text-[#fdeef3]"
+              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 py-2 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3] dark:focus:border-[#db2777]"
             >
               <option value="">—</option>
               {KERALA_DISTRICTS.map((d) => (
@@ -174,7 +174,7 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
               href="https://akshaya.kerala.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#f2c4d6] bg-[#fbdce7] px-4 py-2 text-sm font-semibold text-[#1b2a6b] transition-colors hover:bg-[#f7c8d9] dark:border-[#3a4696] dark:bg-[#232d6b] dark:text-[#f7a9c8] dark:hover:bg-[#2e3a85]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#9d174d]/30 bg-[#9d174d]/12 px-4 py-2 text-sm font-semibold text-[#831843] backdrop-blur-md transition-colors hover:bg-[#9d174d]/20 dark:border-[#be185d]/45 dark:bg-[#9d174d]/28 dark:text-[#fbcfe8] dark:hover:bg-[#9d174d]/45"
             >
               <ExternalLink className="h-4 w-4 shrink-0" />
               <span>{tr('officialSite', lang)}</span>
@@ -183,36 +183,36 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
         </div>
 
         {locating && !fix && (
-          <p className="mt-4 text-sm font-medium text-[#c82d63] dark:text-[#ff7aa8]">
+          <p className="mt-4 text-sm font-medium text-[#9d174d] dark:text-[#f472b6]">
             {tr('findingGps', lang)}
           </p>
         )}
 
         {errorMsg && (
-          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm font-medium text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">
+          <div className="mt-4 rounded-xl border border-amber-300/60 bg-amber-50/75 p-3.5 text-sm font-medium text-amber-900 backdrop-blur-md dark:border-amber-700/50 dark:bg-amber-950/50 dark:text-amber-200">
             {errorMsg}
           </div>
         )}
 
         {fix && (
-          <div className="mt-5 border-t border-[#efd0de] pt-5 dark:border-[#2a3478]">
+          <div className="mt-5 border-t border-[#9d174d]/15 pt-5 dark:border-[#be185d]/25">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-bold text-[#0f1a3a] tabular-nums dark:text-[#fdeef3]">
+                <p className="text-sm font-bold text-[#0f1a3a] tabular-nums dark:text-[#fce7f3]">
                   {tr('accuracyLabel', lang)}: ±{fix.acc} m
                 </p>
-                <p className="text-xs text-[#525c8a] dark:text-[#b5bce0]">
+                <p className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
                   {fix.final ? qualityLabel : tr('findingGps', lang)}
                 </p>
               </div>
-              <p className="font-mono-tabular text-xs text-[#525c8a] dark:text-[#b5bce0]">
+              <p className="font-mono-tabular text-xs text-[#4a5585] dark:text-[#c7ccec]">
                 {fix.lat.toFixed(5)}, {fix.lng.toFixed(5)}
               </p>
             </div>
 
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#fbdce7] dark:bg-[#232d6b]">
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#9d174d]/15 dark:bg-[#1a245c]">
               <div
-                className="h-full bg-gradient-to-r from-[#1b2a6b] to-[#e8467c] transition-all duration-300 dark:from-[#f7a9c8] dark:to-[#ff7aa8]"
+                className="h-full bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] transition-all duration-300 dark:from-[#3b82f6] dark:to-[#db2777]"
                 style={{ width: `${Math.max(8, Math.min(100, 100 - fix.acc / 3))}%` }}
               />
             </div>
@@ -228,14 +228,14 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
                 href={`https://www.google.com/maps/search/Akshaya+Kendram+e-centre/@${fix.lat},${fix.lng},16z`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#d93b75] px-4 py-2 text-sm font-semibold text-white hover:bg-[#c02d63] dark:bg-[#ff7aa8] dark:text-[#0a1030]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#9d174d] px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
               >
                 <MapPin className="h-4 w-4 shrink-0" />
                 <span>{tr('mapsAtSpot', lang)}</span>
               </a>
               <a
                 href={`geo:${fix.lat},${fix.lng}?q=Akshaya+centre`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#f2c4d6] bg-[#fbdce7] px-4 py-2 text-sm font-semibold text-[#1b2a6b] hover:bg-[#f7c8d9] dark:border-[#3a4696] dark:bg-[#232d6b] dark:text-[#f7a9c8]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#9d174d]/30 bg-[#9d174d]/12 px-4 py-2 text-sm font-semibold text-[#831843] backdrop-blur-md hover:bg-[#9d174d]/20 dark:border-[#be185d]/45 dark:bg-[#9d174d]/28 dark:text-[#fbcfe8] dark:hover:bg-[#9d174d]/45"
               >
                 <Navigation className="h-4 w-4 shrink-0" />
                 <span>{tr('androidMaps', lang)}</span>
@@ -244,7 +244,7 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
                 type="button"
                 onClick={handleDetectGps}
                 aria-label="Refresh GPS"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#e8bfd1] bg-white px-3 text-[#1b2a6b] hover:bg-[#fbdce7] dark:border-[#2a3478] dark:bg-[#0e153b] dark:text-[#f7a9c8]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#1b2a6b]/20 bg-white/60 px-3 text-[#1b2a6b] backdrop-blur-md hover:bg-[#9d174d]/12 dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#f472b6] dark:hover:bg-[#9d174d]/30"
               >
                 <RefreshCw className="h-4 w-4" />
               </button>
@@ -255,18 +255,18 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
 
       {nearestTowns.length > 0 && fix && (
         <div className="space-y-3">
-          <h3 className="text-base font-bold text-[#0f1a3a] dark:text-[#fdeef3]">
+          <h3 className="text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
             {tr('nearestTowns', lang)}
           </h3>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {nearestTowns.map((town) => (
               <div
                 key={town.name}
-                className="flex flex-col justify-between rounded-2xl border border-[#efd0de] bg-white p-4 dark:border-[#2a3478] dark:bg-[#141c4a]"
+                className="flex flex-col justify-between rounded-2xl border border-[#9d174d]/20 bg-white/65 p-4 backdrop-blur-xl dark:border-[#be185d]/35 dark:bg-[#0f1742]/70"
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <h4 className="font-semibold text-[#0f1a3a] dark:text-[#fdeef3]">{town.name}</h4>
-                  <span className="font-mono-tabular text-sm font-bold text-[#c82d63] dark:text-[#ff7aa8]">
+                  <h4 className="font-semibold text-[#0f1a3a] dark:text-[#fce7f3]">{town.name}</h4>
+                  <span className="font-mono-tabular text-sm font-bold text-[#9d174d] dark:text-[#f472b6]">
                     {town.km < 1 ? `${Math.round(town.km * 1000)} m` : `${town.km.toFixed(1)} km`}
                   </span>
                 </div>
@@ -275,7 +275,7 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
                     href={`https://www.google.com/maps/dir/?api=1&origin=${fix.lat},${fix.lng}&destination=${town.lat},${town.lng}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#f2c4d6] px-3 py-1.5 text-xs font-semibold text-[#1b2a6b] hover:bg-[#fbdce7]/60 dark:border-[#2a3478] dark:text-[#f7a9c8] dark:hover:bg-[#232d6b]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#9d174d]/25 bg-white/55 px-3 py-1.5 text-xs font-semibold text-[#1b2a6b] backdrop-blur-md hover:bg-[#9d174d]/12 dark:border-[#be185d]/35 dark:bg-white/5 dark:text-[#fbcfe8] dark:hover:bg-[#9d174d]/30"
                   >
                     {tr('directions', lang)}
                   </a>
@@ -283,7 +283,7 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
                     href={`https://www.google.com/maps/search/Akshaya+Kendram/@${town.lat},${town.lng},15z`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#f2c4d6] px-3 py-1.5 text-xs font-semibold text-[#1b2a6b] hover:bg-[#fbdce7]/60 dark:border-[#2a3478] dark:text-[#f7a9c8] dark:hover:bg-[#232d6b]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#9d174d]/25 bg-white/55 px-3 py-1.5 text-xs font-semibold text-[#1b2a6b] backdrop-blur-md hover:bg-[#9d174d]/12 dark:border-[#be185d]/35 dark:bg-white/5 dark:text-[#fbcfe8] dark:hover:bg-[#9d174d]/30"
                   >
                     Akshaya Centres
                   </a>
