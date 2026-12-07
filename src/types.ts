@@ -3,6 +3,8 @@ export type LangIndex = 0 | 1 | 2; // 0 = EN, 1 = ML, 2 = HI
 export type AppTab =
   | 'home'
   | 'services'
+  | 'news'
+  | 'polls'
   | 'nearby'
   | 'community'
   | 'crm';
@@ -153,3 +155,79 @@ export interface HelpGroup {
   createdAt?: unknown;
   updatedAt?: unknown;
 }
+
+export type NewsCategory =
+  | 'breaking'
+  | 'service_poster'
+  | 'camp_alert'
+  | 'deadline'
+  | 'scheme_update'
+  | 'citizen_notice';
+
+export interface NewsComment {
+  id: string;
+  postId: string;
+  authorUid: string;
+  authorName: string;
+  text: string;
+  createdAt?: unknown;
+}
+
+export interface NewsPost {
+  id: string;
+  authorUid: string;
+  authorName: string;
+  authorRole: 'citizen' | 'akshaya_staff' | 'official' | 'community_rep';
+  title: string;
+  content: string;
+  category: NewsCategory;
+  posterUrl?: string;
+  serviceName?: string;
+  district: string;
+  likesCount: number;
+  likedBy?: string[];
+  externalLink?: string;
+  helplinePhone?: string;
+  isTickerAlert?: boolean;
+  commentsCount?: number;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export type PollCategory =
+  | 'civic'
+  | 'social_welfare'
+  | 'political_policy'
+  | 'transport_roads'
+  | 'digital_kerala'
+  | 'environment'
+  | 'youth_education'
+  | 'healthcare';
+
+export interface PollAiInsights {
+  sentiment: string;
+  summary: string;
+  proVsCon: string;
+  civicImplication: string;
+  recommendation: string;
+  lastAnalyzedAt?: number;
+}
+
+export interface OpinionPoll {
+  id: string;
+  authorUid: string;
+  authorName: string;
+  question: string;
+  description?: string;
+  category: PollCategory;
+  district: string;
+  options: string[];
+  votes: Record<string, number>;
+  totalVotes: number;
+  voters?: string[];
+  aiInsights?: PollAiInsights;
+  status: 'active' | 'closed';
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+

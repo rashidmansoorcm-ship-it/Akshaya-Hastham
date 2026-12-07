@@ -11,7 +11,7 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { ExternalLink, Globe, HeartHandshake, MapPin, MessageSquarePlus, Phone } from 'lucide-react';
+import { ExternalLink, Globe, HeartHandshake, MapPin, MessageSquarePlus, Phone, Loader2, CheckCircle2 } from 'lucide-react';
 import {
   BLOOD_GROUPS,
   GROUP_CATEGORIES,
@@ -70,6 +70,9 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
   const [offers, setOffers] = useState<ProviderOffer[]>([]);
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState('');
+  const [submittingBlood, setSubmittingBlood] = useState(false);
+  const [submittingHelp, setSubmittingHelp] = useState(false);
+  const [submittingGroup, setSubmittingGroup] = useState(false);
 
   // Filters
   const [bloodGroupFilter, setBloodGroupFilter] = useState('');
@@ -158,6 +161,8 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       onSignIn();
       return;
     }
+    setSubmittingBlood(true);
+    setNotice('');
     try {
       await addDoc(collection(db, 'blood_posts'), {
         authorUid: user.uid,
@@ -173,10 +178,12 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       });
       setBloodTown('');
       setBloodDetails('');
-      setNotice('Saved to the live Blood Network.');
+      setNotice('Saved successfully to the live Blood Network.');
       await loadData();
     } catch (err) {
       handleFirestoreError(err, OperationType.CREATE, 'blood_posts');
+    } finally {
+      setSubmittingBlood(false);
     }
   };
 
@@ -187,6 +194,8 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       return;
     }
     if (!helpDetails.trim()) return;
+    setSubmittingHelp(true);
+    setNotice('');
     try {
       const payload: Record<string, unknown> = {
         authorUid: user.uid,
@@ -206,10 +215,12 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       await addDoc(collection(db, 'help_posts'), payload);
       setHelpDetails('');
       setAttachGps(false);
-      setNotice('Posted to the Priority Help Board.');
+      setNotice('Posted successfully to the Priority Help Board.');
       await loadData();
     } catch (err) {
       handleFirestoreError(err, OperationType.CREATE, 'help_posts');
+    } finally {
+      setSubmittingHelp(false);
     }
   };
 
@@ -220,6 +231,8 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       return;
     }
     if (!grpName.trim() || !grpServices.trim()) return;
+    setSubmittingGroup(true);
+    setNotice('');
     try {
       await addDoc(collection(db, 'groups'), {
         ownerUid: user.uid,
@@ -239,10 +252,12 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       setGrpWebsite('');
       setGrpWhatsapp('');
       setGrpHelpline('');
-      setNotice('Organisation registered in the public directory.');
+      setNotice('Organisation registered successfully in the public directory.');
       await loadData();
     } catch (err) {
       handleFirestoreError(err, OperationType.CREATE, 'groups');
+    } finally {
+      setSubmittingGroup(false);
     }
   };
 
@@ -349,7 +364,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
           aria-label="Filter by District"
           value={districtFilter}
           onChange={(e) => setDistrictFilter(e.target.value)}
-          className="min-h-[42px] rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 py-2 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0f1742]/70 dark:text-[#fce7f3]"
+          className="min-h-[42px] rounded-xl border border-[#9d174d]/30 bg-white px-3.5 py-2 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
         >
           <option value="">All Districts</option>
           {KERALA_DISTRICTS.map((d) => (
@@ -364,7 +379,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             aria-label="Filter by Blood Group"
             value={bloodGroupFilter}
             onChange={(e) => setBloodGroupFilter(e.target.value)}
-            className="min-h-[42px] rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 py-2 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0f1742]/70 dark:text-[#fce7f3]"
+            className="min-h-[42px] rounded-xl border border-[#9d174d]/30 bg-white px-3.5 py-2 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
           >
             <option value="">All Blood Groups</option>
             {BLOOD_GROUPS.map((g) => (
@@ -380,7 +395,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             aria-label="Filter by Group Category"
             value={groupCategoryFilter}
             onChange={(e) => setGroupCategoryFilter(e.target.value)}
-            className="min-h-[42px] rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 py-2 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0f1742]/70 dark:text-[#fce7f3]"
+            className="min-h-[42px] rounded-xl border border-[#9d174d]/30 bg-white px-3.5 py-2 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
           >
             <option value="">All Categories</option>
             {GROUP_CATEGORIES.map((c) => (
@@ -402,6 +417,12 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             <p className="mt-1 text-xs text-[#4a5585] dark:text-[#c7ccec]">
               Personal phone numbers are never exposed publicly. Responders connect safely through private CRM messaging.
             </p>
+            {notice && (
+              <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs font-semibold text-emerald-900 backdrop-blur-md dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <span>{notice}</span>
+              </div>
+            )}
             <form onSubmit={handleSubmitBlood} className="mt-4 space-y-3">
               <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#9d174d]/20 bg-white/50 p-1 backdrop-blur-md dark:border-[#be185d]/30 dark:bg-[#0a1030]/60">
                 <button
@@ -436,7 +457,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   <select
                     value={bloodGroup}
                     onChange={(e) => setBloodGroup(e.target.value as BloodGroup)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   >
                     {BLOOD_GROUPS.map((g) => (
                       <option key={g} value={g}>
@@ -452,7 +473,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   <select
                     value={bloodDistrict}
                     onChange={(e) => setBloodDistrict(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   >
                     {KERALA_DISTRICTS.map((d) => (
                       <option key={d} value={d}>
@@ -472,7 +493,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   value={bloodTown}
                   onChange={(e) => setBloodTown(e.target.value)}
                   placeholder="e.g. Manjeri Medical College"
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
               </div>
 
@@ -485,15 +506,23 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   value={bloodDetails}
                   onChange={(e) => setBloodDetails(e.target.value)}
                   placeholder="Units needed or preferred availability window"
-                  className="mt-1 w-full rounded-xl border border-[#9d174d]/25 bg-white/65 p-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                  className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
               </div>
 
               <button
                 type="submit"
-                className="min-h-[44px] w-full rounded-xl bg-[#9d174d] px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
+                disabled={submittingBlood}
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#9d174d] px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] disabled:opacity-50 dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
               >
-                {user ? tr('submit', lang) : tr('signIn', lang)}
+                {submittingBlood ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Saving to Blood Network…</span>
+                  </>
+                ) : (
+                  <span>{user ? tr('submit', lang) : tr('signIn', lang)}</span>
+                )}
               </button>
             </form>
           </div>
@@ -584,6 +613,12 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             <p className="mt-1 text-xs text-[#4a5585] dark:text-[#c7ccec]">
               {tr('priorityDesc', lang)}
             </p>
+            {notice && (
+              <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs font-semibold text-emerald-900 backdrop-blur-md dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <span>{notice}</span>
+              </div>
+            )}
             <form onSubmit={handleSubmitHelp} className="mt-4 space-y-3">
               <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#9d174d]/20 bg-white/50 p-1 backdrop-blur-md dark:border-[#be185d]/30 dark:bg-[#0a1030]/60">
                 <button
@@ -617,7 +652,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                 <select
                   value={helpCategory}
                   onChange={(e) => setHelpCategory(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 >
                   {HELP_CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -634,7 +669,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                 <select
                   value={helpDistrict}
                   onChange={(e) => setHelpDistrict(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 >
                   {KERALA_DISTRICTS.map((d) => (
                     <option key={d} value={d}>
@@ -654,7 +689,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   value={helpDetails}
                   onChange={(e) => setHelpDetails(e.target.value)}
                   placeholder="Describe needed support, home-visit requirement, or volunteer availability"
-                  className="mt-1 w-full rounded-xl border border-[#9d174d]/25 bg-white/65 p-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                  className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
               </div>
 
@@ -673,9 +708,17 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
 
               <button
                 type="submit"
-                className="min-h-[44px] w-full rounded-xl bg-[#9d174d] px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
+                disabled={submittingHelp}
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#9d174d] px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] disabled:opacity-50 dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
               >
-                {user ? tr('submit', lang) : tr('signIn', lang)}
+                {submittingHelp ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Posting to Help Board…</span>
+                  </>
+                ) : (
+                  <span>{user ? tr('submit', lang) : tr('signIn', lang)}</span>
+                )}
               </button>
             </form>
           </div>
@@ -894,6 +937,12 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             <p className="mt-1 text-xs text-[#4a5585] dark:text-[#c7ccec]">
               Publish your organisation’s website, WhatsApp group, or public office helpline free of charge.
             </p>
+            {notice && (
+              <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs font-semibold text-emerald-900 backdrop-blur-md dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <span>{notice}</span>
+              </div>
+            )}
             <form onSubmit={handleSubmitGroup} className="mt-4 space-y-3">
               <div>
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
@@ -904,7 +953,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   required
                   value={grpName}
                   onChange={(e) => setGrpName(e.target.value)}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -915,7 +964,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   <select
                     value={grpCategory}
                     onChange={(e) => setGrpCategory(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   >
                     {GROUP_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -931,7 +980,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   <select
                     value={grpDistrict}
                     onChange={(e) => setGrpDistrict(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   >
                     <option value="All Kerala">All Kerala</option>
                     {KERALA_DISTRICTS.map((d) => (
@@ -951,7 +1000,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   required
                   value={grpServices}
                   onChange={(e) => setGrpServices(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#9d174d]/25 bg-white/65 p-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                  className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
               </div>
               <div>
@@ -963,7 +1012,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   value={grpWebsite}
                   onChange={(e) => setGrpWebsite(e.target.value)}
                   placeholder="https://"
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -976,7 +1025,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                     value={grpWhatsapp}
                     onChange={(e) => setGrpWhatsapp(e.target.value)}
                     placeholder="https://chat.whatsapp.com/..."
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
                 <div>
@@ -988,15 +1037,23 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                     value={grpHelpline}
                     onChange={(e) => setGrpHelpline(e.target.value)}
                     placeholder="0471-xxxxxxx"
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
               </div>
               <button
                 type="submit"
-                className="min-h-[44px] w-full rounded-xl bg-[#9d174d] px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
+                disabled={submittingGroup}
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#9d174d] px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] disabled:opacity-50 dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
               >
-                {user ? tr('submit', lang) : tr('signIn', lang)}
+                {submittingGroup ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Registering Organisation…</span>
+                  </>
+                ) : (
+                  <span>{user ? tr('submit', lang) : tr('signIn', lang)}</span>
+                )}
               </button>
             </form>
           </div>

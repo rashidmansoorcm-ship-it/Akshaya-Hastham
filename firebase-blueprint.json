@@ -178,6 +178,53 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["ownerUid", "orgName", "category", "district", "services", "visibility", "createdAt", "updatedAt"]
+    },
+    "NewsPost": {
+      "title": "NewsPost",
+      "description": "Public social live news scroll alert and visual service poster.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "authorRole": { "type": "string", "enum": ["citizen", "akshaya_staff", "official", "community_rep"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "content": { "type": "string", "minLength": 2, "maxLength": 2500 },
+        "category": { "type": "string", "enum": ["breaking", "service_poster", "camp_alert", "deadline", "scheme_update", "citizen_notice"] },
+        "posterUrl": { "type": "string", "maxLength": 500 },
+        "serviceName": { "type": "string", "maxLength": 160 },
+        "district": { "type": "string", "maxLength": 60 },
+        "likesCount": { "type": "number" },
+        "likedBy": { "type": "array" },
+        "externalLink": { "type": "string", "maxLength": 300 },
+        "helplinePhone": { "type": "string", "maxLength": 40 },
+        "isTickerAlert": { "type": "boolean" },
+        "commentsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "authorRole", "title", "content", "category", "district", "likesCount", "createdAt", "updatedAt"]
+    },
+    "OpinionPoll": {
+      "title": "OpinionPoll",
+      "description": "Live citizen opinion poll on social, political, and civic topics with AI insights.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "question": { "type": "string", "minLength": 3, "maxLength": 250 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["civic", "social_welfare", "political_policy", "transport_roads", "digital_kerala", "environment", "youth_education", "healthcare"] },
+        "district": { "type": "string", "maxLength": 60 },
+        "options": { "type": "array" },
+        "votes": { "type": "object" },
+        "totalVotes": { "type": "number" },
+        "voters": { "type": "array" },
+        "aiInsights": { "type": "object" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "question", "category", "district", "options", "votes", "totalVotes", "status", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -220,6 +267,14 @@
     "/groups/{groupId}": {
       "schema": { "$ref": "#/entities/HelpGroup" },
       "description": "Public NGO and social help group directory."
+    },
+    "/news_posts/{postId}": {
+      "schema": { "$ref": "#/entities/NewsPost" },
+      "description": "Public live news feed alerts and service posters."
+    },
+    "/opinion_polls/{pollId}": {
+      "schema": { "$ref": "#/entities/OpinionPoll" },
+      "description": "Citizens live voting and opinion polls with AI insights."
     }
   }
 }

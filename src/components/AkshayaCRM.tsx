@@ -28,6 +28,7 @@ import {
   ShieldCheck,
   UserCheck,
   Webhook,
+  Loader2,
 } from 'lucide-react';
 import { AKSHAYA_SERVICES, KERALA_DISTRICTS, tr } from '../data/keralaData';
 import { db, handleFirestoreError, OperationType } from '../firebase';
@@ -94,6 +95,10 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [searchTicket, setSearchTicket] = useState('');
   const [feedbackMsg, setFeedbackMsg] = useState('');
+  const [savingAccount, setSavingAccount] = useState(false);
+  const [submittingEnquiry, setSubmittingEnquiry] = useState(false);
+  const [publishingOffer, setPublishingOffer] = useState(false);
+  const [sendingReply, setSendingReply] = useState(false);
 
   // Account form state
   const [accDisplayName, setAccDisplayName] = useState('');
@@ -342,6 +347,8 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
   const handleSaveAccount = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
+    setSavingAccount(true);
+    setFeedbackMsg('');
 
     const cleanName = accDisplayName.trim() || user.displayName || 'Citizen';
     try {
@@ -452,11 +459,13 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
       });
       setFeedbackMsg(
         accType === 'provider'
-          ? 'Akshaya Provider Account & CRM access saved.'
-          : 'Citizen Akshaya Account saved.'
+          ? 'Akshaya Provider Account & CRM access saved successfully.'
+          : 'Citizen Akshaya Account saved successfully.'
       );
     } catch (err) {
       handleFirestoreError(err, OperationType.WRITE, `users/${user.uid}`);
+    } finally {
+      setSavingAccount(false);
     }
   };
 
@@ -467,6 +476,8 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
       return;
     }
     if (!enqSubject.trim() || !enqDesc.trim()) return;
+    setSubmittingEnquiry(true);
+    setFeedbackMsg('');
 
     try {
       const enquiryRef = doc(collection(db, 'enquiries'));
@@ -510,9 +521,11 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
       onClearPrefill();
       setSelectedEnquiryId(enquiryRef.id);
       setSection('desk');
-      setFeedbackMsg('Enquiry submitted to the Akshaya CRM desk.');
+      setFeedbackMsg('Enquiry submitted successfully to the Akshaya CRM desk.');
     } catch (err) {
       handleFirestoreError(err, OperationType.CREATE, 'enquiries');
+    } finally {
+      setSubmittingEnquiry(false);
     }
   };
 
@@ -520,6 +533,8 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
     e.preventDefault();
     if (!user || !isRegisteredProvider) return;
     if (!offerTitle.trim() || !offerDetails.trim()) return;
+    setPublishingOffer(true);
+    setFeedbackMsg('');
 
     try {
       const newRef = doc(collection(db, 'provider_offers'));
@@ -540,9 +555,11 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
       await setDoc(newRef, payload);
       setOfferTitle('');
       setOfferDetails('');
-      setFeedbackMsg('Free Provider Camp / Service Offer published to the Community Hub.');
+      setFeedbackMsg('Free Provider Camp / Service Offer published successfully to the Community Hub.');
     } catch (err) {
       handleFirestoreError(err, OperationType.CREATE, 'provider_offers');
+    } finally {
+      setPublishingOffer(false);
     }
   };
 
@@ -585,6 +602,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
   const handleSendReply = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user || !selectedEnquiry || !replyBody.trim()) return;
+    setSendingReply(true);
 
     const isAdminUser = user.email === 'akshayapang@gmail.com' && user.emailVerified;
     const isTicketProvider =
@@ -629,6 +647,8 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
         OperationType.WRITE,
         `enquiries/${selectedEnquiry.id}/messages`
       );
+    } finally {
+      setSendingReply(false);
     }
   };
 
@@ -754,8 +774,9 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
       </div>
 
       {feedbackMsg && (
-        <div className="rounded-xl border border-emerald-300/60 bg-emerald-50/75 px-4 py-3 text-sm font-medium text-emerald-900 backdrop-blur-md dark:border-emerald-700/50 dark:bg-emerald-950/50 dark:text-emerald-200">
-          {feedbackMsg}
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-300/60 bg-emerald-50/85 px-4 py-3 text-sm font-semibold text-emerald-900 backdrop-blur-md dark:border-emerald-700/50 dark:bg-emerald-950/60 dark:text-emerald-200">
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <span>{feedbackMsg}</span>
         </div>
       )}
 
@@ -898,7 +919,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                   const found = providers.find((p) => p.uid === uid);
                   setTargetProviderName(found ? found.centreName : '');
                 }}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               >
                 <option value="">All Registered Akshaya Providers (Open Pool)</option>
                 {targetProviderUid &&
@@ -922,7 +943,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
               <select
                 value={svcCategory}
                 onChange={(e) => setSvcCategory(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               >
                 {AKSHAYA_SERVICES.map((s) => (
                   <option key={s.id} value={s.names[0]}>
@@ -940,7 +961,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
               <select
                 value={enqDistrict}
                 onChange={(e) => setEnqDistrict(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               >
                 {KERALA_DISTRICTS.map((d) => (
                   <option key={d} value={d}>
@@ -958,7 +979,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                 <select
                   value={enqPriority}
                   onChange={(e) => setEnqPriority(e.target.value as EnquiryPriority)}
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 >
                   <option value="normal">📋 Normal</option>
                   <option value="priority_care">♿ Priority Care (Elder/UDID/SC-ST)</option>
@@ -972,7 +993,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                 <select
                   value={enqChannel}
                   onChange={(e) => setEnqChannel(e.target.value as EnquiryChannel)}
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 >
                   <option value="in_app">💬 In-App CRM Desk</option>
                   <option value="akshaya_desk">🏛️ Akshaya Centre Visit</option>
@@ -992,7 +1013,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                 value={enqSubject}
                 onChange={(e) => setEnqSubject(e.target.value)}
                 placeholder="e.g. Documents needed for Caste & Income Certificate renewal"
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               />
             </div>
 
@@ -1006,7 +1027,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                 value={enqDesc}
                 onChange={(e) => setEnqDesc(e.target.value)}
                 placeholder="Explain your request clearly so an Akshaya operator or volunteer can guide you quickly."
-                className="mt-1 w-full rounded-xl border border-[#9d174d]/25 bg-white/65 p-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               />
             </div>
 
@@ -1019,7 +1040,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                 value={enqCallbackPhone}
                 onChange={(e) => setEnqCallbackPhone(e.target.value)}
                 placeholder="10-digit mobile number"
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               />
             </div>
 
@@ -1032,16 +1053,24 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                 value={enqLocality}
                 onChange={(e) => setEnqLocality(e.target.value)}
                 placeholder="Ward / Panchayat / Town"
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               />
             </div>
 
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="min-h-[44px] rounded-xl bg-[#9d174d] px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
+                disabled={submittingEnquiry}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#9d174d] px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] disabled:opacity-50 dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
               >
-                Submit Free Enquiry
+                {submittingEnquiry ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Submitting Enquiry…</span>
+                  </>
+                ) : (
+                  <span>Submit Free Enquiry</span>
+                )}
               </button>
             </div>
           </form>
@@ -1058,13 +1087,13 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                 value={searchTicket}
                 onChange={(e) => setSearchTicket(e.target.value)}
                 placeholder="Search tickets…"
-                className="min-h-[40px] w-48 rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                className="min-h-[40px] w-48 rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               />
               <select
                 aria-label="Filter status"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="min-h-[40px] rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                className="min-h-[40px] rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               >
                 <option value="all">All Statuses</option>
                 <option value="open">Open</option>
@@ -1277,14 +1306,24 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                         value={replyBody}
                         onChange={(e) => setReplyBody(e.target.value)}
                         placeholder="Write guidance, document checklist, or update…"
-                        className="min-h-[44px] flex-1 rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                        className="min-h-[44px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                       />
                       <button
                         type="submit"
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#1b2a6b]/95 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#131e52] dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
+                        disabled={sendingReply || !replyBody.trim()}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#1b2a6b]/95 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#131e52] disabled:opacity-50 dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
                       >
-                        <Send className="h-4 w-4" />
-                        <span>Send</span>
+                        {sendingReply ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            <span>Sending…</span>
+                          </>
+                        ) : (
+                          <>
+                            <Send className="h-4 w-4" />
+                            <span>Send</span>
+                          </>
+                        )}
                       </button>
                     </form>
                   )}
@@ -1345,7 +1384,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     required
                     value={accDisplayName}
                     onChange={(e) => setAccDisplayName(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
                 <div>
@@ -1355,7 +1394,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                   <select
                     value={accDistrict}
                     onChange={(e) => setAccDistrict(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   >
                     {KERALA_DISTRICTS.map((d) => (
                       <option key={d} value={d}>
@@ -1378,7 +1417,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                       value={accCentreName}
                       onChange={(e) => setAccCentreName(e.target.value)}
                       placeholder="e.g. Akshaya Centre Pang South"
-                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     />
                   </div>
                   <div>
@@ -1390,7 +1429,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                       value={accCentreCode}
                       onChange={(e) => setAccCentreCode(e.target.value)}
                       placeholder="e.g. MPM-104"
-                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     />
                   </div>
                   <div>
@@ -1401,7 +1440,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                       type="text"
                       value={accTown}
                       onChange={(e) => setAccTown(e.target.value)}
-                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     />
                   </div>
                   <div>
@@ -1412,7 +1451,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                       type="text"
                       value={accOfficeHours}
                       onChange={(e) => setAccOfficeHours(e.target.value)}
-                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -1424,7 +1463,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                       value={accSpecialties}
                       onChange={(e) => setAccSpecialties(e.target.value)}
                       placeholder="Aadhaar, Revenue certificates, UDID, Welfare Pension, Scholarships"
-                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     />
                   </div>
                 </div>
@@ -1439,7 +1478,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     type="tel"
                     value={accPhone}
                     onChange={(e) => setAccPhone(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
                 <div>
@@ -1450,7 +1489,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     type="text"
                     value={accWhatsapp}
                     onChange={(e) => setAccWhatsapp(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -1462,16 +1501,24 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     value={accWebhookUrl}
                     onChange={(e) => setAccWebhookUrl(e.target.value)}
                     placeholder="https://script.google.com/macros/s/..."
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="min-h-[44px] rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:from-[#131e52] hover:to-[#831843] dark:from-[#1e3282] dark:to-[#be185d]"
+                disabled={savingAccount}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:from-[#131e52] hover:to-[#831843] disabled:opacity-50 dark:from-[#1e3282] dark:to-[#be185d]"
               >
-                Save Akshaya Account
+                {savingAccount ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Saving Account…</span>
+                  </>
+                ) : (
+                  <span>Save Akshaya Account</span>
+                )}
               </button>
             </form>
           </div>
@@ -1501,7 +1548,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     value={offerTitle}
                     onChange={(e) => setOfferTitle(e.target.value)}
                     placeholder="e.g. Free UDID & Pension Mustering Camp"
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -1512,7 +1559,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     <select
                       value={offerCategory}
                       onChange={(e) => setOfferCategory(e.target.value)}
-                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     >
                       {AKSHAYA_SERVICES.map((s) => (
                         <option key={s.id} value={s.names[0]}>
@@ -1528,7 +1575,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     <select
                       value={offerDistrict}
                       onChange={(e) => setOfferDistrict(e.target.value)}
-                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     >
                       {KERALA_DISTRICTS.map((d) => (
                         <option key={d} value={d}>
@@ -1546,7 +1593,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     type="text"
                     value={offerAvailability}
                     onChange={(e) => setOfferAvailability(e.target.value)}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
                 <div>
@@ -1558,14 +1605,22 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     required
                     value={offerDetails}
                     onChange={(e) => setOfferDetails(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#9d174d]/25 bg-white/65 p-3 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                    className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="min-h-[44px] w-full rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+                  disabled={publishingOffer}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 disabled:opacity-50"
                 >
-                  Publish Free Offer
+                  {publishingOffer ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Publishing Offer…</span>
+                    </>
+                  ) : (
+                    <span>Publish Free Offer</span>
+                  )}
                 </button>
               </form>
             )}

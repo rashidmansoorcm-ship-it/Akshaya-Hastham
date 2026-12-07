@@ -11,15 +11,22 @@ import {
   MessageSquarePlus,
   MessageSquareText,
   Moon,
+  Newspaper,
   PhoneCall,
+  Radio,
+  Sparkles,
   Sun,
   Users,
+  Vote,
 } from 'lucide-react';
 import { AkshayaCRM, CrmPrefill } from './components/AkshayaCRM';
+import { AkshayaNewsView } from './components/AkshayaNewsView';
+import { CitizensPollsView } from './components/CitizensPollsView';
 import { CommunityHub } from './components/CommunityHub';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { MainMenuSheet } from './components/MainMenuSheet';
 import { NearbyLocator } from './components/NearbyLocator';
+import { PeopleLinkEnquiryModal } from './components/PeopleLinkEnquiryModal';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { ServicesView } from './components/ServicesView';
 import {
@@ -68,6 +75,9 @@ export default function App() {
   const [mainMenuOpen, setMainMenuOpen] = useState(false);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [homeAskQuery, setHomeAskQuery] = useState('');
+  const [peopleLinkModalOpen, setPeopleLinkModalOpen] = useState(false);
+  const [peopleLinkService, setPeopleLinkService] = useState('');
+  const [peopleLinkSubject, setPeopleLinkSubject] = useState('');
 
   useEffect(() => {
     document.documentElement.lang = LANG_CODES[lang];
@@ -142,16 +152,19 @@ export default function App() {
   };
 
   const handleAskServiceInCrm = (serviceName: string) => {
-    setCrmPrefill({
-      serviceCategory: serviceName,
-      subject: `Enquiry about ${serviceName}`,
-    });
-    navigateTab('crm');
+    setPeopleLinkService(serviceName);
+    setPeopleLinkSubject(`Enquiry about ${serviceName}`);
+    setPeopleLinkModalOpen(true);
   };
 
   const handleConnectInCrm = (prefill?: CrmPrefill) => {
-    setCrmPrefill(prefill ?? null);
-    navigateTab('crm');
+    if (prefill?.serviceCategory) {
+      setPeopleLinkService(prefill.serviceCategory);
+    }
+    if (prefill?.subject) {
+      setPeopleLinkSubject(prefill.subject);
+    }
+    setPeopleLinkModalOpen(true);
   };
 
   const handleNavigateFromMain = (nextTab: AppTab, nextSubTab?: CommunitySubTab) => {
@@ -164,23 +177,39 @@ export default function App() {
   const handleHomeAskSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const subject = homeAskQuery.trim() || 'General Akshaya service or help enquiry';
+    setPeopleLinkSubject(subject);
+    setPeopleLinkService(AKSHAYA_SERVICES[0].names[0]);
     setHomeAskQuery('');
-    handleConnectInCrm({
-      serviceCategory: AKSHAYA_SERVICES[0].names[0],
-      subject,
-    });
+    setPeopleLinkModalOpen(true);
   };
 
   type BarItem =
     | { kind: 'tab'; id: AppTab; label: string; icon: React.ReactNode }
     | { kind: 'main'; label: string; icon: React.ReactNode };
 
-  const barItems: BarItem[] = [
+  const desktopNavItems: BarItem[] = [
     { kind: 'tab', id: 'home', label: tr('navHome', lang), icon: <Home className="h-4 w-4" /> },
     { kind: 'tab', id: 'services', label: tr('navServices', lang), icon: <FileCheck2 className="h-4 w-4" /> },
-    { kind: 'main', label: tr('navMain', lang), icon: <LayoutGrid className="h-6 w-6" /> },
+    { kind: 'tab', id: 'news', label: tr('navNews', lang), icon: <Newspaper className="h-4 w-4" /> },
+    { kind: 'tab', id: 'polls', label: tr('navPolls', lang), icon: <Vote className="h-4 w-4" /> },
+    { kind: 'main', label: tr('navMain', lang), icon: <LayoutGrid className="h-4 w-4" /> },
     { kind: 'tab', id: 'nearby', label: tr('navNearby', lang), icon: <Compass className="h-4 w-4" /> },
     { kind: 'tab', id: 'community', label: tr('navCommunity', lang), icon: <Users className="h-4 w-4" /> },
+  ];
+
+  const fifthMobileItem: BarItem =
+    tab === 'community'
+      ? { kind: 'tab', id: 'community', label: tr('navCommunity', lang), icon: <Users className="h-4 w-4" /> }
+      : tab === 'nearby'
+      ? { kind: 'tab', id: 'nearby', label: tr('navNearby', lang), icon: <Compass className="h-4 w-4" /> }
+      : { kind: 'tab', id: 'services', label: tr('navServices', lang), icon: <FileCheck2 className="h-4 w-4" /> };
+
+  const mobileBarItems: BarItem[] = [
+    { kind: 'tab', id: 'home', label: tr('navHome', lang), icon: <Home className="h-4 w-4" /> },
+    { kind: 'tab', id: 'news', label: tr('navNews', lang), icon: <Newspaper className="h-4 w-4" /> },
+    { kind: 'main', label: tr('navMain', lang), icon: <LayoutGrid className="h-6 w-6" /> },
+    { kind: 'tab', id: 'polls', label: tr('navPolls', lang), icon: <Vote className="h-4 w-4" /> },
+    fifthMobileItem,
   ];
 
   return (
@@ -216,9 +245,9 @@ export default function App() {
             {/* Zone 2: Smaller side nav links with glassy round Main at center */}
             <nav
               aria-label="Primary navigation"
-              className="hidden items-center gap-5 md:flex"
+              className="hidden items-center gap-3 lg:gap-4 md:flex"
             >
-              {barItems.map((item) => {
+              {desktopNavItems.map((item) => {
                 if (item.kind === 'main') {
                   return (
                     <button
@@ -401,7 +430,7 @@ export default function App() {
                         value={homeAskQuery}
                         onChange={(e) => setHomeAskQuery(e.target.value)}
                         placeholder="e.g. Income certificate, Aadhaar update, pension, or home visit…"
-                        className="min-h-[46px] flex-1 rounded-xl border border-[#9d174d]/25 bg-white/70 px-4 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/95 focus:outline-none dark:border-[#be185d]/40 dark:bg-[#0a1030]/65 dark:text-[#fce7f3]"
+                        className="min-h-[46px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-4 text-sm font-medium text-[#0a1128] shadow-sm placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/50 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                       />
                       <button
                         type="submit"
@@ -529,6 +558,88 @@ export default function App() {
                 </div>
               </section>
 
+              {/* Live Breaking News Scrolling Marquee Ticker */}
+              <section className="overflow-hidden rounded-2xl border border-[#9d174d]/30 bg-white/75 p-3 shadow-sm backdrop-blur-xl dark:border-[#be185d]/40 dark:bg-[#0c1438]/80">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <span className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-red-600 px-2.5 text-[11px] font-black uppercase tracking-wider text-white shadow-sm">
+                      <Radio className="h-3.5 w-3.5 animate-pulse text-white" />
+                      <span>Live Ticker</span>
+                    </span>
+                    <span className="text-xs font-bold text-[#1b2a6b] dark:text-[#fce7f3] hidden md:inline">
+                      Kerala Akshaya Feeds:
+                    </span>
+                  </div>
+
+                  <div className="relative flex-1 overflow-hidden">
+                    <div className="animate-marquee whitespace-nowrap text-xs font-semibold text-[#0f1a3a] dark:text-[#e2d4f0]">
+                      <span className="inline-block px-4">
+                        🔴 Special Aadhaar Biometric Update Camps in all 14 Districts
+                      </span>
+                      <span className="inline-block px-4 text-[#9d174d] dark:text-[#f472b6]">
+                        ⚡ Solar Rooftop PM Surya Ghar Subsidy Registrations Active at Akshaya
+                      </span>
+                      <span className="inline-block px-4">
+                        📢 Life Certificate Mustering Extended for Social Welfare Pensioners
+                      </span>
+                      <span className="inline-block px-4 text-[#9d174d] dark:text-[#f472b6]">
+                        🎓 Pre-Matric &amp; Post-Matric SC/ST Scholarship Applications Open
+                      </span>
+                      <span className="inline-block px-4">
+                        📜 Fast e-District Income, Caste &amp; Nativity Certificates with SMS Updates
+                      </span>
+                      <span className="inline-block px-4">
+                        🔴 Special Aadhaar Biometric Update Camps in all 14 Districts
+                      </span>
+                      <span className="inline-block px-4 text-[#9d174d] dark:text-[#f472b6]">
+                        ⚡ Solar Rooftop PM Surya Ghar Subsidy Registrations Active at Akshaya
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => navigateTab('news')}
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#9d174d]/30 bg-[#9d174d]/10 px-3.5 py-1.5 text-xs font-bold text-[#831843] backdrop-blur-md transition-colors hover:bg-[#9d174d]/20 shrink-0 dark:border-[#be185d]/40 dark:bg-[#9d174d]/25 dark:text-[#fbcfe8]"
+                  >
+                    <Newspaper className="h-4 w-4" />
+                    <span>View News &amp; Posters →</span>
+                  </button>
+                </div>
+              </section>
+
+              {/* Citizens Live Poll Highlight */}
+              <section className="rounded-2xl border border-[#1b2a6b]/20 bg-gradient-to-r from-white/70 via-[#fdf2f8]/70 to-white/70 p-5 shadow-sm backdrop-blur-xl dark:border-[#be185d]/35 dark:from-[#0d1640]/80 dark:via-[#1c0e28]/80 dark:to-[#0d1640]/80">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#1b2a6b]/15 px-2.5 py-0.5 text-xs font-bold text-[#1b2a6b] dark:bg-[#1b2a6b]/35 dark:text-[#93c5fd]">
+                        <Vote className="h-3.5 w-3.5" />
+                        <span>Trending Public Poll</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#9d174d]/15 px-2.5 py-0.5 text-xs font-bold text-[#831843] dark:bg-[#9d174d]/35 dark:text-[#f472b6]">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        <span>Gemini AI Insights</span>
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
+                      Should KSRTC operate mini electric feeder buses connecting interior villages with Akshaya centres?
+                    </h3>
+                    <p className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
+                      Cast your vote anonymously · 81% approval in 348 votes · Real-time AI civic summary
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigateTab('polls')}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-4 py-2 text-xs font-bold text-white shadow-md transition-transform hover:scale-[1.02] shrink-0"
+                  >
+                    <Vote className="h-4 w-4" />
+                    <span>Vote &amp; See Results</span>
+                  </button>
+                </div>
+              </section>
+
               {/* Emergency Helplines */}
               <section>
                 <div className="mb-3 flex items-center justify-between">
@@ -561,7 +672,7 @@ export default function App() {
               </section>
 
               {/* Core Modules Grid */}
-              <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <button
                   type="button"
                   onClick={() => navigateTab('services')}
@@ -573,6 +684,34 @@ export default function App() {
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
                     12 core Akshaya certificates, pensions, Aadhaar, UDID, and document checklists.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => navigateTab('news')}
+                  className="flex flex-col items-start rounded-2xl border border-[#9d174d]/20 bg-white/65 p-5 text-left backdrop-blur-xl transition-all hover:border-[#9d174d] hover:bg-white/85 dark:border-[#be185d]/35 dark:bg-[#0f1742]/70 dark:hover:border-[#f472b6]"
+                >
+                  <Newspaper className="h-6 w-6 text-[#9d174d] dark:text-[#f472b6]" />
+                  <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
+                    📰 {tr('navNews', lang)} &amp; Posters
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
+                    Live scrolling alerts, service posters, community announcements, and social sharing.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => navigateTab('polls')}
+                  className="flex flex-col items-start rounded-2xl border border-[#9d174d]/20 bg-white/65 p-5 text-left backdrop-blur-xl transition-all hover:border-[#9d174d] hover:bg-white/85 dark:border-[#be185d]/35 dark:bg-[#0f1742]/70 dark:hover:border-[#f472b6]"
+                >
+                  <Vote className="h-6 w-6 text-[#1b2a6b] dark:text-[#93c5fd]" />
+                  <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
+                    🗳️ {tr('navPolls', lang)} &amp; AI
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
+                    Live voting on social and political issues, raise your own poll, and get Gemini AI insights.
                   </p>
                 </button>
 
@@ -706,6 +845,24 @@ export default function App() {
             <ServicesView lang={lang} onAskCrm={handleAskServiceInCrm} />
           )}
 
+          {tab === 'news' && (
+            <AkshayaNewsView
+              lang={lang}
+              user={user}
+              onSignIn={handleSignIn}
+              onAskCrm={handleAskServiceInCrm}
+            />
+          )}
+
+          {tab === 'polls' && (
+            <CitizensPollsView
+              lang={lang}
+              user={user}
+              onSignIn={handleSignIn}
+              onNavigateNews={() => navigateTab('news')}
+            />
+          )}
+
           {tab === 'nearby' && (
             <NearbyLocator
               lang={lang}
@@ -766,7 +923,7 @@ export default function App() {
           className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#9d174d]/25 bg-white/75 backdrop-blur-xl md:hidden dark:border-[#be185d]/35 dark:bg-[#0b1236]/80"
         >
           <div className="grid h-14 grid-cols-5 items-center px-1">
-            {barItems.map((item) => {
+            {mobileBarItems.map((item) => {
               if (item.kind === 'main') {
                 const isMainHighlighted = mainMenuOpen || tab === 'crm';
                 return (
@@ -818,6 +975,14 @@ export default function App() {
           onClose={() => setMainMenuOpen(false)}
           onNavigateTab={handleNavigateFromMain}
           onLaunchCrm={handleConnectInCrm}
+        />
+
+        <PeopleLinkEnquiryModal
+          lang={lang}
+          isOpen={peopleLinkModalOpen}
+          onClose={() => setPeopleLinkModalOpen(false)}
+          initialService={peopleLinkService}
+          initialSubject={peopleLinkSubject}
         />
 
         <OfflineIndicator />

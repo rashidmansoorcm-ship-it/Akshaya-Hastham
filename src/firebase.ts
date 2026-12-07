@@ -8,9 +8,7 @@ import {
 import {
   doc,
   getDocFromServer,
-  initializeFirestore,
-  persistentLocalCache,
-  persistentMultipleTabManager,
+  getFirestore,
 } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
@@ -18,15 +16,7 @@ const app = initializeApp(firebaseConfig);
 
 export const FIREBASE_PROJECT_ID = firebaseConfig.projectId;
 
-export const db = initializeFirestore(
-  app,
-  {
-    localCache: persistentLocalCache({
-      tabManager: persistentMultipleTabManager(),
-    }),
-  },
-  firebaseConfig.firestoreDatabaseId
-);
+export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 
 export const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();

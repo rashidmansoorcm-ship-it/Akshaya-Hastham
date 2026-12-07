@@ -158,7 +158,7 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
               id="district-locator"
               value={selectedDistrict}
               onChange={(e) => handlePickDistrict(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#9d174d]/25 bg-white/65 px-3.5 py-2 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white/90 focus:outline-none dark:border-[#be185d]/35 dark:bg-[#0a1030]/65 dark:text-[#fce7f3] dark:focus:border-[#db2777]"
+              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 py-2 text-sm font-medium text-[#0a1128] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/50 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
             >
               <option value="">—</option>
               {KERALA_DISTRICTS.map((d) => (

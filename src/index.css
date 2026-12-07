@@ -36,6 +36,117 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  /* Form Controls & Dropdown Lists High-Contrast Visibility */
+  input,
+  textarea,
+  select {
+    color: #0a1128;
+    background-color: #ffffff;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #64748b;
+    opacity: 1;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    color: #000000;
+    background-color: #ffffff;
+    outline: none;
+  }
+
+  .dark input,
+  .dark textarea,
+  .dark select {
+    color: #ffffff !important;
+    background-color: #0c1438 !important;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1;
+  }
+
+  .dark input:focus,
+  .dark textarea:focus,
+  .dark select:focus {
+    color: #ffffff !important;
+    background-color: #121d4d !important;
+  }
+
+  /* Native Dropdown Option List Contrast Fix for Chrome/Android/Safari/Edge */
+  select option,
+  select optgroup {
+    background-color: #ffffff !important;
+    color: #0a1128 !important;
+    font-weight: 500;
+    padding: 8px 12px;
+  }
+
+  .dark select option,
+  .dark select optgroup {
+    background-color: #0c1438 !important;
+    color: #ffffff !important;
+    font-weight: 500;
+    padding: 8px 12px;
+  }
+
+  /* Selected / Active Dropdown Option Contrast */
+  select option:checked {
+    background-color: #9d174d !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+
+  .dark select option:checked {
+    background-color: #be185d !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+
+  /* Browser Autofill Protection: prevents yellow/white text overlap */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #0a1128 !important;
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover,
+  .dark input:-webkit-autofill:focus,
+  .dark textarea:-webkit-autofill,
+  .dark select:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0px 1000px #0c1438 inset !important;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,8 +7,10 @@ import {
   HeartHandshake,
   MessageSquarePlus,
   MessageSquareText,
+  Newspaper,
   PhoneCall,
   Users,
+  Vote,
   X,
 } from 'lucide-react';
 import { AKSHAYA_SERVICES, tr } from '../data/keralaData';
@@ -102,7 +104,7 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
               value={quickQuery}
               onChange={(e) => setQuickQuery(e.target.value)}
               placeholder="e.g. Need income certificate, pension help, or home visit…"
-              className="min-h-[44px] flex-1 rounded-xl border border-[#9d174d]/25 bg-white/75 px-3.5 text-sm text-[#0f1a3a] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:outline-none dark:border-[#be185d]/40 dark:bg-[#0a1030]/75 dark:text-[#fce7f3]"
+              className="min-h-[44px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
             />
             <button
               type="submit"
@@ -216,7 +218,62 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
           </div>
         </div>
 
-        {/* 3. SIDE-BY-SIDE SHORTCUTS TO MANY SERVICES */}
+        {/* 3. LIVE NEWS & CITIZENS POLLS */}
+        <div className="mt-5">
+          <div className="mb-2.5 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
+              📢 {tr('navNews', lang)} &amp; {tr('navPolls', lang)}
+            </h3>
+            <span className="text-xs text-[#9d174d] font-semibold dark:text-[#f472b6]">
+              Live updates &amp; AI insights
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onNavigateTab('news');
+              }}
+              className="flex min-h-[58px] items-center gap-3 rounded-2xl border border-[#9d174d]/25 bg-white/70 p-3.5 text-left backdrop-blur-md transition-all hover:border-[#9d174d] hover:bg-[#9d174d]/10 dark:border-[#be185d]/40 dark:bg-[#0a1030]/65 dark:hover:border-[#db2777] dark:hover:bg-[#9d174d]/25"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#9d174d]/20 to-[#1b2a6b]/20 text-[#9d174d] dark:text-[#f472b6]">
+                <Newspaper className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
+                  {tr('navNews', lang)} &amp; Posters
+                </p>
+                <p className="text-[11px] text-[#4a5585] dark:text-[#c7ccec]">
+                  Live scrolling marquee, posters &amp; social feed
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onNavigateTab('polls');
+              }}
+              className="flex min-h-[58px] items-center gap-3 rounded-2xl border border-[#1b2a6b]/25 bg-white/70 p-3.5 text-left backdrop-blur-md transition-all hover:border-[#9d174d] hover:bg-[#9d174d]/10 dark:border-[#be185d]/40 dark:bg-[#0a1030]/65 dark:hover:border-[#db2777] dark:hover:bg-[#9d174d]/25"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1b2a6b]/20 to-[#9d174d]/20 text-[#1b2a6b] dark:text-[#93c5fd]">
+                <Vote className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
+                  {tr('navPolls', lang)} &amp; AI
+                </p>
+                <p className="text-[11px] text-[#4a5585] dark:text-[#c7ccec]">
+                  Live voting, raise polls &amp; public pulse insights
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        {/* 4. SIDE-BY-SIDE SHORTCUTS TO MANY SERVICES */}
         <div className="mt-5">
           <div className="mb-2.5 flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#0f1a3a] dark:text-[#fce7f3]">

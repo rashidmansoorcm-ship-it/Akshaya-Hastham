@@ -409,5 +409,35 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly(['orgName', 'category', 'district', 'services', 'websiteUrl', 'whatsappLink', 'publicHelpline', 'visibility', 'updatedAt']);
       allow delete: if isValidId(groupId) && isVerifiedUser() && (existing().ownerUid == request.auth.uid || isAdmin());
     }
+
+    // --- News Posts & Service Posters Collection ---
+    match /news_posts/{postId} {
+      allow read: if true;
+      allow create: if isValidId(postId)
+        && incoming().title is string && incoming().title.size() >= 2 && incoming().title.size() <= 200
+        && incoming().content is string && incoming().content.size() >= 2 && incoming().content.size() <= 2500;
+      allow update: if isValidId(postId)
+        && (incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'likedBy', 'commentsCount', 'updatedAt'])
+            || (isSignedIn() && (existing().authorUid == request.auth.uid || isAdmin())));
+      allow delete: if isValidId(postId) && isSignedIn() && (existing().authorUid == request.auth.uid || isAdmin());
+
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if isValidId(commentId)
+          && incoming().text is string && incoming().text.size() >= 1 && incoming().text.size() <= 500;
+        allow delete: if isSignedIn() && (existing().authorUid == request.auth.uid || isAdmin());
+      }
+    }
+
+    // --- Citizens Live Voting & Opinion Polls Collection ---
+    match /opinion_polls/{pollId} {
+      allow read: if true;
+      allow create: if isValidId(pollId)
+        && incoming().question is string && incoming().question.size() >= 3 && incoming().question.size() <= 250;
+      allow update: if isValidId(pollId)
+        && (incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'totalVotes', 'voters', 'aiInsights', 'status', 'updatedAt'])
+            || (isSignedIn() && (existing().authorUid == request.auth.uid || isAdmin())));
+      allow delete: if isValidId(pollId) && isSignedIn() && (existing().authorUid == request.auth.uid || isAdmin());
+    }
   }
 }
