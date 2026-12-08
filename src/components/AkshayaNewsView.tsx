@@ -15,7 +15,6 @@ import {
   arrayRemove,
 } from 'firebase/firestore';
 import {
-  Bell,
   CheckCircle2,
   ExternalLink,
   Heart,
@@ -30,16 +29,16 @@ import {
   Share2,
   Upload,
   X,
-  Volume2,
 } from 'lucide-react';
 import {
   AKSHAYA_SERVICES,
   KERALA_DISTRICTS,
+  NEWS_CATEGORY_I18N,
   POSTER_TEMPLATES,
   SEEDED_NEWS_POSTS,
   tr,
 } from '../data/keralaData';
-import { db, handleFirestoreError, OperationType } from '../firebase';
+import { db } from '../firebase';
 import { LangIndex, NewsCategory, NewsComment, NewsPost } from '../types';
 
 interface AkshayaNewsViewProps {
@@ -48,15 +47,6 @@ interface AkshayaNewsViewProps {
   onSignIn: () => void;
   onAskCrm: (serviceName: string) => void;
 }
-
-const CATEGORY_LABELS: Record<NewsCategory, { label: string; emoji: string; color: string }> = {
-  breaking: { label: 'Breaking Alert', emoji: '🚨', color: 'bg-red-500/15 text-red-700 dark:text-red-400 border-red-500/30' },
-  service_poster: { label: 'Service Poster', emoji: '🖼️', color: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30' },
-  camp_alert: { label: 'Camp / Outreach', emoji: '⛺', color: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30' },
-  deadline: { label: 'Deadline Alert', emoji: '⏳', color: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30' },
-  scheme_update: { label: 'Welfare Scheme', emoji: '🏛️', color: 'bg-[#9d174d]/15 text-[#831843] dark:text-[#f472b6] border-[#9d174d]/30' },
-  citizen_notice: { label: 'Citizen Notice', emoji: '📢', color: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30' },
-};
 
 function getTimestampSeconds(ts: unknown): number {
   if (!ts || typeof ts !== 'object') return 0;
@@ -255,11 +245,13 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
   };
 
   const handleSharePost = async (post: NewsPost) => {
-    const shareText = `📰 ${post.title}\n\n${post.content}\n\nVia Akshaya Jana Sahaya — People Link Portal`;
+    const postTitle = post.titleI18n?.[lang] || post.title;
+    const postContent = post.contentI18n?.[lang] || post.content;
+    const shareText = `📰 ${postTitle}\n\n${postContent}\n\nVia ${tr('title', lang)} — ${tr('brandShort', lang)}`;
     if (navigator.share) {
       try {
         await navigator.share({
-          title: post.title,
+          title: postTitle,
           text: shareText,
           url: window.location.href,
         });
@@ -270,7 +262,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
       }
     }
     try {
-      await navigator.clipboard.writeText(`${post.title}\n${post.content}\n${post.externalLink || window.location.href}`);
+      await navigator.clipboard.writeText(`${postTitle}\n${postContent}\n${post.externalLink || window.location.href}`);
       showToast('Post headline and details copied to clipboard!');
     } catch {
       showToast('Use browser share menu to forward.');
@@ -302,6 +294,12 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
     const authorName = user?.displayName || formGuestName.trim() || 'Citizen Contributor';
     const authorRole = user ? 'akshaya_staff' : formGuestRole;
 
+    const cleanService = formServiceName.trim();
+    const matchedTemplate = POSTER_TEMPLATES.find((t) => t.category === formCategory) || POSTER_TEMPLATES[0];
+    const cleanPoster = formPosterUrl.trim() || matchedTemplate.url;
+    const cleanLink = formExternalLink.trim();
+    const cleanHelpline = formHelpline.trim();
+
     const newPost: Omit<NewsPost, 'id'> = {
       authorUid,
       authorName,
@@ -310,10 +308,10 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
       content: formContent.trim().slice(0, 2500),
       category: formCategory,
       district: formDistrict,
-      serviceName: formServiceName.trim() || undefined,
-      posterUrl: formPosterUrl.trim() || undefined,
-      externalLink: formExternalLink.trim() || undefined,
-      helplinePhone: formHelpline.trim() || undefined,
+      ...(cleanService ? { serviceName: cleanService } : {}),
+      ...(cleanPoster ? { posterUrl: cleanPoster } : {}),
+      ...(cleanLink ? { externalLink: cleanLink } : {}),
+      ...(cleanHelpline ? { helplinePhone: cleanHelpline } : {}),
       isTickerAlert: formIsTicker,
       likesCount: 1,
       likedBy: [authorUid],
@@ -375,15 +373,19 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
         post.district === 'All Kerala' ||
         post.district === districtFilter;
       const queryText = searchQuery.trim().toLowerCase();
+      const postTitle = (post.titleI18n?.[lang] || post.title).toLowerCase();
+      const postContent = (post.contentI18n?.[lang] || post.content).toLowerCase();
       const matchesSearch =
         !queryText ||
+        postTitle.includes(queryText) ||
+        postContent.includes(queryText) ||
         post.title.toLowerCase().includes(queryText) ||
         post.content.toLowerCase().includes(queryText) ||
         (post.serviceName && post.serviceName.toLowerCase().includes(queryText)) ||
         post.authorName.toLowerCase().includes(queryText);
       return matchesCategory && matchesDistrict && matchesSearch;
     });
-  }, [posts, selectedCategory, districtFilter, searchQuery]);
+  }, [posts, selectedCategory, districtFilter, searchQuery, lang]);
 
   return (
     <section className="space-y-6">
@@ -392,7 +394,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 rounded-lg bg-red-600 px-2.5 py-1 text-xs font-black uppercase tracking-wider text-white shadow-sm shrink-0">
             <Radio className="h-3.5 w-3.5 animate-pulse" />
-            <span>Live News</span>
+            <span>{tr('liveTickerBadge', lang)}</span>
           </div>
           <div className="relative flex-1 overflow-hidden">
             <div className="flex w-max animate-marquee items-center gap-8 text-xs font-semibold text-[#0f1a3a] dark:text-[#fce7f3]">
@@ -407,7 +409,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                   className="inline-flex items-center gap-2 hover:underline focus:outline-none whitespace-nowrap"
                 >
                   <span className="text-red-600 dark:text-red-400 font-bold">•</span>
-                  <span>{item.title}</span>
+                  <span>{item.titleI18n?.[lang] || item.title}</span>
                   {item.district && item.district !== 'All Kerala' && (
                     <span className="rounded bg-black/10 px-1.5 py-0.5 text-[10px] font-mono dark:bg-white/10">
                       📍 {item.district}
@@ -425,14 +427,11 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-extrabold text-[#0f1a3a] sm:text-2xl dark:text-[#fce7f3]">
-              📰 Akshaya Live News &amp; Service Posters
+              {tr('newsTitle', lang)}
             </h2>
-            <span className="rounded-full bg-[#9d174d]/15 px-2.5 py-0.5 text-xs font-bold text-[#831843] dark:bg-[#be185d]/30 dark:text-[#fbcfe8]">
-              Public Feed
-            </span>
           </div>
           <p className="mt-1 text-xs sm:text-sm text-[#4a5585] dark:text-[#c7ccec]">
-            Live government deadlines, visual service posters, welfare announcements, and community notices posted by centres &amp; citizens.
+            {tr('newsSubtitle', lang)}
           </p>
         </div>
 
@@ -442,7 +441,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
           className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition-transform hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0 dark:from-[#1e3282] dark:to-[#be185d]"
         >
           <Plus className="h-4 w-4 shrink-0" />
-          <span>Post News or Service Poster</span>
+          <span>{tr('newsPostBtn', lang)}</span>
         </button>
       </div>
 
@@ -466,10 +465,10 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                 : 'text-[#1b2a6b] hover:bg-white/70 dark:text-[#e2d4f0] dark:hover:bg-white/10'
             }`}
           >
-            All Updates
+            {tr('newsAllUpdates', lang)}
           </button>
-          {(Object.keys(CATEGORY_LABELS) as NewsCategory[]).map((catKey) => {
-            const meta = CATEGORY_LABELS[catKey];
+          {(Object.keys(NEWS_CATEGORY_I18N) as NewsCategory[]).map((catKey) => {
+            const meta = NEWS_CATEGORY_I18N[catKey];
             return (
               <button
                 key={catKey}
@@ -481,7 +480,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                     : 'text-[#1b2a6b] hover:bg-white/70 dark:text-[#e2d4f0] dark:hover:bg-white/10'
                 }`}
               >
-                {meta.emoji} {meta.label}
+                {meta.emoji} {meta.label[lang]}
               </button>
             );
           })}
@@ -495,7 +494,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
             onChange={(e) => setDistrictFilter(e.target.value)}
             className="min-h-[42px] rounded-xl border border-[#9d174d]/30 bg-white px-3 text-xs font-semibold text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
           >
-            <option value="All">All Kerala</option>
+            <option value="All">{tr('allKeralaLabel', lang)}</option>
             {KERALA_DISTRICTS.map((d) => (
               <option key={d} value={d}>
                 {d}
@@ -509,7 +508,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search news or posters…"
+              placeholder={tr('newsSearchPlaceholder', lang)}
               className="min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white pl-9 pr-3 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
             />
           </div>
@@ -521,16 +520,13 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
         <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-3xl border border-[#9d174d]/20 bg-white/60 p-8 backdrop-blur-xl dark:border-[#be185d]/35 dark:bg-[#0f1742]/70">
           <Loader2 className="h-8 w-8 animate-spin text-[#9d174d] dark:text-[#f472b6]" />
           <p className="text-sm font-medium text-[#4a5585] dark:text-[#c7ccec]">
-            Loading real-time Akshaya news &amp; posters feed…
+            {tr('newsTitle', lang)}…
           </p>
         </div>
       ) : filteredPosts.length === 0 ? (
         <div className="rounded-3xl border border-[#9d174d]/20 bg-white/65 p-12 text-center backdrop-blur-xl dark:border-[#be185d]/35 dark:bg-[#0f1742]/70">
           <p className="text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-            No posts found matching the filter criteria.
-          </p>
-          <p className="mt-1 text-xs text-[#4a5585] dark:text-[#c7ccec]">
-            Be the first to publish an Akshaya camp update or service poster for your district.
+            {tr('noItems', lang)}
           </p>
           <button
             type="button"
@@ -538,15 +534,21 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
             className="mt-4 inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#9d174d] px-4 py-2 text-xs font-bold text-white hover:bg-[#831843] dark:bg-[#be185d]"
           >
             <Plus className="h-4 w-4" />
-            <span>Create First Post</span>
+            <span>{tr('newsPostBtn', lang)}</span>
           </button>
         </div>
       ) : (
         <div className="grid gap-6 md:grid-cols-2">
           {filteredPosts.map((post) => {
-            const catMeta = CATEGORY_LABELS[post.category] || CATEGORY_LABELS.breaking;
+            const catMeta = NEWS_CATEGORY_I18N[post.category] || NEWS_CATEGORY_I18N.breaking;
             const voterId = user?.uid || 'device_' + (localStorage.getItem('ajs_did') || 'local');
             const isLiked = post.likedBy?.includes(voterId);
+            const postTitle = post.titleI18n?.[lang] || post.title;
+            const postContent = post.contentI18n?.[lang] || post.content;
+            const matchedSvc = post.serviceName
+              ? AKSHAYA_SERVICES.find((s) => s.names[0] === post.serviceName)
+              : undefined;
+            const localizedSvcName = matchedSvc?.names[lang] || post.serviceName;
 
             return (
               <article
@@ -563,7 +565,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                     >
                       <img
                         src={post.posterUrl}
-                        alt={post.title}
+                        alt={postTitle}
                         loading="lazy"
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -572,11 +574,11 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
                         <span className="flex items-center gap-1.5 font-semibold drop-shadow">
                           <ImageIcon className="h-3.5 w-3.5" />
-                          <span>Tap to view full poster</span>
+                          <span>{tr('tapFullPoster', lang)}</span>
                         </span>
-                        {post.serviceName && (
+                        {localizedSvcName && (
                           <span className="rounded-lg bg-black/60 px-2 py-0.5 text-[11px] font-bold backdrop-blur-md">
-                            {post.serviceName}
+                            {localizedSvcName}
                           </span>
                         )}
                       </div>
@@ -607,7 +609,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                             )}
                           </div>
                           <span className="text-[10px] text-[#64748b] dark:text-[#94a3b8]">
-                            📍 {post.district}
+                            📍 {post.district === 'All Kerala' ? tr('allKeralaLabel', lang) : post.district}
                           </span>
                         </div>
                       </div>
@@ -616,18 +618,18 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${catMeta.color}`}
                       >
                         <span>{catMeta.emoji}</span>
-                        <span>{catMeta.label}</span>
+                        <span>{catMeta.label[lang]}</span>
                       </span>
                     </div>
 
                     {/* Headline */}
                     <h3 className="mt-3 text-base font-extrabold leading-snug text-[#0f1a3a] sm:text-lg dark:text-[#fce7f3]">
-                      {post.title}
+                      {postTitle}
                     </h3>
 
                     {/* Content */}
                     <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#2d3866] whitespace-pre-wrap dark:text-[#e2d4f0]">
-                      {post.content}
+                      {postContent}
                     </p>
 
                     {/* Helplines or official link pills */}
@@ -641,7 +643,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                             className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#9d174d]/25 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#831843] backdrop-blur-md hover:bg-[#9d174d]/15 dark:border-[#be185d]/35 dark:bg-[#0c1438] dark:text-[#fbcfe8]"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
-                            <span>Official Portal</span>
+                            <span>{tr('officialPortalLabel', lang)}</span>
                           </a>
                         )}
                         {post.helplinePhone && (
@@ -650,7 +652,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                             className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-50/70 px-3 py-1.5 text-xs font-semibold text-emerald-800 backdrop-blur-md hover:bg-emerald-100 dark:border-emerald-600/40 dark:bg-emerald-950/60 dark:text-emerald-300"
                           >
                             <Phone className="h-3.5 w-3.5" />
-                            <span>Helpline: {post.helplinePhone}</span>
+                            <span>{tr('helplineLabel', lang)}: {post.helplinePhone}</span>
                           </a>
                         )}
                       </div>
@@ -690,10 +692,10 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                         type="button"
                         onClick={() => handleSharePost(post)}
                         className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-[#4a5585] hover:bg-black/5 dark:text-[#c7ccec] dark:hover:bg-white/5"
-                        title="Share post"
+                        title={tr('shareWord', lang)}
                       >
                         <Share2 className="h-4 w-4" />
-                        <span>Share</span>
+                        <span>{tr('shareWord', lang)}</span>
                       </button>
                     </div>
 
@@ -704,7 +706,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                         className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-[#9d174d]/15 px-3 py-1.5 text-xs font-bold text-[#831843] hover:bg-[#9d174d] hover:text-white dark:bg-[#be185d]/25 dark:text-[#fbcfe8] dark:hover:bg-[#be185d] dark:hover:text-white"
                       >
                         <MessageSquarePlus className="h-3.5 w-3.5" />
-                        <span>Ask CRM</span>
+                        <span>{tr('askCrmShort', lang)}</span>
                       </button>
                     )}
                   </div>
@@ -861,12 +863,11 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                     onChange={(e) => setFormCategory(e.target.value as NewsCategory)}
                     className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-xs font-medium text-[#0a1128] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                   >
-                    <option value="breaking">🚨 Breaking Alert</option>
-                    <option value="service_poster">🖼️ Service Poster</option>
-                    <option value="camp_alert">⛺ Camp / Outreach</option>
-                    <option value="deadline">⏳ Deadline Notice</option>
-                    <option value="scheme_update">🏛️ Welfare Scheme</option>
-                    <option value="citizen_notice">📢 Citizen Notice</option>
+                    {(Object.keys(NEWS_CATEGORY_I18N) as NewsCategory[]).map((catKey) => (
+                      <option key={catKey} value={catKey}>
+                        {NEWS_CATEGORY_I18N[catKey].emoji} {NEWS_CATEGORY_I18N[catKey].label[lang]}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -879,7 +880,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                     onChange={(e) => setFormDistrict(e.target.value)}
                     className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-xs font-medium text-[#0a1128] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                   >
-                    <option value="All Kerala">All Kerala</option>
+                    <option value="All Kerala">{tr('allKeralaLabel', lang)}</option>
                     {KERALA_DISTRICTS.map((d) => (
                       <option key={d} value={d}>
                         {d}

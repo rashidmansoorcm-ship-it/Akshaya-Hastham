@@ -159,7 +159,7 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
           snap.docs.map((d) => d.data() as ProviderRegistry)
         );
       } catch (err) {
-        handleFirestoreError(err, OperationType.LIST, 'providers');
+        console.warn('Public provider list fallback:', err);
       }
     };
     void loadProviders();

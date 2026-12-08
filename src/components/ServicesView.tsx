@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ExternalLink, MessageSquarePlus, Search } from 'lucide-react';
-import { AKSHAYA_SERVICES, tr } from '../data/keralaData';
+import { AKSHAYA_SERVICES, SERVICE_CATEGORIES_I18N, tr } from '../data/keralaData';
 import { LangIndex } from '../types';
 
 interface ServicesViewProps {
@@ -38,10 +38,10 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ lang, onAskCrm }) =>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-xl font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-            🏛️ {tr('navServices', lang)} · Akshaya e-Governance
+            🏛️ {tr('navServices', lang)}
           </h2>
           <p className="mt-1 text-sm text-[#4a5585] dark:text-[#c7ccec]">
-            Browse visual service cards, see what each service does, check required documents, or open a free CRM enquiry.
+            {tr('servicesSubHeading', lang)}
           </p>
         </div>
         <a
@@ -80,7 +80,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ lang, onAskCrm }) =>
                 : 'text-[#1b2a6b] hover:bg-white/70 dark:text-[#e2d4f0] dark:hover:bg-white/10'
             }`}
           >
-            {cat}
+            {SERVICE_CATEGORIES_I18N[cat]?.[lang] || cat}
           </button>
         ))}
       </div>
@@ -136,7 +136,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ lang, onAskCrm }) =>
                         {svc.code}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span>{svc.category}</span>
+                      <span>{SERVICE_CATEGORIES_I18N[svc.category]?.[lang] || svc.category}</span>
                     </div>
                     <h3 className="mt-1.5 text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
                       {svc.emoji} {svc.names[lang]}
@@ -148,7 +148,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ lang, onAskCrm }) =>
                       <strong className="font-semibold text-[#831843] dark:text-[#f472b6]">
                         {tr('documentsLabel', lang)}:
                       </strong>{' '}
-                      {svc.docs}
+                      {svc.docsI18n[lang] || svc.docs}
                     </p>
                   </div>
                 </div>

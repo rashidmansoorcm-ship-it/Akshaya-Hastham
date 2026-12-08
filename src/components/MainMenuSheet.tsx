@@ -103,7 +103,7 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
               type="text"
               value={quickQuery}
               onChange={(e) => setQuickQuery(e.target.value)}
-              placeholder="e.g. Need income certificate, pension help, or home visit…"
+              placeholder={tr('askPlaceholder', lang)}
               className="min-h-[44px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
             />
             <button
@@ -111,7 +111,7 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#9d174d] px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#831843] whitespace-nowrap shrink-0 dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
             >
               <MessageSquarePlus className="h-4 w-4 shrink-0" />
-              <span>Ask Service (CRM)</span>
+              <span>{tr('askServiceCrmBtn', lang)}</span>
             </button>
           </form>
 
@@ -125,7 +125,7 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
               className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#9d174d]/20 bg-white/70 px-3 py-2 text-xs font-semibold text-[#1b2a6b] backdrop-blur-md hover:bg-[#9d174d]/12 dark:border-[#be185d]/35 dark:bg-[#0f1742]/75 dark:text-[#fce7f3] dark:hover:bg-[#9d174d]/30"
             >
               <HeartHandshake className="h-4 w-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
-              <span>Ask Priority Help</span>
+              <span>{tr('askPriorityHelpBtn', lang)}</span>
             </button>
             <button
               type="button"
@@ -136,14 +136,14 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
               className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-red-300/60 bg-white/70 px-3 py-2 text-xs font-semibold text-red-700 backdrop-blur-md hover:bg-red-50/90 dark:border-red-700/50 dark:bg-[#0f1742]/75 dark:text-red-300 dark:hover:bg-red-950/50"
             >
               <Droplets className="h-4 w-4 shrink-0" />
-              <span>Request Blood</span>
+              <span>{tr('requestBloodBtn', lang)}</span>
             </button>
             <a
               href="tel:112"
               className="col-span-2 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-red-600/95 px-3 py-2 text-xs font-semibold text-white backdrop-blur-md hover:bg-red-700 sm:col-span-1"
             >
               <PhoneCall className="h-4 w-4 shrink-0" />
-              <span>Emergency 112</span>
+              <span>{tr('emergency112', lang)}</span>
             </a>
           </div>
         </div>
@@ -152,10 +152,10 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
         <div className="mt-5">
           <div className="mb-2.5 flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-              💬 {tr('navCrm', lang)} &amp; Providers
+              💬 {tr('navCrm', lang)}
             </h3>
             <span className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
-              Free Requester ↔ Provider Desk
+              {tr('freeDeskLabel', lang)}
             </span>
           </div>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -225,7 +225,7 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
               📢 {tr('navNews', lang)} &amp; {tr('navPolls', lang)}
             </h3>
             <span className="text-xs text-[#9d174d] font-semibold dark:text-[#f472b6]">
-              Live updates &amp; AI insights
+              {tr('liveUpdatesAiLabel', lang)}
             </span>
           </div>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -242,10 +242,10 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
               </div>
               <div>
                 <p className="text-xs font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-                  {tr('navNews', lang)} &amp; Posters
+                  {tr('navNews', lang)}
                 </p>
-                <p className="text-[11px] text-[#4a5585] dark:text-[#c7ccec]">
-                  Live scrolling marquee, posters &amp; social feed
+                <p className="line-clamp-2 text-[11px] text-[#4a5585] dark:text-[#c7ccec]">
+                  {tr('modNewsDesc', lang)}
                 </p>
               </div>
             </button>
@@ -263,10 +263,10 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
               </div>
               <div>
                 <p className="text-xs font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-                  {tr('navPolls', lang)} &amp; AI
+                  {tr('navPolls', lang)}
                 </p>
-                <p className="text-[11px] text-[#4a5585] dark:text-[#c7ccec]">
-                  Live voting, raise polls &amp; public pulse insights
+                <p className="line-clamp-2 text-[11px] text-[#4a5585] dark:text-[#c7ccec]">
+                  {tr('modPollsDesc', lang)}
                 </p>
               </div>
             </button>

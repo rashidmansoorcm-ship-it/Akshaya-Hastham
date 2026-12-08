@@ -18,6 +18,7 @@ import {
   Sun,
   Users,
   Vote,
+  X,
 } from 'lucide-react';
 import { AkshayaCRM, CrmPrefill } from './components/AkshayaCRM';
 import { AkshayaNewsView } from './components/AkshayaNewsView';
@@ -27,6 +28,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { MainMenuSheet } from './components/MainMenuSheet';
 import { NearbyLocator } from './components/NearbyLocator';
 import { PeopleLinkEnquiryModal } from './components/PeopleLinkEnquiryModal';
+import { PublicPollVoteModal } from './components/PublicPollVoteModal';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { ServicesView } from './components/ServicesView';
 import {
@@ -34,10 +36,12 @@ import {
   EMERGENCY_HELPLINES,
   LANG_CODES,
   LANG_LABELS,
+  SEEDED_NEWS_POSTS,
+  SEEDED_POLLS,
   tr,
 } from './data/keralaData';
 import { auth, FIREBASE_PROJECT_ID, signInWithGoogle, signOutUser } from './firebase';
-import { AppTab, CommunitySubTab, LangIndex } from './types';
+import { AppTab, CommunitySubTab, LangIndex, OpinionPoll } from './types';
 
 function readStoredLang(): LangIndex {
   try {
@@ -78,6 +82,35 @@ export default function App() {
   const [peopleLinkModalOpen, setPeopleLinkModalOpen] = useState(false);
   const [peopleLinkService, setPeopleLinkService] = useState('');
   const [peopleLinkSubject, setPeopleLinkSubject] = useState('');
+  const [activeVotePollId, setActiveVotePollId] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    return new URLSearchParams(window.location.search).get('poll');
+  });
+  const [activeVoteInitialPoll, setActiveVoteInitialPoll] = useState<OpinionPoll | null>(null);
+
+  const getVoterId = (): string => {
+    if (user?.uid) return user.uid;
+    try {
+      let id = localStorage.getItem('ajs_did');
+      if (!id) {
+        id = 'dev_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('ajs_did', id);
+      }
+      return id;
+    } catch {
+      return 'dev_guest';
+    }
+  };
+
+  const handleClosePublicVoteModal = () => {
+    setActiveVotePollId(null);
+    setActiveVoteInitialPoll(null);
+    if (typeof window !== 'undefined' && window.location.search.includes('poll=')) {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.delete('poll');
+      window.history.replaceState({}, '', nextUrl.toString());
+    }
+  };
 
   useEffect(() => {
     document.documentElement.lang = LANG_CODES[lang];
@@ -360,7 +393,18 @@ export default function App() {
         {/* Main Viewport */}
         <main className="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:px-6 md:pb-12">
           {authError && (
-            <div className="mb-5 rounded-2xl border border-red-300/70 bg-red-50/80 p-4 text-sm text-red-900 backdrop-blur-xl dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-200">
+            <div className="relative mb-5 rounded-2xl border border-red-300/70 bg-red-50/85 p-4 pr-11 text-sm text-red-900 backdrop-blur-xl dark:border-red-900/60 dark:bg-red-950/65 dark:text-red-200">
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthError('');
+                  setUnauthorizedDomainHost(null);
+                }}
+                aria-label="Dismiss alert"
+                className="absolute right-3 top-3 rounded-lg p-1 text-red-700 hover:bg-red-200/60 dark:text-red-300 dark:hover:bg-red-900/60"
+              >
+                <X className="h-4 w-4" />
+              </button>
               <p className="font-semibold">{authError}</p>
               {unauthorizedDomainHost && (
                 <div className="mt-2.5 space-y-2 text-xs text-red-800 dark:text-red-200">
@@ -370,7 +414,7 @@ export default function App() {
                     <code className="rounded bg-white/80 px-1.5 py-0.5 font-mono-tabular font-semibold text-red-950 dark:bg-[#0e153b] dark:text-red-100">
                       {unauthorizedDomainHost}
                     </code>
-                    , then sign in again.
+                    , then sign in again. (Public Polls, News, GPS Locator &amp; People Link Enquiry Routing all work without signing in.)
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <button
@@ -429,7 +473,7 @@ export default function App() {
                         type="text"
                         value={homeAskQuery}
                         onChange={(e) => setHomeAskQuery(e.target.value)}
-                        placeholder="e.g. Income certificate, Aadhaar update, pension, or home visit…"
+                        placeholder={tr('askPlaceholder', lang)}
                         className="min-h-[46px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-4 text-sm font-medium text-[#0a1128] shadow-sm placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/50 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                       />
                       <button
@@ -437,7 +481,7 @@ export default function App() {
                         className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-[#9d174d] px-5 py-2.5 text-sm font-semibold text-white shadow-sm backdrop-blur-md transition-colors hover:bg-[#831843] whitespace-nowrap shrink-0 dark:border-[#f472b6]/30 dark:bg-[#be185d] dark:text-white dark:hover:bg-[#9d174d]"
                       >
                         <MessageSquarePlus className="h-4 w-4 shrink-0" />
-                        <span>Ask Service (CRM)</span>
+                        <span>{tr('askServiceCrmBtn', lang)}</span>
                       </button>
                     </form>
                   </div>
@@ -452,7 +496,7 @@ export default function App() {
                       className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#9d174d]/30 bg-[#9d174d]/12 px-4 py-2 text-xs font-semibold text-[#831843] backdrop-blur-md transition-colors hover:bg-[#9d174d]/20 whitespace-nowrap shrink-0 dark:border-[#be185d]/45 dark:bg-[#9d174d]/28 dark:text-[#fbcfe8] dark:hover:bg-[#9d174d]/40"
                     >
                       <HeartHandshake className="h-4 w-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
-                      <span>Ask Priority Help</span>
+                      <span>{tr('askPriorityHelpBtn', lang)}</span>
                     </button>
                     <button
                       type="button"
@@ -463,7 +507,7 @@ export default function App() {
                       className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-red-300/60 bg-red-50/75 px-4 py-2 text-xs font-semibold text-red-700 backdrop-blur-md transition-colors hover:bg-red-100/85 whitespace-nowrap shrink-0 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
                     >
                       <Droplets className="h-4 w-4 shrink-0" />
-                      <span>Request Blood</span>
+                      <span>{tr('requestBloodBtn', lang)}</span>
                     </button>
                     <button
                       type="button"
@@ -517,10 +561,10 @@ export default function App() {
                       />
                       <div>
                         <p className="text-xs font-semibold text-[#f9a8d4]">
-                          People Link · Akshaya Hastham
+                          {tr('heroCareTitle', lang)}
                         </p>
                         <p className="mt-0.5 text-sm font-bold leading-snug">
-                          Compassionate human support first — Akshaya staff standing beside every citizen in distress.
+                          {tr('heroCareCaption', lang)}
                         </p>
                       </div>
                     </div>
@@ -533,10 +577,10 @@ export default function App() {
                       className="rounded-xl border border-[#9d174d]/20 bg-white/65 p-3 text-left backdrop-blur-md transition-colors hover:border-[#9d174d] hover:bg-white/90 dark:border-[#be185d]/30 dark:bg-[#0f1742]/65 dark:hover:border-[#f472b6]"
                     >
                       <p className="text-xs font-semibold text-[#1b2a6b] dark:text-[#fbcfe8]">
-                        ⚡ Quick Shortcuts
+                        {tr('quickShortcutsCardTitle', lang)}
                       </p>
                       <p className="mt-0.5 text-xs text-[#4a5585] dark:text-[#c7ccec]">
-                        Ask help or pick a service
+                        {tr('quickShortcutsCardDesc', lang)}
                       </p>
                     </button>
                     <button
@@ -548,10 +592,10 @@ export default function App() {
                       className="rounded-xl border border-[#9d174d]/20 bg-white/65 p-3 text-left backdrop-blur-md transition-colors hover:border-[#9d174d] hover:bg-white/90 dark:border-[#be185d]/30 dark:bg-[#0f1742]/65 dark:hover:border-[#f472b6]"
                     >
                       <p className="text-xs font-semibold text-[#9d174d] dark:text-[#f472b6]">
-                        🩸 Blood &amp; Care
+                        {tr('bloodCareCardTitle', lang)}
                       </p>
                       <p className="mt-0.5 text-xs text-[#4a5585] dark:text-[#c7ccec]">
-                        Donors &amp; priority welfare
+                        {tr('bloodCareCardDesc', lang)}
                       </p>
                     </button>
                   </div>
@@ -564,36 +608,39 @@ export default function App() {
                   <div className="flex items-center gap-2.5 shrink-0">
                     <span className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-red-600 px-2.5 text-[11px] font-black uppercase tracking-wider text-white shadow-sm">
                       <Radio className="h-3.5 w-3.5 animate-pulse text-white" />
-                      <span>Live Ticker</span>
+                      <span>{tr('liveTickerBadge', lang)}</span>
                     </span>
                     <span className="text-xs font-bold text-[#1b2a6b] dark:text-[#fce7f3] hidden md:inline">
-                      Kerala Akshaya Feeds:
+                      {tr('keralaAkshayaFeeds', lang)}
                     </span>
                   </div>
 
                   <div className="relative flex-1 overflow-hidden">
                     <div className="animate-marquee whitespace-nowrap text-xs font-semibold text-[#0f1a3a] dark:text-[#e2d4f0]">
-                      <span className="inline-block px-4">
-                        🔴 Special Aadhaar Biometric Update Camps in all 14 Districts
-                      </span>
-                      <span className="inline-block px-4 text-[#9d174d] dark:text-[#f472b6]">
-                        ⚡ Solar Rooftop PM Surya Ghar Subsidy Registrations Active at Akshaya
-                      </span>
-                      <span className="inline-block px-4">
-                        📢 Life Certificate Mustering Extended for Social Welfare Pensioners
-                      </span>
-                      <span className="inline-block px-4 text-[#9d174d] dark:text-[#f472b6]">
-                        🎓 Pre-Matric &amp; Post-Matric SC/ST Scholarship Applications Open
-                      </span>
-                      <span className="inline-block px-4">
-                        📜 Fast e-District Income, Caste &amp; Nativity Certificates with SMS Updates
-                      </span>
-                      <span className="inline-block px-4">
-                        🔴 Special Aadhaar Biometric Update Camps in all 14 Districts
-                      </span>
-                      <span className="inline-block px-4 text-[#9d174d] dark:text-[#f472b6]">
-                        ⚡ Solar Rooftop PM Surya Ghar Subsidy Registrations Active at Akshaya
-                      </span>
+                      {SEEDED_NEWS_POSTS.map((post, idx) => (
+                        <button
+                          key={post.id}
+                          type="button"
+                          onClick={() => navigateTab('news')}
+                          className={`inline-block px-4 hover:underline ${
+                            idx % 2 === 1 ? 'text-[#9d174d] dark:text-[#f472b6]' : ''
+                          }`}
+                        >
+                          {post.titleI18n?.[lang] || post.title}
+                        </button>
+                      ))}
+                      {SEEDED_NEWS_POSTS.slice(0, 2).map((post, idx) => (
+                        <button
+                          key={`${post.id}-dup`}
+                          type="button"
+                          onClick={() => navigateTab('news')}
+                          className={`inline-block px-4 hover:underline ${
+                            idx % 2 === 1 ? 'text-[#9d174d] dark:text-[#f472b6]' : ''
+                          }`}
+                        >
+                          {post.titleI18n?.[lang] || post.title}
+                        </button>
+                      ))}
                     </div>
                   </div>
 
@@ -603,40 +650,52 @@ export default function App() {
                     className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#9d174d]/30 bg-[#9d174d]/10 px-3.5 py-1.5 text-xs font-bold text-[#831843] backdrop-blur-md transition-colors hover:bg-[#9d174d]/20 shrink-0 dark:border-[#be185d]/40 dark:bg-[#9d174d]/25 dark:text-[#fbcfe8]"
                   >
                     <Newspaper className="h-4 w-4" />
-                    <span>View News &amp; Posters →</span>
+                    <span>{tr('viewNewsPostersBtn', lang)}</span>
                   </button>
                 </div>
               </section>
 
               {/* Citizens Live Poll Highlight */}
-              <section className="rounded-2xl border border-[#1b2a6b]/20 bg-gradient-to-r from-white/70 via-[#fdf2f8]/70 to-white/70 p-5 shadow-sm backdrop-blur-xl dark:border-[#be185d]/35 dark:from-[#0d1640]/80 dark:via-[#1c0e28]/80 dark:to-[#0d1640]/80">
+              <section className="overflow-hidden rounded-2xl border border-[#1b2a6b]/20 bg-gradient-to-r from-white/70 via-[#fdf2f8]/70 to-white/70 p-5 shadow-sm backdrop-blur-xl dark:border-[#be185d]/35 dark:from-[#0d1640]/80 dark:via-[#1c0e28]/80 dark:to-[#0d1640]/80">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[#1b2a6b]/15 px-2.5 py-0.5 text-xs font-bold text-[#1b2a6b] dark:bg-[#1b2a6b]/35 dark:text-[#93c5fd]">
-                        <Vote className="h-3.5 w-3.5" />
-                        <span>Trending Public Poll</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[#9d174d]/15 px-2.5 py-0.5 text-xs font-bold text-[#831843] dark:bg-[#9d174d]/35 dark:text-[#f472b6]">
-                        <Sparkles className="h-3.5 w-3.5" />
-                        <span>Gemini AI Insights</span>
-                      </span>
+                  <div className="flex items-start gap-4">
+                    <img
+                      src={SEEDED_POLLS[0].imageUrl}
+                      alt={SEEDED_POLLS[0].questionI18n?.[lang] || SEEDED_POLLS[0].question}
+                      className="hidden h-20 w-32 rounded-xl object-cover shadow-sm sm:block shrink-0"
+                    />
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#1b2a6b]/15 px-2.5 py-0.5 text-xs font-bold text-[#1b2a6b] dark:bg-[#1b2a6b]/35 dark:text-[#93c5fd]">
+                          <Vote className="h-3.5 w-3.5" />
+                          <span>{tr('trendingPollBadge', lang)}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#9d174d]/15 px-2.5 py-0.5 text-xs font-bold text-[#831843] dark:bg-[#9d174d]/35 dark:text-[#f472b6]">
+                          <Sparkles className="h-3.5 w-3.5" />
+                          <span>{tr('geminiInsightsBadge', lang)}</span>
+                        </span>
+                      </div>
+                      <h3 className="text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
+                        {SEEDED_POLLS[0].questionI18n?.[lang] || SEEDED_POLLS[0].question}
+                      </h3>
+                      <p className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
+                        {SEEDED_POLLS[0].aiInsightsI18n?.sentiment?.[lang] || SEEDED_POLLS[0].aiInsights?.sentiment} · {SEEDED_POLLS[0].totalVotes} {tr('votesWord', lang)}
+                      </p>
                     </div>
-                    <h3 className="text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-                      Should KSRTC operate mini electric feeder buses connecting interior villages with Akshaya centres?
-                    </h3>
-                    <p className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
-                      Cast your vote anonymously · 81% approval in 348 votes · Real-time AI civic summary
-                    </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => navigateTab('polls')}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-4 py-2 text-xs font-bold text-white shadow-md transition-transform hover:scale-[1.02] shrink-0"
-                  >
-                    <Vote className="h-4 w-4" />
-                    <span>Vote &amp; See Results</span>
-                  </button>
+                  <div className="flex flex-wrap gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveVoteInitialPoll(SEEDED_POLLS[0]);
+                        setActiveVotePollId(SEEDED_POLLS[0].id);
+                      }}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-4 py-2 text-xs font-bold text-white shadow-md transition-transform hover:scale-[1.02] shrink-0"
+                    >
+                      <Vote className="h-4 w-4" />
+                      <span>{tr('voteSeeResultsBtn', lang)}</span>
+                    </button>
+                  </div>
                 </div>
               </section>
 
@@ -647,7 +706,7 @@ export default function App() {
                     {tr('emergencyTitle', lang)}
                   </h2>
                   <span className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
-                    Direct dial on mobile &amp; Android
+                    {tr('directDialHint', lang)}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
@@ -662,7 +721,7 @@ export default function App() {
                           {h.emoji} {h.number}
                         </span>
                         <span className="mt-1 block text-xs font-semibold opacity-90">
-                          {h.short}
+                          {h.shortI18n[lang]}
                         </span>
                       </div>
                       <PhoneCall className="h-4 w-4 shrink-0 opacity-75" />
@@ -683,7 +742,7 @@ export default function App() {
                     🏛️ {tr('navServices', lang)}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
-                    12 core Akshaya certificates, pensions, Aadhaar, UDID, and document checklists.
+                    {tr('modServicesDesc', lang)}
                   </p>
                 </button>
 
@@ -694,10 +753,10 @@ export default function App() {
                 >
                   <Newspaper className="h-6 w-6 text-[#9d174d] dark:text-[#f472b6]" />
                   <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-                    📰 {tr('navNews', lang)} &amp; Posters
+                    📰 {tr('navNews', lang)}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
-                    Live scrolling alerts, service posters, community announcements, and social sharing.
+                    {tr('modNewsDesc', lang)}
                   </p>
                 </button>
 
@@ -708,10 +767,10 @@ export default function App() {
                 >
                   <Vote className="h-6 w-6 text-[#1b2a6b] dark:text-[#93c5fd]" />
                   <h3 className="mt-3 text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-                    🗳️ {tr('navPolls', lang)} &amp; AI
+                    🗳️ {tr('navPolls', lang)}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
-                    Live voting on social and political issues, raise your own poll, and get Gemini AI insights.
+                    {tr('modPollsDesc', lang)}
                   </p>
                 </button>
 
@@ -725,7 +784,7 @@ export default function App() {
                     📍 {tr('navNearby', lang)}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
-                    Live GPS triangulation across 57 Kerala towns &amp; 14 districts with Android Maps.
+                    {tr('modNearbyDesc', lang)}
                   </p>
                 </button>
 
@@ -742,7 +801,7 @@ export default function App() {
                     🤝 {tr('navCommunity', lang)}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
-                    Blood donors, priority welfare help, NGO directory, and free provider camps.
+                    {tr('modCommunityDesc', lang)}
                   </p>
                 </button>
 
@@ -756,7 +815,7 @@ export default function App() {
                     💬 {tr('navCrm', lang)}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#4a5585] dark:text-[#c7ccec]">
-                    Free Citizen &amp; Provider accounts, real-time enquiry desk, CSV &amp; CRM webhook sync.
+                    {tr('modCrmDesc', lang)}
                   </p>
                 </button>
               </section>
@@ -765,14 +824,14 @@ export default function App() {
               <section className="space-y-3">
                 <div className="flex items-center justify-between gap-4">
                   <h2 className="text-base font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-                    🏛️ Popular Akshaya Services
+                    {tr('popularServicesHeading', lang)}
                   </h2>
                   <button
                     type="button"
                     onClick={() => navigateTab('services')}
                     className="text-xs font-semibold text-[#9d174d] hover:underline whitespace-nowrap shrink-0 dark:text-[#f472b6]"
                   >
-                    View all 12 services →
+                    {tr('viewAllServicesLink', lang)}
                   </button>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -834,7 +893,7 @@ export default function App() {
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#9d174d]/30 bg-[#9d174d]/12 px-4 py-2 text-sm font-semibold text-[#831843] backdrop-blur-md hover:bg-[#9d174d]/20 whitespace-nowrap shrink-0 dark:border-[#be185d]/45 dark:bg-[#9d174d]/28 dark:text-[#fbcfe8] dark:hover:bg-[#9d174d]/40"
                   >
                     <HeartHandshake className="h-4 w-4" />
-                    <span>Request Priority Care</span>
+                    <span>{tr('requestPriorityCareBtn', lang)}</span>
                   </button>
                 </div>
               </section>
@@ -860,6 +919,10 @@ export default function App() {
               user={user}
               onSignIn={handleSignIn}
               onNavigateNews={() => navigateTab('news')}
+              onOpenVoteModal={(poll) => {
+                setActiveVoteInitialPoll(poll);
+                setActiveVotePollId(poll.id);
+              }}
             />
           )}
 
@@ -904,15 +967,15 @@ export default function App() {
               />
               <div>
                 <p className="text-sm font-bold text-[#1b2a6b] dark:text-[#fce7f3]">
-                  People Link — Akshaya Hastham
+                  {tr('footerTitle', lang)}
                 </p>
                 <p className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
-                  Help at Anywhere · Free Public Service Portal &amp; Android App
+                  {tr('footerSub', lang)}
                 </p>
               </div>
             </div>
             <p className="text-xs font-medium text-[#9d174d] dark:text-[#f472b6]">
-              100% Free Citizen ↔ Akshaya Provider Access
+              {tr('footerTagline', lang)}
             </p>
           </footer>
         </main>
@@ -983,6 +1046,19 @@ export default function App() {
           onClose={() => setPeopleLinkModalOpen(false)}
           initialService={peopleLinkService}
           initialSubject={peopleLinkSubject}
+        />
+
+        <PublicPollVoteModal
+          pollId={activeVotePollId}
+          initialPoll={activeVoteInitialPoll}
+          lang={lang}
+          onChangeLang={setLang}
+          voterId={getVoterId()}
+          onClose={handleClosePublicVoteModal}
+          onExplorePortal={() => {
+            handleClosePublicVoteModal();
+            navigateTab('polls');
+          }}
         />
 
         <OfflineIndicator />

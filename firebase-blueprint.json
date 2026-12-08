@@ -213,6 +213,7 @@
         "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
         "question": { "type": "string", "minLength": 3, "maxLength": 250 },
         "description": { "type": "string", "maxLength": 1000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
         "category": { "type": "string", "enum": ["civic", "social_welfare", "political_policy", "transport_roads", "digital_kerala", "environment", "youth_education", "healthcare"] },
         "district": { "type": "string", "maxLength": 60 },
         "options": { "type": "array" },

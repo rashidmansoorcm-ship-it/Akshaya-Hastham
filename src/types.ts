@@ -180,6 +180,8 @@ export interface NewsPost {
   authorRole: 'citizen' | 'akshaya_staff' | 'official' | 'community_rep';
   title: string;
   content: string;
+  titleI18n?: [string, string, string];
+  contentI18n?: [string, string, string];
   category: NewsCategory;
   posterUrl?: string;
   serviceName?: string;
@@ -219,6 +221,17 @@ export interface OpinionPoll {
   authorName: string;
   question: string;
   description?: string;
+  imageUrl?: string;
+  questionI18n?: [string, string, string];
+  descriptionI18n?: [string, string, string];
+  optionsI18n?: [string, string, string][];
+  aiInsightsI18n?: {
+    sentiment: [string, string, string];
+    summary: [string, string, string];
+    proVsCon: [string, string, string];
+    civicImplication: [string, string, string];
+    recommendation: [string, string, string];
+  };
   category: PollCategory;
   district: string;
   options: string[];

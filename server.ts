@@ -157,7 +157,7 @@ Analyze the public pulse and output ONLY a valid JSON object with these exact ke
   // Mount Vite middlewares in development
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: process.env.DISABLE_HMR !== 'true' },
+      server: { middlewareMode: true, hmr: false },
       appType: 'spa',
     });
     app.use(vite.middlewares);

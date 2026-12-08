@@ -137,13 +137,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
         setOffers(rows);
       }
     } catch (err) {
-      const pathMap: Record<CommunitySubTab, string> = {
-        blood: 'blood_posts',
-        help: 'help_posts',
-        groups: 'groups',
-        offers: 'provider_offers',
-      };
-      handleFirestoreError(err, OperationType.LIST, pathMap[subTab]);
+      console.warn(`CommunityHub load fallback (${subTab}):`, err);
     } finally {
       setLoading(false);
     }
@@ -320,10 +314,10 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-xl font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-            {tr('navCommunity', lang)} &amp; Free Public Support
+            {tr('navCommunity', lang)}
           </h2>
           <p className="mt-1 text-sm text-[#4a5585] dark:text-[#c7ccec]">
-            Real-time distributed directory for blood donation, priority care, NGOs, and Akshaya service camps.
+            {tr('communitySubHeading', lang)}
           </p>
         </div>
 
@@ -366,7 +360,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
           onChange={(e) => setDistrictFilter(e.target.value)}
           className="min-h-[42px] rounded-xl border border-[#9d174d]/30 bg-white px-3.5 py-2 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
         >
-          <option value="">All Districts</option>
+          <option value="">{tr('allDistrictsLabel', lang)}</option>
           {KERALA_DISTRICTS.map((d) => (
             <option key={d} value={d}>
               {d}
@@ -381,7 +375,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             onChange={(e) => setBloodGroupFilter(e.target.value)}
             className="min-h-[42px] rounded-xl border border-[#9d174d]/30 bg-white px-3.5 py-2 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
           >
-            <option value="">All Blood Groups</option>
+            <option value="">{tr('allBloodGroupsLabel', lang)}</option>
             {BLOOD_GROUPS.map((g) => (
               <option key={g} value={g}>
                 {g}
@@ -397,7 +391,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             onChange={(e) => setGroupCategoryFilter(e.target.value)}
             className="min-h-[42px] rounded-xl border border-[#9d174d]/30 bg-white px-3.5 py-2 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
           >
-            <option value="">All Categories</option>
+            <option value="">{tr('allCategoriesLabel', lang)}</option>
             {GROUP_CATEGORIES.map((c) => (
               <option key={c} value={c}>
                 {c}

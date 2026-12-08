@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { collection, getDocs, limit, query, setDoc, doc, where } from 'firebase/firestore';
 import { Compass, Loader2, MapPin, Send, X, CheckCircle2 } from 'lucide-react';
 import { AKSHAYA_SERVICES, haversineKm, tr } from '../data/keralaData';
-import { db, handleFirestoreError, OperationType } from '../firebase';
+import { db } from '../firebase';
 import { LangIndex } from '../types';
 
 export interface PublicCentre {
@@ -57,6 +57,8 @@ export const PeopleLinkEnquiryModal: React.FC<PeopleLinkEnquiryModalProps> = ({
     if (!isOpen) return;
     setSuccessResult(null);
     setErrorMsg('');
+    setServiceName(initialService || AKSHAYA_SERVICES[0].names[0]);
+    setNotes(initialSubject || '');
 
     const fetchCentres = async () => {
       setLoadingCentres(true);
@@ -76,14 +78,15 @@ export const PeopleLinkEnquiryModal: React.FC<PeopleLinkEnquiryModalProps> = ({
         // If we have centres, trigger GPS lookup automatically
         detectGpsAndRoute(list);
       } catch (err) {
-        handleFirestoreError(err, OperationType.LIST, 'publicCentres');
+        console.warn('Unable to load publicCentres:', err);
+        setErrorMsg('Unable to load active Akshaya centres right now. Please try again.');
       } finally {
         setLoadingCentres(false);
       }
     };
 
     void fetchCentres();
-  }, [isOpen]);
+  }, [isOpen, initialService, initialSubject]);
 
   const detectGpsAndRoute = (loadedCentres: PublicCentre[]) => {
     if (!('geolocation' in navigator)) {
@@ -194,7 +197,7 @@ export const PeopleLinkEnquiryModal: React.FC<PeopleLinkEnquiryModalProps> = ({
         distance: selectedCentre.distanceKm,
       });
     } catch (err) {
-      handleFirestoreError(err, OperationType.CREATE, `centres/${selectedCentre.centreId}/peopleEnquiries`);
+      console.warn('People Link enquiry submit error:', err);
       setErrorMsg('Failed to submit enquiry. Please check network connection and try again.');
     } finally {
       setSubmitting(false);
@@ -221,10 +224,10 @@ export const PeopleLinkEnquiryModal: React.FC<PeopleLinkEnquiryModalProps> = ({
           </div>
           <div>
             <h2 className="text-xl font-extrabold text-[#0f1a3a] dark:text-[#fce7f3]">
-              People Link · GPS Centre Router
+              {tr('brandShort', lang)} · {tr('findNearbyCta', lang)}
             </h2>
             <p className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
-              Automatically routes your enquiry by GPS distance to the nearest active Akshaya Centre.
+              {tr('askHelpPrompt', lang)}
             </p>
           </div>
         </div>

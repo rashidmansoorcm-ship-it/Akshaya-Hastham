@@ -130,10 +130,10 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-xl font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
-              📍 {tr('navNearby', lang)} · Akshaya Centres
+              📍 {tr('navNearby', lang)} · {tr('akshayaCentresBtn', lang)}
             </h2>
             <p className="mt-1 text-sm text-[#4a5585] dark:text-[#c7ccec]">
-              High-accuracy GPS triangulation &amp; district lookup with direct Android Maps intents.
+              {tr('nearbySubHeading', lang)}
             </p>
           </div>
           <button
@@ -285,7 +285,7 @@ export const NearbyLocator: React.FC<NearbyLocatorProps> = ({ lang, onLocationUp
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#9d174d]/25 bg-white/55 px-3 py-1.5 text-xs font-semibold text-[#1b2a6b] backdrop-blur-md hover:bg-[#9d174d]/12 dark:border-[#be185d]/35 dark:bg-white/5 dark:text-[#fbcfe8] dark:hover:bg-[#9d174d]/30"
                   >
-                    Akshaya Centres
+                    {tr('akshayaCentresBtn', lang)}
                   </a>
                 </div>
               </div>
