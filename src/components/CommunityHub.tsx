@@ -32,6 +32,11 @@ import {
   LangIndex,
   ProviderOffer,
 } from '../types';
+import {
+  GoogleTypingBar,
+  GoogleTypingInput,
+  GoogleTypingTextarea,
+} from './GoogleTypingField';
 
 interface CommunityHubProps {
   lang: LangIndex;
@@ -399,6 +404,10 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
             ))}
           </select>
         )}
+
+        <div className="ml-auto">
+          <GoogleTypingBar />
+        </div>
       </div>
 
       {/* BLOOD SUBTAB */}
@@ -482,10 +491,10 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                   Town / Hospital Area
                 </label>
-                <input
+                <GoogleTypingInput
                   type="text"
                   value={bloodTown}
-                  onChange={(e) => setBloodTown(e.target.value)}
+                  onValueChange={setBloodTown}
                   placeholder="e.g. Manjeri Medical College"
                   className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
@@ -495,10 +504,10 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                   Notes / Urgency
                 </label>
-                <textarea
+                <GoogleTypingTextarea
                   rows={2}
                   value={bloodDetails}
-                  onChange={(e) => setBloodDetails(e.target.value)}
+                  onValueChange={setBloodDetails}
                   placeholder="Units needed or preferred availability window"
                   className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
@@ -677,11 +686,11 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                   Details
                 </label>
-                <textarea
+                <GoogleTypingTextarea
                   rows={3}
                   required
                   value={helpDetails}
-                  onChange={(e) => setHelpDetails(e.target.value)}
+                  onValueChange={setHelpDetails}
                   placeholder="Describe needed support, home-visit requirement, or volunteer availability"
                   className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
@@ -942,11 +951,11 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                   Organisation Name
                 </label>
-                <input
+                <GoogleTypingInput
                   type="text"
                   required
                   value={grpName}
-                  onChange={(e) => setGrpName(e.target.value)}
+                  onValueChange={setGrpName}
                   className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
               </div>
@@ -989,11 +998,11 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                   Services Offered
                 </label>
-                <textarea
+                <GoogleTypingTextarea
                   rows={2}
                   required
                   value={grpServices}
-                  onChange={(e) => setGrpServices(e.target.value)}
+                  onValueChange={setGrpServices}
                   className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3 text-sm font-medium text-[#0a1128] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
               </div>

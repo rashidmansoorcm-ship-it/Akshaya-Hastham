@@ -25,6 +25,7 @@ import {
   Share2,
   Sparkles,
   Vote,
+  Wand2,
   X,
 } from 'lucide-react';
 import {
@@ -40,6 +41,12 @@ import {
   getPollShareUrl,
   POLL_CATEGORY_IMAGES,
 } from '../utils/pollVisuals';
+import { AiImageCreatorModal } from './AiImageCreatorModal';
+import {
+  GoogleTypingBar,
+  GoogleTypingInput,
+  GoogleTypingTextarea,
+} from './GoogleTypingField';
 
 interface CitizensPollsViewProps {
   lang: LangIndex;
@@ -105,6 +112,7 @@ export const CitizensPollsView: React.FC<CitizensPollsViewProps> = ({
   ]);
   const [formGuestName, setFormGuestName] = useState('');
   const [submittingPoll, setSubmittingPoll] = useState(false);
+  const [aiImageModalOpen, setAiImageModalOpen] = useState(false);
 
   const deviceId = getDeviceId();
   const currentVoterId = user?.uid || deviceId;
@@ -507,14 +515,25 @@ export const CitizensPollsView: React.FC<CitizensPollsViewProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setCreateModalOpen(true)}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition-transform hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0 dark:from-[#1e3282] dark:to-[#be185d]"
-        >
-          <Plus className="h-4 w-4 shrink-0" />
-          <span>{tr('raisePollBtn', lang)}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setAiImageModalOpen(true)}
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#9d174d]/35 bg-white/85 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#831843] shadow-sm transition-colors hover:bg-[#9d174d]/15 whitespace-nowrap shrink-0 dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#fbcfe8]"
+          >
+            <Wand2 className="h-4 w-4 shrink-0" />
+            <span>✨ AI Poll Art</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCreateModalOpen(true)}
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition-transform hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0 dark:from-[#1e3282] dark:to-[#be185d]"
+          >
+            <Plus className="h-4 w-4 shrink-0" />
+            <span>{tr('raisePollBtn', lang)}</span>
+          </button>
+        </div>
       </div>
 
       {toastMessage && (
@@ -575,15 +594,16 @@ export const CitizensPollsView: React.FC<CitizensPollsViewProps> = ({
           </select>
 
           <div className="relative flex-1 sm:w-56">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748b] dark:text-[#94a3b8]" />
-            <input
+            <Search className="pointer-events-none absolute left-3 top-[21px] z-10 h-3.5 w-3.5 -translate-y-1/2 text-[#64748b] dark:text-[#94a3b8]" />
+            <GoogleTypingInput
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onValueChange={setSearchQuery}
               placeholder={tr('pollsSearchPlaceholder', lang)}
               className="min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white pl-9 pr-3 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
             />
           </div>
+          <GoogleTypingBar compact />
         </div>
       </div>
 
@@ -949,10 +969,10 @@ export const CitizensPollsView: React.FC<CitizensPollsViewProps> = ({
                   <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                     Your Name / Organisation (optional)
                   </label>
-                  <input
+                  <GoogleTypingInput
                     type="text"
                     value={formGuestName}
-                    onChange={(e) => setFormGuestName(e.target.value)}
+                    onValueChange={setFormGuestName}
                     placeholder="e.g. Kozhikode Youth Forum / Resident"
                     className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                   />
@@ -960,16 +980,19 @@ export const CitizensPollsView: React.FC<CitizensPollsViewProps> = ({
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
-                  Poll Question / Subject *
-                </label>
-                <input
+                <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                  <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
+                    Poll Question / Subject *
+                  </label>
+                  <GoogleTypingBar compact />
+                </div>
+                <GoogleTypingInput
                   type="text"
                   required
                   value={formQuestion}
-                  onChange={(e) => setFormQuestion(e.target.value)}
+                  onValueChange={setFormQuestion}
                   placeholder="e.g. Should KSRTC introduce 24x7 electric feeder buses in rural Panchayats?"
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-xs sm:text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-xs sm:text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                 />
               </div>
 
@@ -977,10 +1000,10 @@ export const CitizensPollsView: React.FC<CitizensPollsViewProps> = ({
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                   Context &amp; Background (optional)
                 </label>
-                <textarea
+                <GoogleTypingTextarea
                   rows={2}
                   value={formDescription}
-                  onChange={(e) => setFormDescription(e.target.value)}
+                  onValueChange={setFormDescription}
                   placeholder="Provide brief context explaining why this topic is relevant for citizens…"
                   className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3 text-xs sm:text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                 />
@@ -1026,20 +1049,30 @@ export const CitizensPollsView: React.FC<CitizensPollsViewProps> = ({
 
               {/* Auto-Selected Engaging Poll Subject Image Preview & Quick Override */}
               <div className="space-y-2 rounded-2xl border border-[#9d174d]/20 bg-[#9d174d]/5 p-3 dark:border-[#be185d]/30 dark:bg-[#0a1030]/60">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-bold text-[#1b2a6b] dark:text-[#fce7f3]">
                     <ImageIcon className="h-3.5 w-3.5 text-[#9d174d] dark:text-[#f472b6]" />
                     <span>Auto-Matched Subject Artwork</span>
                   </span>
-                  {formImageUrl && (
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setFormImageUrl('')}
-                      className="text-[11px] font-bold text-[#9d174d] hover:underline dark:text-[#f472b6]"
+                      onClick={() => setAiImageModalOpen(true)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm hover:opacity-95"
                     >
-                      Reset to Auto
+                      <Wand2 className="h-3 w-3" />
+                      <span>✨ AI Image</span>
                     </button>
-                  )}
+                    {formImageUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setFormImageUrl('')}
+                        className="text-[11px] font-bold text-[#9d174d] hover:underline dark:text-[#f472b6]"
+                      >
+                        Reset to Auto
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#9d174d]/25 bg-black/10">
@@ -1099,13 +1132,14 @@ export const CitizensPollsView: React.FC<CitizensPollsViewProps> = ({
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-black/5 text-xs font-mono font-bold text-[#1b2a6b] shrink-0 dark:bg-white/10 dark:text-[#93c5fd]">
                       {idx + 1}
                     </span>
-                    <input
+                    <GoogleTypingInput
                       type="text"
                       required
                       value={opt}
-                      onChange={(e) => handleUpdateOptionText(idx, e.target.value)}
+                      onValueChange={(val) => handleUpdateOptionText(idx, val)}
+                      wrapperClassName="flex-1"
                       placeholder={`Option ${idx + 1} label`}
-                      className="min-h-[40px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-3 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
+                      className="min-h-[40px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                     />
                     {formOptions.length > 2 && (
                       <button
@@ -1138,6 +1172,22 @@ export const CitizensPollsView: React.FC<CitizensPollsViewProps> = ({
           </div>
         </div>
       )}
+
+      <AiImageCreatorModal
+        isOpen={aiImageModalOpen}
+        onClose={() => setAiImageModalOpen(false)}
+        initialPrompt={formQuestion}
+        initialBadge="CITIZENS POLL"
+        lang={lang}
+        onSelectImage={(dataUrl, design) => {
+          setFormImageUrl(dataUrl);
+          if (!formQuestion.trim() && design.title) {
+            setFormQuestion(design.title);
+          }
+          setCreateModalOpen(true);
+          showToast('✨ AI Artwork attached to poll!');
+        }}
+      />
     </section>
   );
 };

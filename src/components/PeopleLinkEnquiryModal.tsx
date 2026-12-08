@@ -4,6 +4,11 @@ import { Compass, Loader2, MapPin, Send, X, CheckCircle2 } from 'lucide-react';
 import { AKSHAYA_SERVICES, haversineKm, tr } from '../data/keralaData';
 import { db } from '../firebase';
 import { LangIndex } from '../types';
+import {
+  GoogleTypingBar,
+  GoogleTypingInput,
+  GoogleTypingTextarea,
+} from './GoogleTypingField';
 
 export interface PublicCentre {
   centreId: string;
@@ -218,18 +223,21 @@ export const PeopleLinkEnquiryModal: React.FC<PeopleLinkEnquiryModalProps> = ({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#9d174d] to-[#1b2a6b] text-white shadow-md">
-            <Compass className="h-6 w-6" />
+        <div className="flex flex-wrap items-center justify-between gap-3 pr-10">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#9d174d] to-[#1b2a6b] text-white shadow-md">
+              <Compass className="h-6 w-6" />
+            </div>
+            <div>
+              <h2 className="text-xl font-extrabold text-[#0f1a3a] dark:text-[#fce7f3]">
+                {tr('brandShort', lang)} · {tr('findNearbyCta', lang)}
+              </h2>
+              <p className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
+                {tr('askHelpPrompt', lang)}
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 className="text-xl font-extrabold text-[#0f1a3a] dark:text-[#fce7f3]">
-              {tr('brandShort', lang)} · {tr('findNearbyCta', lang)}
-            </h2>
-            <p className="text-xs text-[#4a5585] dark:text-[#c7ccec]">
-              {tr('askHelpPrompt', lang)}
-            </p>
-          </div>
+          <GoogleTypingBar compact />
         </div>
 
         {successResult ? (
@@ -317,12 +325,12 @@ export const PeopleLinkEnquiryModal: React.FC<PeopleLinkEnquiryModalProps> = ({
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                   Citizen Name *
                 </label>
-                <input
+                <GoogleTypingInput
                   type="text"
                   required
                   maxLength={120}
                   value={citizenName}
-                  onChange={(e) => setCitizenName(e.target.value)}
+                  onValueChange={setCitizenName}
                   placeholder="Your full name"
                   className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/50 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
@@ -367,11 +375,11 @@ export const PeopleLinkEnquiryModal: React.FC<PeopleLinkEnquiryModalProps> = ({
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                   Citizen Place / Ward (max 120 chars)
                 </label>
-                <input
+                <GoogleTypingInput
                   type="text"
                   maxLength={120}
                   value={citizenPlace}
-                  onChange={(e) => setCitizenPlace(e.target.value)}
+                  onValueChange={setCitizenPlace}
                   placeholder="Village / Town / Panchayat"
                   className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/50 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                 />
@@ -382,11 +390,11 @@ export const PeopleLinkEnquiryModal: React.FC<PeopleLinkEnquiryModalProps> = ({
               <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                 Notes / Requirements (max 500 chars)
               </label>
-              <textarea
+              <GoogleTypingTextarea
                 rows={3}
                 maxLength={500}
                 value={notes}
-                onChange={(e) => setNotes(e.target.value)}
+                onValueChange={setNotes}
                 placeholder="Describe your enquiry, certificate details, or home assistance request…"
                 className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/50 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               />

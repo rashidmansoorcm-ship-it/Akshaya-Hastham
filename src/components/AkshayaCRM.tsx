@@ -46,6 +46,11 @@ import {
   UserPrivateInfo,
   UserProfile,
 } from '../types';
+import {
+  GoogleTypingBar,
+  GoogleTypingInput,
+  GoogleTypingTextarea,
+} from './GoogleTypingField';
 
 export interface CrmPrefill {
   providerUid?: string;
@@ -771,6 +776,9 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
             </button>
           ))}
         </div>
+        <div className="sm:ml-auto">
+          <GoogleTypingBar />
+        </div>
       </div>
 
       {feedbackMsg && (
@@ -1007,11 +1015,11 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
               <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                 Subject
               </label>
-              <input
+              <GoogleTypingInput
                 type="text"
                 required
                 value={enqSubject}
-                onChange={(e) => setEnqSubject(e.target.value)}
+                onValueChange={setEnqSubject}
                 placeholder="e.g. Documents needed for Caste & Income Certificate renewal"
                 className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               />
@@ -1021,11 +1029,11 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
               <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                 Enquiry Details
               </label>
-              <textarea
+              <GoogleTypingTextarea
                 rows={3}
                 required
                 value={enqDesc}
-                onChange={(e) => setEnqDesc(e.target.value)}
+                onValueChange={setEnqDesc}
                 placeholder="Explain your request clearly so an Akshaya operator or volunteer can guide you quickly."
                 className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               />
@@ -1048,10 +1056,10 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
               <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                 Private Locality / Panchayat (optional)
               </label>
-              <input
+              <GoogleTypingInput
                 type="text"
                 value={enqLocality}
-                onChange={(e) => setEnqLocality(e.target.value)}
+                onValueChange={setEnqLocality}
                 placeholder="Ward / Panchayat / Town"
                 className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               />
@@ -1082,10 +1090,11 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
         <div className="space-y-4">
           <div className="flex flex-col gap-3 rounded-2xl border border-[#9d174d]/20 bg-white/65 p-4 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between dark:border-[#be185d]/35 dark:bg-[#0f1742]/70">
             <div className="flex flex-wrap items-center gap-2">
-              <input
+              <GoogleTypingInput
                 type="search"
                 value={searchTicket}
-                onChange={(e) => setSearchTicket(e.target.value)}
+                onValueChange={setSearchTicket}
+                showInlineSwitch={false}
                 placeholder="Search tickets…"
                 className="min-h-[40px] w-48 rounded-xl border border-[#9d174d]/30 bg-white px-3 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
               />
@@ -1300,13 +1309,14 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
 
                   {selectedEnquiry.status !== 'closed' && (
                     <form onSubmit={handleSendReply} className="flex gap-2">
-                      <input
+                      <GoogleTypingInput
                         type="text"
                         required
                         value={replyBody}
-                        onChange={(e) => setReplyBody(e.target.value)}
+                        onValueChange={setReplyBody}
+                        wrapperClassName="flex-1"
                         placeholder="Write guidance, document checklist, or update…"
-                        className="min-h-[44px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
+                        className="min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                       />
                       <button
                         type="submit"
@@ -1379,11 +1389,11 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                   <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                     Full Name
                   </label>
-                  <input
+                  <GoogleTypingInput
                     type="text"
                     required
                     value={accDisplayName}
-                    onChange={(e) => setAccDisplayName(e.target.value)}
+                    onValueChange={setAccDisplayName}
                     className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
@@ -1411,11 +1421,11 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                       Akshaya Centre / NGO Name
                     </label>
-                    <input
+                    <GoogleTypingInput
                       type="text"
                       required
                       value={accCentreName}
-                      onChange={(e) => setAccCentreName(e.target.value)}
+                      onValueChange={setAccCentreName}
                       placeholder="e.g. Akshaya Centre Pang South"
                       className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     />
@@ -1436,10 +1446,10 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                       Town / Locality
                     </label>
-                    <input
+                    <GoogleTypingInput
                       type="text"
                       value={accTown}
-                      onChange={(e) => setAccTown(e.target.value)}
+                      onValueChange={setAccTown}
                       className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     />
                   </div>
@@ -1447,10 +1457,11 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                       Office Hours
                     </label>
-                    <input
+                    <GoogleTypingInput
                       type="text"
                       value={accOfficeHours}
-                      onChange={(e) => setAccOfficeHours(e.target.value)}
+                      onValueChange={setAccOfficeHours}
+                      showInlineSwitch={false}
                       className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     />
                   </div>
@@ -1458,10 +1469,10 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                     <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                       Service Specialties
                     </label>
-                    <input
+                    <GoogleTypingInput
                       type="text"
                       value={accSpecialties}
-                      onChange={(e) => setAccSpecialties(e.target.value)}
+                      onValueChange={setAccSpecialties}
                       placeholder="Aadhaar, Revenue certificates, UDID, Welfare Pension, Scholarships"
                       className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                     />
@@ -1542,11 +1553,11 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                   <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                     Camp / Offer Title
                   </label>
-                  <input
+                  <GoogleTypingInput
                     type="text"
                     required
                     value={offerTitle}
-                    onChange={(e) => setOfferTitle(e.target.value)}
+                    onValueChange={setOfferTitle}
                     placeholder="e.g. Free UDID & Pension Mustering Camp"
                     className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
@@ -1589,10 +1600,10 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                   <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                     Availability / Schedule
                   </label>
-                  <input
+                  <GoogleTypingInput
                     type="text"
                     value={offerAvailability}
-                    onChange={(e) => setOfferAvailability(e.target.value)}
+                    onValueChange={setOfferAvailability}
                     className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>
@@ -1600,11 +1611,11 @@ export const AkshayaCRM: React.FC<AkshayaCRMProps> = ({
                   <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                     Details
                   </label>
-                  <textarea
+                  <GoogleTypingTextarea
                     rows={3}
                     required
                     value={offerDetails}
-                    onChange={(e) => setOfferDetails(e.target.value)}
+                    onValueChange={setOfferDetails}
                     className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                   />
                 </div>

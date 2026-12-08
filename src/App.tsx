@@ -18,19 +18,23 @@ import {
   Sun,
   Users,
   Vote,
+  Wand2,
   X,
 } from 'lucide-react';
+import { AiImageCreatorModal } from './components/AiImageCreatorModal';
 import { AkshayaCRM, CrmPrefill } from './components/AkshayaCRM';
 import { AkshayaNewsView } from './components/AkshayaNewsView';
 import { CitizensPollsView } from './components/CitizensPollsView';
 import { CommunityHub } from './components/CommunityHub';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { GoogleTypingBar, GoogleTypingInput } from './components/GoogleTypingField';
 import { MainMenuSheet } from './components/MainMenuSheet';
 import { NearbyLocator } from './components/NearbyLocator';
 import { PeopleLinkEnquiryModal } from './components/PeopleLinkEnquiryModal';
 import { PublicPollVoteModal } from './components/PublicPollVoteModal';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { ServicesView } from './components/ServicesView';
+import { GoogleTypingProvider } from './contexts/GoogleTypingContext';
 import {
   AKSHAYA_SERVICES,
   EMERGENCY_HELPLINES,
@@ -87,6 +91,7 @@ export default function App() {
     return new URLSearchParams(window.location.search).get('poll');
   });
   const [activeVoteInitialPoll, setActiveVoteInitialPoll] = useState<OpinionPoll | null>(null);
+  const [aiImageOpen, setAiImageOpen] = useState(false);
 
   const getVoterId = (): string => {
     if (user?.uid) return user.uid;
@@ -247,6 +252,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
+      <GoogleTypingProvider>
       <div className="relative min-h-screen overflow-x-clip bg-gradient-to-br from-[#e9eefb] via-[#f4dce8] to-[#e4e9fa] text-[#0f1a3a] transition-colors dark:from-[#060b24] dark:via-[#1b0922] dark:to-[#08123b] dark:text-[#fce7f3]">
         {/* Ambient non-interactive Dark Blue & Dark Pink glows for frosted glass refraction */}
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
@@ -375,7 +381,8 @@ export default function App() {
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <GoogleTypingBar />
               <PWAInstallButton label={tr('installAndroid', lang)} compact />
               {user && (
                 <button
@@ -469,12 +476,13 @@ export default function App() {
                     </p>
 
                     <form onSubmit={handleHomeAskSubmit} className="mt-4 flex flex-col gap-2.5 sm:flex-row">
-                      <input
+                      <GoogleTypingInput
                         type="text"
                         value={homeAskQuery}
-                        onChange={(e) => setHomeAskQuery(e.target.value)}
+                        onValueChange={setHomeAskQuery}
+                        wrapperClassName="flex-1"
                         placeholder={tr('askPlaceholder', lang)}
-                        className="min-h-[46px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-4 text-sm font-medium text-[#0a1128] shadow-sm placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/50 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
+                        className="min-h-[46px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-4 text-sm font-medium text-[#0a1128] shadow-sm placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/50 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
                       />
                       <button
                         type="submit"
@@ -524,6 +532,14 @@ export default function App() {
                     >
                       <MessageSquareText className="h-4 w-4 shrink-0" />
                       <span>{tr('openCrmCta', lang)}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAiImageOpen(true)}
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#9d174d]/35 bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-transform hover:scale-[1.02] whitespace-nowrap shrink-0 dark:from-[#1e3282] dark:to-[#be185d]"
+                    >
+                      <Wand2 className="h-4 w-4 shrink-0" />
+                      <span>✨ AI Image Creation</span>
                     </button>
                   </div>
                 </div>
@@ -1038,6 +1054,7 @@ export default function App() {
           onClose={() => setMainMenuOpen(false)}
           onNavigateTab={handleNavigateFromMain}
           onLaunchCrm={handleConnectInCrm}
+          onOpenAiImage={() => setAiImageOpen(true)}
         />
 
         <PeopleLinkEnquiryModal
@@ -1046,6 +1063,12 @@ export default function App() {
           onClose={() => setPeopleLinkModalOpen(false)}
           initialService={peopleLinkService}
           initialSubject={peopleLinkSubject}
+        />
+
+        <AiImageCreatorModal
+          isOpen={aiImageOpen}
+          onClose={() => setAiImageOpen(false)}
+          lang={lang}
         />
 
         <PublicPollVoteModal
@@ -1063,6 +1086,7 @@ export default function App() {
 
         <OfflineIndicator />
       </div>
+      </GoogleTypingProvider>
     </ErrorBoundary>
   );
 }

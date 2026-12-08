@@ -28,6 +28,7 @@ import {
   Search,
   Share2,
   Upload,
+  Wand2,
   X,
 } from 'lucide-react';
 import {
@@ -40,6 +41,12 @@ import {
 } from '../data/keralaData';
 import { db } from '../firebase';
 import { LangIndex, NewsCategory, NewsComment, NewsPost } from '../types';
+import { AiImageCreatorModal } from './AiImageCreatorModal';
+import {
+  GoogleTypingBar,
+  GoogleTypingInput,
+  GoogleTypingTextarea,
+} from './GoogleTypingField';
 
 interface AkshayaNewsViewProps {
   lang: LangIndex;
@@ -86,6 +93,7 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
   const [formGuestName, setFormGuestName] = useState('');
   const [formGuestRole, setFormGuestRole] = useState<'citizen' | 'akshaya_staff' | 'community_rep'>('citizen');
   const [submittingPost, setSubmittingPost] = useState(false);
+  const [aiImageModalOpen, setAiImageModalOpen] = useState(false);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -435,14 +443,25 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setCreateModalOpen(true)}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition-transform hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0 dark:from-[#1e3282] dark:to-[#be185d]"
-        >
-          <Plus className="h-4 w-4 shrink-0" />
-          <span>{tr('newsPostBtn', lang)}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setAiImageModalOpen(true)}
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#9d174d]/35 bg-white/85 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#831843] shadow-sm transition-colors hover:bg-[#9d174d]/15 whitespace-nowrap shrink-0 dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#fbcfe8]"
+          >
+            <Wand2 className="h-4 w-4 shrink-0" />
+            <span>✨ AI Poster</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCreateModalOpen(true)}
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition-transform hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0 dark:from-[#1e3282] dark:to-[#be185d]"
+          >
+            <Plus className="h-4 w-4 shrink-0" />
+            <span>{tr('newsPostBtn', lang)}</span>
+          </button>
+        </div>
       </div>
 
       {toastMessage && (
@@ -502,16 +521,17 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
             ))}
           </select>
 
-          <div className="relative flex-1 sm:w-60">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748b] dark:text-[#94a3b8]" />
-            <input
+          <div className="relative flex-1 sm:w-64">
+            <Search className="pointer-events-none absolute left-3 top-[21px] z-10 h-3.5 w-3.5 -translate-y-1/2 text-[#64748b] dark:text-[#94a3b8]" />
+            <GoogleTypingInput
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onValueChange={setSearchQuery}
               placeholder={tr('newsSearchPlaceholder', lang)}
               className="min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white pl-9 pr-3 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
             />
           </div>
+          <GoogleTypingBar compact />
         </div>
       </div>
 
@@ -741,12 +761,13 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
 
                       {/* Comment input form */}
                       <div className="mt-2.5 flex gap-2">
-                        <input
+                        <GoogleTypingInput
                           type="text"
                           value={newCommentText}
-                          onChange={(e) => setNewCommentText(e.target.value)}
+                          onValueChange={setNewCommentText}
+                          wrapperClassName="flex-1"
                           placeholder="Write a comment or query…"
-                          className="min-h-[40px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-3 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
+                          className="min-h-[40px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                           onKeyDown={(e) => {
                             if (e.key === 'Enter' && !e.shiftKey) {
                               e.preventDefault();
@@ -813,11 +834,11 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                     <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                       Your Name / Centre Name
                     </label>
-                    <input
+                    <GoogleTypingInput
                       type="text"
                       required
                       value={formGuestName}
-                      onChange={(e) => setFormGuestName(e.target.value)}
+                      onValueChange={setFormGuestName}
                       placeholder="e.g. Akshaya Centre Operator / Citizen"
                       className="mt-1 min-h-[42px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                     />
@@ -840,16 +861,19 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
-                  Headline / Poster Title *
-                </label>
-                <input
+                <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                  <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
+                    Headline / Poster Title *
+                  </label>
+                  <GoogleTypingBar compact />
+                </div>
+                <GoogleTypingInput
                   type="text"
                   required
                   value={formTitle}
-                  onChange={(e) => setFormTitle(e.target.value)}
+                  onValueChange={setFormTitle}
                   placeholder="e.g. Free Aadhaar Biometrics & Document Camp this Saturday at Town Hall"
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-xs sm:text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-xs sm:text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                 />
               </div>
 
@@ -910,17 +934,25 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
-                  Poster Image (URL or Pick Preset or Upload Photo)
+                  Poster Image (AI Create, URL, Preset, or Upload Photo)
                 </label>
                 <div className="mt-1 flex flex-col gap-2">
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <input
                       type="url"
                       value={formPosterUrl}
                       onChange={(e) => setFormPosterUrl(e.target.value)}
                       placeholder="https://... poster image link"
-                      className="min-h-[42px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
+                      className="min-h-[42px] min-w-[180px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-xs font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                     />
+                    <button
+                      type="button"
+                      onClick={() => setAiImageModalOpen(true)}
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#1b2a6b] to-[#9d174d] px-3.5 text-xs font-bold text-white shadow-sm hover:opacity-95"
+                    >
+                      <Wand2 className="h-3.5 w-3.5" />
+                      <span>✨ AI Image</span>
+                    </button>
                     <label className="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#9d174d]/30 bg-[#9d174d]/10 px-3.5 text-xs font-bold text-[#831843] hover:bg-[#9d174d]/20 dark:border-[#be185d]/45 dark:bg-[#be185d]/20 dark:text-[#fbcfe8]">
                       <Upload className="h-4 w-4" />
                       <span>Upload</span>
@@ -975,11 +1007,11 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
                 <label className="block text-xs font-semibold text-[#4a5585] dark:text-[#c7ccec]">
                   Details &amp; Announcement Content *
                 </label>
-                <textarea
+                <GoogleTypingTextarea
                   rows={4}
                   required
                   value={formContent}
-                  onChange={(e) => setFormContent(e.target.value)}
+                  onValueChange={setFormContent}
                   placeholder="Describe the update, camp timings, documents needed, venue, or steps for citizens…"
                   className="mt-1 w-full rounded-xl border border-[#9d174d]/30 bg-white p-3 text-xs sm:text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff]"
                 />
@@ -1063,6 +1095,22 @@ export const AkshayaNewsView: React.FC<AkshayaNewsViewProps> = ({
           </div>
         </div>
       )}
+
+      <AiImageCreatorModal
+        isOpen={aiImageModalOpen}
+        onClose={() => setAiImageModalOpen(false)}
+        initialPrompt={formTitle}
+        initialBadge={NEWS_CATEGORY_I18N[formCategory].label[0]}
+        lang={lang}
+        onSelectImage={(dataUrl, design) => {
+          setFormPosterUrl(dataUrl);
+          if (!formTitle.trim() && design.title) {
+            setFormTitle(design.title);
+          }
+          setCreateModalOpen(true);
+          showToast('✨ AI Poster attached!');
+        }}
+      />
     </section>
   );
 };

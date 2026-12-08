@@ -11,11 +11,13 @@ import {
   PhoneCall,
   Users,
   Vote,
+  Wand2,
   X,
 } from 'lucide-react';
 import { AKSHAYA_SERVICES, tr } from '../data/keralaData';
 import { AppTab, CommunitySubTab, LangIndex } from '../types';
 import { CrmPrefill } from './AkshayaCRM';
+import { GoogleTypingBar, GoogleTypingInput } from './GoogleTypingField';
 
 interface MainMenuSheetProps {
   open: boolean;
@@ -23,6 +25,7 @@ interface MainMenuSheetProps {
   onClose: () => void;
   onNavigateTab: (tab: AppTab, subTab?: CommunitySubTab) => void;
   onLaunchCrm: (prefill?: CrmPrefill) => void;
+  onOpenAiImage?: () => void;
 }
 
 export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
@@ -31,6 +34,7 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
   onClose,
   onNavigateTab,
   onLaunchCrm,
+  onOpenAiImage,
 }) => {
   const [quickQuery, setQuickQuery] = useState('');
 
@@ -98,13 +102,20 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
 
         {/* 1. TOP PRIORITY: Ask a Help or Service */}
         <div className="mt-4 rounded-2xl border border-[#9d174d]/25 bg-[#9d174d]/8 p-4 backdrop-blur-lg dark:border-[#be185d]/40 dark:bg-[#9d174d]/18">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-bold text-[#9d174d] dark:text-[#f472b6]">
+              Type in English, Manglish (മലയാളം), Hinglish (हिन्दी) &amp; more
+            </span>
+            <GoogleTypingBar compact />
+          </div>
           <form onSubmit={handleAskServiceCrm} className="flex flex-col gap-2.5 sm:flex-row">
-            <input
+            <GoogleTypingInput
               type="text"
               value={quickQuery}
-              onChange={(e) => setQuickQuery(e.target.value)}
+              onValueChange={setQuickQuery}
+              wrapperClassName="flex-1"
               placeholder={tr('askPlaceholder', lang)}
-              className="min-h-[44px] flex-1 rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
+              className="min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white px-3.5 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
             />
             <button
               type="submit"
@@ -228,7 +239,7 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
               {tr('liveUpdatesAiLabel', lang)}
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             <button
               type="button"
               onClick={() => {
@@ -270,6 +281,29 @@ export const MainMenuSheet: React.FC<MainMenuSheetProps> = ({
                 </p>
               </div>
             </button>
+
+            {onOpenAiImage && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOpenAiImage();
+                }}
+                className="flex min-h-[58px] items-center gap-3 rounded-2xl border border-[#9d174d]/35 bg-gradient-to-r from-[#1b2a6b]/10 to-[#9d174d]/12 p-3.5 text-left backdrop-blur-md transition-all hover:border-[#9d174d] hover:from-[#1b2a6b]/20 hover:to-[#9d174d]/20 dark:border-[#f472b6]/45 dark:from-[#1e3282]/35 dark:to-[#be185d]/35"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1b2a6b] to-[#9d174d] text-white shadow-sm">
+                  <Wand2 className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-[#0f1a3a] dark:text-[#fce7f3]">
+                    ✨ AI Image Creation
+                  </p>
+                  <p className="line-clamp-2 text-[11px] text-[#4a5585] dark:text-[#c7ccec]">
+                    Design HD posters &amp; poll visuals
+                  </p>
+                </div>
+              </button>
+            )}
           </div>
         </div>
 

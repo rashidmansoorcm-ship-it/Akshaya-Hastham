@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ExternalLink, MessageSquarePlus, Search } from 'lucide-react';
 import { AKSHAYA_SERVICES, SERVICE_CATEGORIES_I18N, tr } from '../data/keralaData';
 import { LangIndex } from '../types';
+import { GoogleTypingBar, GoogleTypingInput } from './GoogleTypingField';
 
 interface ServicesViewProps {
   lang: LangIndex;
@@ -57,15 +58,16 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ lang, onAskCrm }) =>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a6b8e] dark:text-[#c7ccec]" />
-          <input
+          <Search className="pointer-events-none absolute left-3.5 top-[22px] z-10 h-4 w-4 -translate-y-1/2 text-[#7a6b8e] dark:text-[#c7ccec]" />
+          <GoogleTypingInput
             type="search"
             value={queryText}
-            onChange={(e) => setQueryText(e.target.value)}
+            onValueChange={setQueryText}
             placeholder={tr('searchServices', lang)}
             className="min-h-[44px] w-full rounded-xl border border-[#9d174d]/30 bg-white py-2.5 pl-10 pr-4 text-sm font-medium text-[#0a1128] placeholder:text-[#64748b] backdrop-blur-md focus:border-[#9d174d] focus:bg-white focus:text-[#000000] focus:ring-2 focus:ring-[#9d174d]/25 focus:outline-none dark:border-[#be185d]/45 dark:bg-[#0c1438] dark:text-[#ffffff] dark:placeholder:text-[#94a3b8] dark:focus:border-[#f472b6] dark:focus:bg-[#121d4d] dark:focus:text-[#ffffff] dark:focus:ring-2 dark:focus:ring-[#f472b6]/30"
           />
         </div>
+        <GoogleTypingBar />
       </div>
 
       <div className="flex flex-wrap gap-1.5 rounded-xl border border-[#9d174d]/20 bg-white/50 p-1.5 backdrop-blur-md dark:border-[#be185d]/30 dark:bg-[#0a1030]/60">
